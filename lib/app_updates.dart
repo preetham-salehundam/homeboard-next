@@ -16,7 +16,8 @@ Future<void> checkAppUpdatesQuietly() async {
 }
 
 class AppUpdatesPage extends StatefulWidget {
-  const AppUpdatesPage({super.key});
+  final BoardService? service;
+  const AppUpdatesPage({super.key, this.service});
   @override
   State<AppUpdatesPage> createState() => _AppUpdatesPageState();
 }
@@ -69,6 +70,11 @@ class _AppUpdatesPageState extends State<AppUpdatesPage>
       };
     });
     try {
+      if (method == 'updatesInstall' && widget.service?.busy == true) {
+        throw StateError(
+          'Wait for the board save to finish before installing an update.',
+        );
+      }
       final value = await AndroidBoardRepository.channel
           .invokeMapMethod<String, dynamic>(method, args)
           .timeout(Duration(seconds: method == 'updatesDownload' ? 240 : 90));
@@ -84,6 +90,8 @@ class _AppUpdatesPageState extends State<AppUpdatesPage>
       if (mounted) {
         error = e is PlatformException
             ? e.message ?? 'Update unavailable. Try again later.'
+            : e is StateError
+            ? e.message.toString()
             : 'Update operation timed out or could not finish. Your installed app is kept.';
       }
     } finally {

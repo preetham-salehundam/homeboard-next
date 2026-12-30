@@ -6,6 +6,7 @@ import 'ink.dart';
 import 'ai_setup.dart';
 import 'photo_wall.dart';
 import 'app_updates.dart';
+import 'backups.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -182,10 +183,11 @@ class _BoardHomeState extends State<BoardHome> {
     super.initState();
     focus = midnight(now);
     unawaited(checkAppUpdatesQuietly());
-    updateTimer = Timer.periodic(
-      const Duration(hours: 1),
-      (_) => unawaited(checkAppUpdatesQuietly()),
-    );
+    unawaited(backupQuietly());
+    updateTimer = Timer.periodic(const Duration(hours: 1), (_) {
+      unawaited(checkAppUpdatesQuietly());
+      unawaited(backupQuietly());
+    });
     timer = Timer.periodic(const Duration(seconds: 15), (_) {
       if (mounted) {
         setState(() {
@@ -1834,19 +1836,31 @@ class _BoardHomeState extends State<BoardHome> {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'Version 0.1.15 · Flutter · separate from HomeBoard\nAppointments, lists, notes and ink are saved locally.',
+                    'Version 0.1.16 · Flutter · separate from HomeBoard\nAppointments, lists, notes and ink are saved locally.',
                   ),
                   const SizedBox(height: 20),
                   OutlinedButton.icon(
                     onPressed: () => Navigator.of(ctx).push(
                       MaterialPageRoute<void>(
-                        builder: (_) => const AppUpdatesPage(),
+                        builder: (_) => AppUpdatesPage(service: service),
                       ),
                     ),
                     icon: const Icon(Icons.system_update_outlined),
                     label: const Text('App updates'),
                   ),
                   const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: service.preview
+                        ? null
+                        : () => Navigator.of(ctx).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => BackupsPage(service: service),
+                            ),
+                          ),
+                    icon: const Icon(Icons.backup_outlined),
+                    label: const Text('Backups'),
+                  ),
+                  const SizedBox(height: 20),
                   const Text('Appearance'),
                   const SizedBox(height: 10),
                   Wrap(

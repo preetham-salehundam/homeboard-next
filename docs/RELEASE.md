@@ -1,3 +1,13 @@
+# Release 0.1.16/code19 — Local display/USB backups (native folder approval pending)
+
+SYS-06 / SYS-04 / MEDIA-01 / UI-02. Settings > Backups, local SAF folder/USB-only export, all core records/original ink/photos/layouts, read-back SHA verification, manual/daily/retained pre-update/pre-restore archives, bounded path-safe photo staging and explicit validated atomic restore/undo. API keys/Android permissions excluded; archives are plaintext and remain local. No Mac copy, cloud upload, broad storage grant or direct native board replacement.
+
+48 Flutter regressions and4 Python/actual Java-policy checks pass; initial missing restore failure reproduced first. Atomic restore revision/privacy/undo/disk failure, canceled folder/restore, export isolation/no credential fields, malformed records/settings/layouts and actual native archive traversal/duplicates/extra-file guards covered. Dart analysis clean. Final standard offline debug/release build13s/118tasks; ARM32 only, no archives/docs in APK. Checked same-identity updater installedcode19 overcode18; no uninstall/data clear/system/launcher change. Initial feature upgrade preserves data normally; external backup starts after folder approval. Existing Photo Wall/ink/user preferences preserved.
+
+Native Backups page screenshot inspected, DocumentsUI folder picker opened. Folder approval is still pending; no actual backup archive created and no native restore/roundtrip claim yet. Backup APK is locally installed but not yet a GitHub Release. User must choose/grant the destination before first write. Technical format/bounds/retention and unreadable-primary-store recovery limitation in BACKUPS.md. Do not replace household data to test restore; a canceled import preview can verify readability safely. No backup bytes or household records copied to Mac or public source.
+
+APK artifacts/HomeBoard-Next-0.1.16-armv7.apk SHA256 `8e42361f37dee070c4f56a7be72240b194c78d8bc53463c74755f480bf57c4b1`, 23246337bytes. Latest public stable remains0.1.15. Hosted CI from prior activation remains queued, not verified successful. No extra model request.
+
 # Release 0.1.15/code18 — GitHub app updates
 
 SYS-05 / DEV-01 / UI-02. Calendar integration excluded. Added Settings > App updates with public repository source (preetham-salehundam/homeboard-next), manual check, optional quiet daily checking while the app runs, release notes, explicit checked APK download/cancel and Android permission/installer actions. Board records, personal key, original ink, layouts, themes and Photo Wall preserved. No extra model call or launcher/system permission change.

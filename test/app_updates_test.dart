@@ -48,7 +48,7 @@ void main() {
         .setMockMethodCallHandler(AndroidBoardRepository.channel, (call) async {
           calls.add(call.method);
           expect(call.arguments, null);
-          if (call.method == 'updatesStatus')
+          if (call.method == 'updatesStatus') {
             return {
               ...base,
               'repository': 'example/homeboard',
@@ -57,6 +57,7 @@ void main() {
               'ready': true,
               'canInstall': true,
             };
+          }
           expect(call.method, 'updatesInstall');
           return null;
         });

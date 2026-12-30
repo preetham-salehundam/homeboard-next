@@ -80,3 +80,6 @@ Experimental model-comparison/image-test screens, native dummy routes and bundle
 
 ## 0.1.15 GitHub app updates
 Settings > App updates checks this public repository’s stable releases, shows notes, and offers checked APK download plus Android’s user-approved installer. Optional daily checks stay quiet while HomeBoard runs, including Photo Wall. Records/ink/key remain local. No token, silent install or calendar integration. See docs/OTA_UPDATES.md for signing, release naming and verified limits.
+
+## 0.1.16 display/USB backups
+Settings > Backups exports board data, handwriting, photos and layouts into a user-selected local folder that survives uninstall. First/manual/daily and pre-update/pre-restore snapshots are read-back verified. Restore previews counts and replaces records only after confirmation and a current-board backup. API keys excluded; archives contain private data and stay off GitHub/Mac. See docs/BACKUPS.md for retention, limits and actual device evidence.

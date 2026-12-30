@@ -205,6 +205,10 @@ class AppUpdates(private val context: Context) {
         val release = candidate() ?: error("Check for a newer release first.")
         require(status()["ready"] == true) { "Download the update first." }
         validate(readyFile, release)
+        // An unreadable/missing backup destination blocks installation rather
+        // than falsely reporting protection. This snapshot excludes credentials.
+        val board = File(context.filesDir,"board-v1.json")
+        if(synchronized(BoardFileAccess.lock){board.exists()||File(board.path+".bak").exists()})BoardBackups(context).create("before-update")
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.updates", readyFile)
         // Android verifies the APK signature and asks the user before installing.
         return Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")

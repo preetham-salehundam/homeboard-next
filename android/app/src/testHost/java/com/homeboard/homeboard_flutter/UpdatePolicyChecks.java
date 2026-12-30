@@ -43,5 +43,13 @@ public final class UpdatePolicyChecks {
         libs.add("lib/arm64-v8a/libapp.so");
         rejects(() -> UpdatePolicy.archive("com.homeboard.homeboard_flutter", "0.1.15", 18, 29, set("signer"), libs, "0.1.15", 17, 29, set("signer")));
         System.out.println("Update URL, version, package, signing-identity, ABI and downgrade guards passed.");
+        BackupPolicy.entries(Arrays.asList("board.json", "manifest.json", "photos/0.img"), set("board.json", "photos/0.img"), Arrays.asList("photos/0.img"));
+        BackupPolicy.entries(Arrays.asList("board.json", "manifest.json"), set("board.json"), Arrays.asList());
+        rejects(() -> BackupPolicy.entries(Arrays.asList("board.json", "manifest.json", "../key"), set("board.json", "../key"), Arrays.asList()));
+        rejects(() -> BackupPolicy.entries(Arrays.asList("board.json", "board.json", "manifest.json"), set("board.json"), Arrays.asList()));
+        rejects(() -> BackupPolicy.entries(Arrays.asList("board.json", "manifest.json", "photos/../../key"), set("board.json", "photos/../../key"), Arrays.asList("photos/../../key")));
+        rejects(() -> BackupPolicy.entries(Arrays.asList("board.json", "manifest.json", "photos/1.img"), set("board.json", "photos/1.img"), Arrays.asList("photos/1.img")));
+        rejects(() -> BackupPolicy.entries(Arrays.asList("board.json", "manifest.json"), set("board.json", "api-key.json"), Arrays.asList()));
+        System.out.println("Backup traversal, duplicates, missing entries and extra-file guards passed.");
     }
 }

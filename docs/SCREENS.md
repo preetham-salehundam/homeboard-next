@@ -36,3 +36,5 @@ Scribble defaults to full canvas; existing pending drafts resume in bottom revie
 0.1.14 supersedes model-test pages: AI settings show only SuperVL free model, key/on-off/remove/save controls; no dummy/image/quota/storage-test buttons. After local ML Kit read, preview recognized passages with provider notice and Cancel/Send text to Super VL. Returned review rows remain unchecked. Existing drafts use Organize with Super VL. Save selected stays the sole record-creation action.
 
 0.1.15 Settings > App updates: repository field/Done IME, optional daily switch, separate Save/Check now, last successful check, errors, newer-version notes, Download/cancel and Android permission/Install. No automatic modal/download/installer; Photo Wall unaffected.
+
+0.1.16 Settings > Backups: local display/USB folder picker, read-back verified first/manual archive, daily switch, latest real backup time/file, error state, Restore backup picker and counts-only destructive confirmation. API keys excluded; no backup appears in GitHub or on Mac. USB write/read-back must finish before disconnecting.

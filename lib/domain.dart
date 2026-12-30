@@ -500,6 +500,18 @@ class BoardService extends ChangeNotifier {
   }
 
   bool get canUndo => _undo != null && !busy && !preview;
+  Future<void> restoreBackup(
+    BoardData snapshot, {
+    required int expectedRevision,
+  }) => _commit((current) {
+    if (current.revision != expectedRevision) {
+      throw StateError(
+        'The board changed. Review the backup again before restoring.',
+      );
+    }
+    final checked = validateBackupData(jsonEncode(snapshot.toJson()));
+    return checked.copy(photoWall: current.photoWall || checked.photoWall);
+  });
   Future<void> undo() async {
     final old = _undo;
     if (old == null) return;
@@ -921,4 +933,116 @@ BoardData filledSampleBoard(DateTime now) {
         BoardItem(id: 'filled-n-$i', title: notes[i], kind: 'note'),
     ],
   );
+}
+
+BoardData validateBackupData(String json) {
+  if (utf8.encode(json).length > 8000000) {
+    throw const FormatException('Backup board is too large.');
+  }
+  final raw = jsonDecode(json);
+  const keys = {
+    'schema',
+    'revision',
+    'events',
+    'items',
+    'strokes',
+    'inkReview',
+    'photos',
+    'palette',
+    'photoWall',
+    'photoIntervalSeconds',
+    'listDensity',
+    'layouts',
+  };
+  if (raw is! Map || raw.keys.any((k) => !keys.contains(k))) {
+    throw const FormatException('Unexpected backup data.');
+  }
+  final board = BoardData.decode(json);
+  bool id(String value) => value.isNotEmpty && value.length <= 128;
+  if (board.revision < 0 ||
+      !['night', 'light', 'buckeye'].contains(board.palette) ||
+      !['compact', 'comfortable', 'spacious'].contains(board.listDensity) ||
+      ![0, 10, 30, 60, 300].contains(board.photoIntervalSeconds) ||
+      board.events.length + board.items.length > 20000 ||
+      board.strokes.length > 20000 ||
+      board.inkReview.length > 1000 ||
+      board.photos.length > 1000) {
+    throw const FormatException('Unsupported backup settings or size.');
+  }
+  final records = <String>{};
+  for (final e in board.events) {
+    final date = DateTime.tryParse(e.date);
+    if (!id(e.id) ||
+        !records.add(e.id) ||
+        e.title.trim().isEmpty ||
+        e.title.length > 300 ||
+        date == null ||
+        dayKey(date) != e.date ||
+        date.year < 2000 ||
+        date.year > 2100 ||
+        (e.start == null) != (e.end == null) ||
+        e.start != null &&
+            (e.start! < 0 || e.end! > 1440 || e.end! <= e.start!)) {
+      throw const FormatException('Invalid backup appointment.');
+    }
+  }
+  for (final e in board.items) {
+    if (!id(e.id) ||
+        !records.add(e.id) ||
+        !['task', 'grocery', 'note'].contains(e.kind) ||
+        e.title.trim().isEmpty ||
+        e.title.length > 2000) {
+      throw const FormatException('Invalid backup list or note.');
+    }
+  }
+  final strokes = <String>{};
+  int points = 0;
+  for (final stroke in board.strokes) {
+    if (!id(stroke.id) || !strokes.add(stroke.id)) {
+      throw const FormatException('Duplicate backup strokes.');
+    }
+    for (final p in stroke.points) {
+      if (++points > 250000 ||
+          !p.x.isFinite ||
+          !p.y.isFinite ||
+          p.x.abs() > 1000000 ||
+          p.y.abs() > 1000000 ||
+          p.t < 0) {
+        throw const FormatException('Invalid backup handwriting.');
+      }
+    }
+  }
+  final reviews = <String>{};
+  for (final e in board.inkReview) {
+    if (!id(e.id) ||
+        !reviews.add(e.id) ||
+        e.rawText.length > 8000 ||
+        e.title.length > 2000 ||
+        !['unknown', 'event', 'task', 'grocery', 'note'].contains(e.kind) ||
+        e.strokeIds.length > 2000 ||
+        !e.strokeIds.every(id) ||
+        e.groceries.length > 100 ||
+        e.groceries.any((t) => t.length > 300) ||
+        e.candidates.length > 5 ||
+        e.candidates.any((t) => t.length > 8000) ||
+        e.addedIds.length > 100 ||
+        !e.addedIds.every(id)) {
+      throw const FormatException('Invalid backup review draft.');
+    }
+    // Missing source ink/fields are preserved as pending drafts, never executed.
+  }
+  final photo = RegExp(
+    r'^/data/(?:user/[0-9]+|data)/com\.homeboard\.homeboard_flutter/files/photos/[a-fA-F0-9-]+\.img$',
+  );
+  if (board.photos.any((p) => !photo.hasMatch(p)) ||
+      board.photos.toSet().length != board.photos.length) {
+    throw const FormatException('Invalid restored photo paths.');
+  }
+  for (final entry in board.layouts.entries) {
+    if (!['portrait', 'landscape'].contains(entry.key) ||
+        !layoutValid(entry.value)) {
+      throw const FormatException('Invalid backup layout.');
+    }
+  }
+  return board;
 }

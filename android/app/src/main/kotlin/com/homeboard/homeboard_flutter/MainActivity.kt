@@ -23,6 +23,8 @@ class MainActivity: FlutterActivity() {
     private val aiWorker=Executors.newSingleThreadExecutor()
     private val updateWorker=Executors.newSingleThreadExecutor()
     private val updates by lazy { AppUpdates(applicationContext) }
+    private val backups by lazy { BoardBackups(applicationContext) }
+    private var backupPicker:MethodChannel.Result?=null
     private val ai by lazy { OpenRouterBridge(this) }
     private val store by lazy { AtomicFile(File(filesDir,"board-v1.json")) }
     private var photoResult:MethodChannel.Result?=null
@@ -31,6 +33,24 @@ class MainActivity: FlutterActivity() {
         super.configureFlutterEngine(engine)
         MethodChannel(engine.dartExecutor.binaryMessenger,"com.homeboard.flutter/device").setMethodCallHandler { call,result ->
             when(call.method) {
+                "backupStatus", "backupAutomatic", "backupDaily", "backupNow", "backupFinishRestore" -> backupBackground(result) {
+                    when(call.method) {
+                        "backupStatus" -> backups.status()
+                        "backupAutomatic" -> backups.automatic(call.argument<Boolean>("enabled")==true)
+                        "backupDaily" -> backups.daily()
+                        "backupNow" -> backups.create(call.argument<String>("kind")?:"manual",call.argument<String>("json"))
+                        else -> {backups.finishRestore(call.argument<String>("token")?:"",call.argument<Boolean>("keep")==true);null}
+                    }
+                }
+                "backupFolder", "backupRestoreFile" -> {
+                    if(backupPicker!=null){result.error("backup_busy","A backup file picker is already open.",null)}else{
+                        backupPicker=result
+                        try {
+                            if(call.method=="backupFolder")startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION),42)
+                            else startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply{type="*/*";addCategory(Intent.CATEGORY_OPENABLE);addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)},43)
+                        }catch(_:Exception){backupPicker=null;result.error("backup_unavailable","The Android file picker is unavailable on this firmware.",null)}
+                    }
+                }
                 "updatesCancelDownload" -> { updates.cancelDownload();result.success(null) }
                 "updatesStatus", "updatesSave", "updatesCheck", "updatesAutoCheck", "updatesDownload", "updatesInstall" -> updateWorker.execute {
                     try {
@@ -70,8 +90,9 @@ class MainActivity: FlutterActivity() {
                         runOnUiThread { result.error("ai_unavailable",message,null) }
                     }
                 }
-                "load" -> background(result) { if(store.baseFile.exists()||File(store.baseFile.path+".bak").exists()) String(store.readFully(),Charsets.UTF_8) else null }
+                "load" -> background(result) { synchronized(BoardFileAccess.lock){if(store.baseFile.exists()||File(store.baseFile.path+".bak").exists()) String(store.readFully(),Charsets.UTF_8) else null} }
                 "save" -> background(result) {
+                    synchronized(BoardFileAccess.lock){
                     val json=call.argument<String>("json")?:error("Missing board")
                     require(json.length<=8_000_000){"Board is too large"}
                     val next=JSONObject(json)
@@ -81,6 +102,7 @@ class MainActivity: FlutterActivity() {
                     val output=store.startWrite()
                     try { output.write(json.toByteArray(Charsets.UTF_8));store.finishWrite(output) }catch(t:Throwable){store.failWrite(output);throw t}
                     null
+                    }
                 }
                 "recognize" -> recognize(call.argument<List<Map<String,Any>>>("strokes")?:emptyList(),result)
                 "photos" -> {
@@ -96,6 +118,7 @@ class MainActivity: FlutterActivity() {
     }
     override fun onDestroy(){updateWorker.shutdownNow();aiWorker.shutdownNow();worker.shutdown();super.onDestroy()}
     private fun background(result:MethodChannel.Result, action:()->Any?){worker.execute{try{val value=action();runOnUiThread{result.success(value)}}catch(_:Exception){runOnUiThread{result.error("operation_failed","The local operation failed. Existing board data has been preserved.",null)}}}}
+    private fun backupBackground(result:MethodChannel.Result, action:()->Any?){worker.execute{try{val value=action();runOnUiThread{result.success(value)}}catch(t:Exception){val message=if(t is IllegalArgumentException||t is IllegalStateException)t.message?:"Backup operation failed. Current data is kept." else "Backup unavailable. Check the local folder or USB drive. Current data is kept.";runOnUiThread{result.error("backup_failed",message,null)}}}}
     private fun recognize(lines:List<Map<String,Any>>,result:MethodChannel.Result) {
         if(lines.isEmpty()){result.error("empty","Select some handwriting first.",null);return}
         val id=DigitalInkRecognitionModelIdentifier.fromLanguageTag("en-US")!!
@@ -119,6 +142,13 @@ class MainActivity: FlutterActivity() {
     @Deprecated("Platform callback used for Android 10 document picker")
     override fun onActivityResult(request:Int,code:Int,data:Intent?){
         super.onActivityResult(request,code,data)
+        if(request==42||request==43){
+            val result=backupPicker?:return;backupPicker=null
+            val uri=data?.data
+            if(code!=Activity.RESULT_OK||uri==null){result.success(null);return}
+            backupBackground(result){if(request==42)backups.chooseFolder(uri,data.flags)else backups.prepareRestore(uri)}
+            return
+        }
         if(request!=41)return
         val result=photoResult?:return;photoResult=null
         if(code!=Activity.RESULT_OK){result.success(emptyList<String>());return}
