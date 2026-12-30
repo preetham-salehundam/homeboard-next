@@ -1,0 +1,49 @@
+{
+  "test": "super-vl-v2-image-v1",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "appVersion": "0.1.13",
+  "versionCode": 14,
+  "capturedAt": "2026-12-30T08:36:40.658093+00:00",
+  "fixture": "assets/samples/super-vl-handwriting-v1.png",
+  "fixtureSha256": "c37230582f054303b0c54db2ce59c496ac7805122419b74c31b0f7624b5007cc",
+  "syntheticGeneratedHandwriting": true,
+  "request": {
+    "attempts": 1,
+    "retries": 0,
+    "imageInput": true,
+    "expectedTranscriptionProvided": false,
+    "localDate": "2026-12-30",
+    "utcOffsetMinutes": -300,
+    "prompt": "super-vl-v2 plus image-v1 instructions",
+    "responseFormat": "strict json_schema passages+items",
+    "provider": {
+      "require_parameters": true,
+      "allow_fallbacks": false,
+      "max_price": {
+        "prompt": 0,
+        "completion": 0
+      }
+    }
+  },
+  "outcome": {
+    "httpStatus": 503,
+    "modelOutput": null,
+    "nativeSeconds": null,
+    "qualityScore": null,
+    "displayedReport": "HTTP 503: No provider currently meets the requested model and routing requirements. Your drafts are kept.\nOne attempt only; no retry. Nothing saved.",
+    "cause": "Not established; sanitized HTTP status only. UI explanation is generic status mapping, not a raw provider reason.",
+    "classification": "TRANSPORT_FAILED_NO_HANDWRITING_QUALITY_EVIDENCE"
+  },
+  "recordsSaved": false,
+  "householdDataSent": false,
+  "keyReturnedOrLogged": false,
+  "otherModelCalls": 0,
+  "stoppedNoRetry": true,
+  "evidence": {
+    "landscapeScreenshot": "artifacts/super-vl-image-result.png",
+    "portraitScreenshot": "artifacts/super-vl-image-portrait.png",
+    "uiXml": "artifacts/super-vl-image-result.xml",
+    "apk": "artifacts/HomeBoard-Next-0.1.13-armv7.apk",
+    "apkSha256": "947c04a22db663d3f30d7ae2e5183ed981a23b75657b399916e602763719fcce"
+  }
+}

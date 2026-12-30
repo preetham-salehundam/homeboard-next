@@ -1,0 +1,30 @@
+{
+  "fixture": "assets/samples/super-vl-handwriting-v1.png",
+  "sha256": "c37230582f054303b0c54db2ce59c496ac7805122419b74c31b0f7624b5007cc",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "bytes": 2081033,
+  "source": "Built-in image_gen; generated fictional handwriting, not human-written ink",
+  "prompt": "Use case: photorealistic-natural. Asset type: fictional handwritten OCR stress-test fixture. Generate a straight-on close-up photo of a small off-white dry-erase surface. Only two handwritten groups, no people or objects or other text. Make the writing moderately difficult: ordinary rushed uneven cursive mixed with printed letters, variable baseline, some connected letters, cramped spacing, blue marker with uneven pressure, realistic penmanship rather than typeset text. Still decipherable by a careful human. Group 1 in upper half: first line exactly \"Bike svc tmrw\"; second line starts with \"3:30p\" clearly crossed out with a single dark strike-through, followed by replacement \"4:15p–5p\" with a small arrow pointing from the canceled time to the replacement. Group 2 below, separated by whitespace: first line exactly \"shop: 2x oat milk, beer +\"; second line exactly \"tortilla chips (family size)\". Two groups total. Do not include the explanation, do not write dates, do not add labels or headings. Landscape image, all marks inside margins, no perfect calligraphy, no large easy font, no watermark.",
+  "referenceDate": "2026-12-30",
+  "expected": [
+    {
+      "kind": "event",
+      "title": "Bike service",
+      "date": "2026-12-31",
+      "start": 975,
+      "end": 1020
+    },
+    {
+      "kind": "grocery",
+      "groceries": [
+        "2x oat milk",
+        "beer",
+        "tortilla chips (family size)"
+      ]
+    }
+  ],
+  "expectedValuesSentToModel": false
+}

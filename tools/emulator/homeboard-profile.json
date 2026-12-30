@@ -1,0 +1,17 @@
+{
+  "name": "HomeBoard_API29_32inch",
+  "status": "PLANNED_NOT_CREATED_OR_BOOTED",
+  "androidApi": 29,
+  "diagonalInches": 32,
+  "portraitPixels": [1080, 1920],
+  "landscapePixels": [1920, 1080],
+  "effectiveDensityDpi": 173,
+  "fontScale": 1.0,
+  "ramMiB": 2048,
+  "orientations": ["portrait", "landscape"],
+  "systemImageOnAppleSilicon": "system-images;android-29;google_apis;arm64-v8a",
+  "systemImageOnLinuxX64CI": "system-images;android-29;google_apis;x86_64",
+  "physicalDeviceAbi": "armeabi-v7a",
+  "apkRequirement": "Separate emulator debug ABI/package needed; current delivered ARM32 APK is for physical device only.",
+  "limits": ["No Fujia firmware or Allwinner GPU/driver emulation", "No microphone/touch/audio or boot parity", "No ARM32 native inference/performance parity"]
+}

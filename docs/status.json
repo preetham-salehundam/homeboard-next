@@ -1,0 +1,240 @@
+{
+  "version": "0.1.15",
+  "stage": "INSTALLED_GITHUB_UPDATER_PUBLICATION_PENDING",
+  "features": {
+    "HOME-01": "PARTIAL",
+    "HOME-02": "IMPLEMENTED",
+    "CAL-01": "IMPLEMENTED",
+    "CAL-11": "VERIFIED",
+    "TASK-01": "IMPLEMENTED",
+    "TASK-02": "PARTIAL",
+    "INK-01": "PARTIAL",
+    "INK-02": "PARTIAL",
+    "INK-03": "PARTIAL",
+    "MEDIA-01": "VERIFIED",
+    "MEDIA-02": "PARTIAL",
+    "CLK-01": "VERIFIED",
+    "UI-01": "IMPLEMENTED",
+    "UI-02": "PARTIAL",
+    "SYS-01": "PARTIAL",
+    "SYS-02": "PARTIAL",
+    "SYS-04": "IMPLEMENTED",
+    "MOB-01": "PLANNED",
+    "MOB-02": "PLANNED",
+    "AI-01": "PARTIAL",
+    "WTH-01": "PLANNED",
+    "SYNC-01": "PLANNED",
+    "UI-07": "VERIFIED",
+    "SYS-05": "PARTIAL",
+    "DEV-01": "PARTIAL",
+    "DEV-02": "PLANNED"
+  },
+  "evidence": {
+    "flutter_tests": "43 passed; artifacts/flutter-test-0.1.15.txt",
+    "dart_analysis": "No issues found; artifacts/dart-analysis-0.1.15.txt",
+    "build": "standard offline debug/release56s/118tasks; artifacts/gradle-0.1.15.txt",
+    "device": "same-identity code18 install, provider/cache/ABI verified; UI activation in progress",
+    "handwriting": "native ML Kit read existing Tennis6pm into one draft; broad mixed-layout/offline accuracy unverified",
+    "secureStorage": "native round trip passed on0.1.5; hardware-backed=false; crypto unchanged in0.1.6; artifacts/keystore-check-0.1.5.txt",
+    "provider": "ONE_PRODUCTION_TEXT_REQUEST_HTTP200_SCHEMA_VALID_TIME_ERROR_OBSERVED_UNDONE;_NO_RETRY;_FINAL_PROMPT_NOT_REMOTELY_RETESTED",
+    "apk": "artifacts/HomeBoard-Next-0.1.15-armv7.apk",
+    "sha256": "7192601a6546be509d09eee51c79349e671871cd09def941bc9e173a1df0bbb2",
+    "updatePolicy": "4 Python tests pass including actual Java app policy compiled/run on JDK17"
+  },
+  "weekMockups": {
+    "status": "VERIFIED",
+    "spec": "docs/WEEK_OPTIONS.md",
+    "note": "Selected dashboard implemented and screenshot-checked;0.1.3 native filled preview checked in both orientations. Hardware drag/resize and boot/soak remain pending."
+  },
+  "filledPreview": {
+    "data": "MOCK",
+    "implementation": "IMPLEMENTED",
+    "events": 105,
+    "groceries": 24,
+    "tasks": 24,
+    "notes": 10,
+    "persistence": "session-only, no sample writes",
+    "rendering": "VERIFIED_BOTH_DEVICE_ORIENTATIONS",
+    "capacityLimit": "105 appointments require internal week scrolling; about two day cards simultaneously in landscape, more title wrapping in portrait. All7 dates/events remain reachable."
+  },
+  "delivery": {
+    "spec": "docs/DELIVERY.md",
+    "githubRemote": "preetham-salehundam/homeboard-next",
+    "hostedCi": "ACTIVATION_PENDING",
+    "updater": "SIGNED_LOCAL_APK_CHECK_INSTALL_VERIFIED;_GITHUB_RELEASE_DOWNLOAD_UNTESTED",
+    "inAppOta": "CHECK_DOWNLOAD_INSTALL_CLIENT_IMPLEMENTED;_NATIVE_NEWER_UPGRADE_PENDING",
+    "emulator": "PROFILE_ONLY_NOT_CREATED"
+  },
+  "scribbleOptions": {
+    "status": "IMPLEMENTED",
+    "spec": "docs/SCRIBBLE_OPTIONS.md",
+    "options": [
+      "A focused review",
+      "B bottom review tray",
+      "C context card"
+    ],
+    "selected": "B batch write/review",
+    "capture": "artifacts/0.1.6-review-landscape.png",
+    "fieldExtraction": "MLKIT_LOCAL_TEXT_TO_SUPER_VL_TEXT_V3_PREVIEW_REVIEW_DOMAIN_COMMIT",
+    "localLlm": "NOT_BENCHMARKED",
+    "openRouter": "SUPER_VL_FREE_TEXT_ONLY_EXISTING_ENCRYPTED_KEY",
+    "batchFlow": {
+      "status": "IMPLEMENTED",
+      "writingReference": "docs/references/scribble-options/batch-write.png",
+      "reviewReference": "docs/references/scribble-options/batch-review.png",
+      "defaultProposal": "write-all-then-explicit-review",
+      "grouping": "IMPLEMENTED_HEURISTIC_WITH_MANUAL_CORRECTION",
+      "selectedSave": "ATOMIC_PERSISTENT_TESTED_IN_HOST_SUITE",
+      "rendering": "VERIFIED_BOTH_DEVICE_ORIENTATIONS",
+      "aiRefresh": "IMPLEMENTED_CONFIRMED_WITH_UNDO_MOCK_PROVIDER_TESTED"
+    }
+  },
+  "openRouterDiagnostics": {
+    "status": "VERIFIED_REPRODUCED_PROVIDER_THROTTLE",
+    "spec": "docs/OPENROUTER_DIAGNOSTICS.md",
+    "keyAccess": "HTTP200",
+    "dailyQuotaBeforeAttempt": {
+      "used": 0,
+      "limit": 1000,
+      "remaining": 1000
+    },
+    "inferenceAttempt": "HTTP429_UPSTREAM_PROVIDER_THROTTLING_RETRY_AFTER5_SECONDS",
+    "successfulInference": "TEXT_HTTP200_SCHEMA_VALID_SEMANTIC_TIME_ERROR_NOT_AUTOMATION_READY",
+    "guardrail": "USER_SCREENSHOT_MODEL_ALLOWLIST_ONLY;_UNCHANGED",
+    "secrets": "KEY_NEVER_RETURNED_OR_LOGGED",
+    "latestRetry": {
+      "at": "2026-12-30T02:13:12.909437-05:00",
+      "result": "FRESH_HTTP429_UPSTREAM_PROVIDER_RETRY_AFTER5",
+      "observedSeconds": 4.32,
+      "evidence": "artifacts/openrouter-retry-result.json",
+      "recordsChanged": false
+    },
+    "providerActivityConfirmation": "USER_UPSTREAM_REQUESTS_SCREENSHOT_DECART_HTTP429_ATTEMPTS1",
+    "sameModelFreeRoutes": {
+      "source": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3:free/endpoints",
+      "providers": [
+        "Decart"
+      ],
+      "alternateFreeProviderListed": false
+    },
+    "replacement": {
+      "model": "recursive/flint-v1.1:free",
+      "provider": "Recursive",
+      "client": "IMPLEMENTED_INSTALLED_OPTION_VERIFIED",
+      "responseMode": "JSON_OBJECT_WITH_IDENTICAL_STRICT_LOCAL_VALIDATION",
+      "latestAliasPolicy": "REJECTED_INVALID_ALLOWED_MODELS",
+      "pinnedPolicySave": "PENDING_USER_CONFIRMATION",
+      "liveInference": "NOT_ATTEMPTED",
+      "selectedModelChanged": false
+    },
+    "nemotronAssessment": {
+      "status": "DUMMY_ONLY_LIVE_TRANSPORT_VERIFIED_FULL_BATCHES_REJECTED",
+      "spec": "docs/NEMOTRON_DUMMY_TESTS.md",
+      "results": "docs/results/MODEL_COMPARISON.md",
+      "superVL": {
+        "http": 200,
+        "nativeSeconds": 8.72,
+        "accepted": false
+      },
+      "lightning": {
+        "http": 200,
+        "nativeSeconds": 5.86,
+        "accepted": false
+      },
+      "realHouseholdUse": "EXPLICIT_TEXT_PREVIEW_REVIEW_ONLY;_NO_IMAGES_OR_AUTOEXECUTION",
+      "images": "ONE_SYNTHETIC_IMAGE_HTTP503_NO_MODEL_OUTPUT;_HOUSEHOLD_IMAGES_BLOCKED",
+      "retryPolicy": "NO_AUTOMATIC_RETRY;_NEW_REQUEST_ONLY_EXPLICITLY_REVIEWED_TEXT"
+    },
+    "glmDummyFollowup": {
+      "attempts": 1,
+      "at": "2026-12-30T02:57:23.827734-05:00",
+      "http": 429,
+      "modelOutput": false,
+      "nvidiaRetries": 0,
+      "evidence": "docs/results/glm-dummy-2026-12-30.json",
+      "status": "STOPPED_NO_RETRY"
+    },
+    "gemmaComparison": {
+      "status": "ONE_EACH_HTTP429_NO_MODEL_OUTPUT_STOPPED",
+      "models": [
+        "google/gemma-4-26b-a4b-it:free",
+        "google/gemma-4-31b-it:free"
+      ],
+      "evidence": "docs/results/gemma-dummy-2026-12-30.json",
+      "priorModelRetries": 0
+    },
+    "activeModel": "nvidia/nemotron-3.5-super-vl:free"
+  },
+  "superVlPromptRevision": {
+    "version": "super-vl-v2",
+    "status": "ONE_KNOWN_DUMMY_BATCH_VERIFIED_10_OF10_GENERAL_EFFECT_UNVERIFIED",
+    "asset": "android/app/src/main/assets/prompts/super_vl_v2.json",
+    "spec": "docs/SUPER_VL_PROMPT_V2.md",
+    "remoteCalls": 1,
+    "oldResultsPreserved": true,
+    "groceryFallback": "BEER_DRINKS_CHIPS_COMMON_BEVERAGES_SNACKS_UNREVIEWED",
+    "liveEvidence": "docs/results/super-vl-v2-dummy-2026-12-30.json",
+    "nativeSeconds": 9.47,
+    "heldOutEvaluation": false,
+    "recordsSaved": false
+  },
+  "imageDiagnostic": {
+    "status": "REMOVED_RUNTIME_ARCHIVED_HTTP503_RESULT",
+    "spec": "docs/SUPER_VL_IMAGE_TEST.md",
+    "fixture": "assets/samples/super-vl-handwriting-v1.png",
+    "fixtureSha256": "c37230582f054303b0c54db2ce59c496ac7805122419b74c31b0f7624b5007cc",
+    "synthetic": true,
+    "expectedTranscriptionSent": false,
+    "householdInkUploaded": false,
+    "remoteCalls": 1,
+    "recordsSaved": false,
+    "http": 503,
+    "retries": 0,
+    "qualityVerified": false,
+    "evidence": "docs/results/super-vl-image-2026-12-30.json",
+    "rawTextGuardShorthandSupport": "UNVERIFIED_LIVE;_HOST_FIXTURE_REJECTS_TMRW_AND_P_SHORTHAND"
+  },
+  "textReview": {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": "super-vl-text-v3.1",
+    "status": "IMPLEMENTED_HOST_VERIFIED_TEXT_TRANSPORT_HTTP200",
+    "previewEverySend": true,
+    "automaticExecution": false,
+    "domainOperation": "BoardService.commitInkReview",
+    "testsUiRemoved": true,
+    "historicalEvidencePreserved": true,
+    "imagesUploaded": false,
+    "liveCalls": 1,
+    "liveResult": "HTTP200_VALID_SCHEMA_BUT_LOCAL_TIME_SHIFT_OBSERVED;_DRAFTS_UNDONE;_CODE17_NOW_REJECTS_THIS_ERROR_OFFLINE",
+    "finalPromptRemoteEvaluation": false,
+    "recordsCreatedByAgent": 0,
+    "unattendedActions": false,
+    "localTimeDurationChecks": true,
+    "shorthand": [
+      "tmrw",
+      "tomo",
+      "a/p time suffix"
+    ]
+  },
+  "appUpdates": {
+    "status": "HOST_AND_NATIVE_MISSING_RELEASE_CHECK_VERIFIED",
+    "spec": "docs/OTA_UPDATES.md",
+    "repository": "preetham-salehundam/homeboard-next",
+    "public": true,
+    "automaticDefault": false,
+    "intervalHours": 24,
+    "silentInstall": false,
+    "photoWallOverlays": false,
+    "calendarIntegration": "EXCLUDED_PER_USER",
+    "nativeE2eUpgrade": "PENDING_HIGHER_RELEASE_AND_ANDROID_USER_APPROVAL",
+    "nativeInitialCheck": "HTTP404_NO_PUBLIC_STABLE_RELEASE_HONEST_ERROR"
+  },
+  "sourcePublication": {
+    "status": "AUDITED_PREPARED",
+    "publicBranch": "main",
+    "privateHistoryBranch": "master",
+    "workEmailHistoryPushed": false,
+    "credentialPatternFindings": 0,
+    "historicalBlobsScanned": 298
+  }
+}

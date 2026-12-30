@@ -1,0 +1,9 @@
+# HomeBoard Next instructions
+
+Read README.md and docs before changes. Preserve the original ../HomeBoard, Fujia app, settings and data. Flutter is explicitly requested for this separate app. Target Android10/API29 and armeabi-v7a; never assume ARM64 libraries work. Use live Flutter text/vector icons and bundled Inter, no screenshots or WebViews for UI. Keep approved Nightboard colors selectable; preserve independent orientation layouts.
+
+Record affected feature IDs, spec/status/changelog and actual test evidence. Bump pubspec.yaml and version.properties before a subsequent delivered APK; never relabel a stale build. Build with standard Gradle and run target-device checks. Screenshots are evidence, not proof of physical-panel sharpness, handwriting accuracy, boot behavior or long-term performance.
+
+All UI and future phone/API mutations use BoardService and BoardRepository, atomic persistence and validation. No direct database/filesystem writes from widgets, keys, household content logs, cloud ink upload or unauthenticated/open listeners. Never enable phone transport or change default HOME automatically. No firmware/root/SELinux changes. Preserve original ink and review conversions. First launch is empty real data; sample mode stays labeled/read-only and never seeds storage. Microphone diagnostics stay paused.
+
+No task truncation in week cards: all events, start time or All day, content-sized cards and internal scrolling. Large touch targets/readable type. Photo Wall must conceal household content across Back, restart and rotation. Keep exact eleven dock actions/order and content sizing, 72dp widths, portrait left / landscape bottom. Drawing/recognition and future integrations must expose real errors, never fake success. Dragging preserves other widget sizes; plan collisions atomically and preview relocations; reject impossible moves. No grid guides over content.

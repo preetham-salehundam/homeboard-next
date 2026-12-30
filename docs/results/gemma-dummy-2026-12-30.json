@@ -1,0 +1,23 @@
+{
+  "dataset": "fixed fictional v1, local_date2026-12-30, no household input",
+  "promptVersionConfigured": "baseline-v1; not SuperVLv2",
+  "authorization": "User specifically permitted one call to each Gemma after initially asking for offline SuperVL prompt work. Both allowlist saves reported successful.",
+  "results": [
+    {
+      "model": "google/gemma-4-26b-a4b-it:free",
+      "at": "2026-12-30T03:11:14.929991-05:00",
+      "attempts": 1,
+      "report": "HTTP 429: The model provider is rate limiting this request. Your drafts are kept.\nNo valid comparison result. Observed 0.67 seconds. Nothing saved."
+    },
+    {
+      "model": "google/gemma-4-31b-it:free",
+      "at": "2026-12-30T03:12:41.237033-05:00",
+      "attempts": 1,
+      "report": "HTTP 429: The model provider is rate limiting this request. Your drafts are kept.\nNo valid comparison result. Observed 0.22 seconds. Nothing saved."
+    }
+  ],
+  "modelOutput": false,
+  "qualityAssessment": "Not possible: both upstream429, no generated answer.",
+  "previousModelRetries": 0,
+  "retryPolicy": "Stopped; no further calls without a new explicit request."
+}

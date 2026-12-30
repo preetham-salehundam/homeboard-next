@@ -1,0 +1,23 @@
+{
+  "appVersion": "0.1.14",
+  "requestBuildCode": 16,
+  "deliveredBuildCode": 17,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "kind": "production recognized-text review, not experimental endpoint",
+  "attempts": 1,
+  "retries": 0,
+  "passageCount": 3,
+  "handwritingReRecognized": false,
+  "usedExistingMlKitDrafts": true,
+  "imagesOrStrokesUploaded": false,
+  "expectedOutputsProvided": false,
+  "http": 200,
+  "inferenceEvidence": "Native success path and locally validated suggestions banner",
+  "semantics": "One explicit clock time was shifted by the model; not acceptable for actions",
+  "responseDisposition": "User-visible review suggestions were restored with Undo review edit; no records created",
+  "followup": "Deterministic literal-time and duration guards plus v3.1 no-offset-conversion prompt; error reproduced then rejected offline",
+  "followupRemoteRetest": false,
+  "sourceTextOrRawResponseLogged": false,
+  "keyReturnedOrLogged": false,
+  "evidence": "Local screenshots in artifacts only; raw household text/response not copied into committed results"
+}
