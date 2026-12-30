@@ -1,3 +1,9 @@
+# 0.1.17 — Clear handwriting review and show canvas bounds
+
+- INK-01/03 / UI-02 / SYS-04: confirmed Clear review removes pending entries/hides added receipts, preserving ink, saved records and duplicate prevention; existing session undo supported.
+- Contrasting writing surface and precise accent border show actual writable area without changing coordinates or scaling existing ink.
+-50 Flutter checks and clean analysis; standard ARM32 build/in-place installation and native landscape/portrait screenshot checks passed. Real user review clearing canceled during device check; no model calls. Full evidence in docs/RELEASE.md.
+
 # SuperVLv2 known-case validation (same APK, no source change)
 
 - AI-01 / INK-03: newly user-authorized single dummy call returnedHTTP200/9.47s; actual batch accepted with10/10 known semantic checks. Duration, grocery arrays and ambiguous-time failures corrected on this development set. Full response/comparison saved under docs/results; no held-out or general accuracy claim.

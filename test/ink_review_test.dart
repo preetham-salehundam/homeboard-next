@@ -38,6 +38,75 @@ void main() {
   });
   final now = DateTime(2026, 12, 30, 10);
   test(
+    'Clear review removes pending rows and archives receipts without deleting ink or records',
+    () async {
+      final repo = ReviewRepository();
+      repo.data = BoardData(strokes: [line('a', 10, 20), line('b', 10, 160)]);
+      final service = BoardService(repo);
+      await service.initialize();
+      final saved = localInkDraft('Call the plumber', [
+        'a',
+      ], now).copy(checked: true);
+      final pending = localInkDraft('Bring a blanket', ['b'], now);
+      await service.saveInkReview([saved, pending]);
+      await service.commitInkReview([saved.id]);
+      final count = service.data.items.length;
+      await service.clearInkReview();
+      expect(service.data.items.length, count);
+      expect(service.data.strokes.length, 2);
+      expect(service.data.inkReview.length, 1);
+      expect(service.data.inkReview.single.archived, true);
+      expect(service.data.inkReview.single.added, true);
+      final roundtrip = BoardData.decode(jsonEncode(service.data.toJson()));
+      expect(roundtrip.inkReview.single.archived, true);
+      await service.undo();
+      expect(service.data.inkReview.length, 2);
+      expect(service.data.inkReview.first.archived, false);
+    },
+  );
+  testWidgets(
+    'Canvas border matches the writable hit area and review clearing requires confirmation',
+    (tester) async {
+      tester.view.physicalSize = const Size(1920, 1080);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final repo = ReviewRepository();
+      repo.data = BoardData(
+        strokes: [line('a', 10, 20)],
+        inkReview: [
+          localInkDraft('Bring a blanket', ['a'], now),
+        ],
+      );
+      final service = BoardService(repo);
+      await service.initialize();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: boardTheme('night'),
+          home: InkEditor(service: service),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester.getSize(find.byKey(const ValueKey('ink-writing-surface'))),
+        tester.getSize(find.byKey(const ValueKey('ink-canvas'))),
+      );
+      await tester.tap(find.text('Clear review'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(service.data.inkReview.length, 1);
+      await tester.tap(find.text('Clear review'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Clear review list'));
+      await tester.pumpAndSettle();
+      expect(service.data.inkReview, isEmpty);
+      expect(service.data.strokes.length, 1);
+      expect(service.data.items, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+  test(
     'Explicit local times and durations cannot be shifted by model timezone arithmetic',
     () {
       final source = localInkDraft('Soccer 8pm tomo', ['a'], now);

@@ -1,3 +1,15 @@
+# Release 0.1.17/code20 — Clear handwriting review and visible canvas
+
+INK-01 / INK-03 / UI-02 / SYS-04. Added confirmed Clear review in the drawer and full writing toolbar. Removes pending drafts and hides added passages while retaining original ink, saved records and duplicate-source receipts. Unsaved ink can be recognized again. Atomic BoardService operation with existing session undo; failure preserves visible drafts. Backward-compatible archived receipt flag survives persistence and validated backup restore.
+
+The exact aspect-fitted writing surface now has a contrasting tonal fill and 2dp accent border. Pointer/painter bounds and stored1200×700 coordinates are unchanged, so existing ink is neither stretched nor cropped. The unused area is visibly outside the canvas, including portrait; full-height portrait writing is not introduced.
+
+50 Flutter tests passed, including clear/cancel/confirm, records/ink preservation, receipt persistence, undo and painter/border bounds. Dart analysis clean. Standard offline Gradle debug/release succeeded57s/118tasks; ARM32-only APK. Checked same-identity code20 upgrade installed over19, no uninstall/data clear. Actual landscape writing/review/confirmation and portrait writing screenshots inspected. Device confirmation canceled deliberately; household review/ink/records retained. Original rotation settings restored. App-process AndroidRuntime/flutter error capture contains only the28-byte log header. No recognition/provider request, microphone or system/launcher changes.
+
+Evidence: artifacts/flutter-test-0.1.17.txt, dart-analysis-0.1.17.txt, gradle-0.1.17.txt, update-install-0.1.17.txt, scribble-writing-0.1.17.png, scribble-review-0.1.17.png, scribble-clear-confirm-0.1.17.png, scribble-portrait-0.1.17.png, runtime-0.1.17.txt. APK artifacts/HomeBoard-Next-0.1.17-armv7.apk SHA256 `d0131d68b12b335a37553fc563338bba908b4ef1a39de43ec8950d13a15159a0`,23262717bytes.
+
+Latest public APK remains0.1.15;0.1.16/17 locally installed only. External backup destination/first real archive still unverified; previous picker was left for user approval, but current screen is Scribble rather than the picker. Do not claim backups exist or overwrite real records for testing. Cloud CI success remains unverified.
+
 # Release 0.1.16/code19 — Local display/USB backups (native folder approval pending)
 
 SYS-06 / SYS-04 / MEDIA-01 / UI-02. Settings > Backups, local SAF folder/USB-only export, all core records/original ink/photos/layouts, read-back SHA verification, manual/daily/retained pre-update/pre-restore archives, bounded path-safe photo staging and explicit validated atomic restore/undo. API keys/Android permissions excluded; archives are plaintext and remain local. No Mac copy, cloud upload, broad storage grant or direct native board replacement.

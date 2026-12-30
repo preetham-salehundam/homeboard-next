@@ -209,7 +209,7 @@ class InkReviewEntry {
   final List<String> strokeIds, candidates, groceries, addedIds;
   final String? date;
   final int? start, end;
-  final bool allDay, itemsReviewed, checked;
+  final bool allDay, itemsReviewed, checked, archived;
   InkReviewEntry({
     required this.id,
     required this.rawText,
@@ -225,6 +225,7 @@ class InkReviewEntry {
     this.allDay = false,
     this.itemsReviewed = false,
     this.checked = false,
+    this.archived = false,
   }) : strokeIds = List.unmodifiable(strokeIds),
        candidates = List.unmodifiable(candidates),
        groceries = List.unmodifiable(groceries),
@@ -273,6 +274,7 @@ class InkReviewEntry {
     bool? allDay,
     bool? itemsReviewed,
     bool? checked,
+    bool? archived,
     bool clearDate = false,
     bool clearStart = false,
     bool clearEnd = false,
@@ -291,6 +293,7 @@ class InkReviewEntry {
     allDay: allDay ?? this.allDay,
     itemsReviewed: itemsReviewed ?? this.itemsReviewed,
     checked: checked ?? this.checked,
+    archived: archived ?? this.archived,
   );
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -307,6 +310,7 @@ class InkReviewEntry {
     'allDay': allDay,
     'itemsReviewed': itemsReviewed,
     'checked': checked,
+    'archived': archived,
   };
   factory InkReviewEntry.fromJson(Map<String, dynamic> j) => InkReviewEntry(
     id: j['id'],
@@ -323,6 +327,7 @@ class InkReviewEntry {
     allDay: j['allDay'],
     itemsReviewed: j['itemsReviewed'],
     checked: j['checked'],
+    archived: j['archived'] ?? false,
   );
 }
 
@@ -628,6 +633,7 @@ class BoardService extends ChangeNotifier {
     final added = {for (final e in s.inkReview.where((e) => e.added)) e.id: e};
     for (final e in entries) {
       if (e.id.isEmpty ||
+          (e.archived && !e.added) ||
           e.id.length > 128 ||
           e.title.length > 2000 ||
           !['event', 'task', 'grocery', 'note', 'unknown'].contains(e.kind) ||
@@ -657,6 +663,14 @@ class BoardService extends ChangeNotifier {
       ],
     );
   });
+  Future<void> clearInkReview() => _commit(
+    (s) => s.copy(
+      inkReview: s.inkReview
+          .where((e) => e.added)
+          .map((e) => e.copy(archived: true))
+          .toList(),
+    ),
+  );
   Future<int> commitInkReview(List<String> selectedIds) async {
     int count = 0;
     await _commit((s) {
@@ -1014,7 +1028,8 @@ BoardData validateBackupData(String json) {
   }
   final reviews = <String>{};
   for (final e in board.inkReview) {
-    if (!id(e.id) ||
+    if ((e.archived && !e.added) ||
+        !id(e.id) ||
         !reviews.add(e.id) ||
         e.rawText.length > 8000 ||
         e.title.length > 2000 ||

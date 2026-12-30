@@ -44,7 +44,7 @@ class _InkEditorState extends State<InkEditor> {
   void initState() {
     super.initState();
     strokes = List.of(service.data.strokes);
-    drafts = List.of(service.data.inkReview);
+    drafts = service.data.inkReview.where((e) => !e.archived).toList();
     reviewing = drafts.any((e) => !e.added);
   }
 
@@ -175,7 +175,7 @@ class _InkEditorState extends State<InkEditor> {
     FocusManager.instance.primaryFocus?.unfocus();
     await pending;
     if (!mounted || inkDirty || draftDirty) return;
-    final handled = drafts
+    final handled = [...drafts, ...service.data.inkReview.where((e) => e.added)]
         .where((d) => d.added || d.rawText.isNotEmpty || d.title.isNotEmpty)
         .expand((d) => d.strokeIds)
         .toSet();
@@ -338,7 +338,7 @@ class _InkEditorState extends State<InkEditor> {
       );
       if (!mounted) return;
       setState(() {
-        drafts = List.of(service.data.inkReview);
+        drafts = service.data.inkReview.where((e) => !e.archived).toList();
         draftRevision++;
         draftDirty = false;
         reviewHistory.clear();
@@ -565,9 +565,18 @@ class _InkEditorState extends State<InkEditor> {
         return ColoredBox(
           color: c.background,
           child: Center(
-            child: SizedBox(
+            child: Container(
+              key: const ValueKey('ink-writing-surface'),
               width: size.width,
               height: size.height,
+              decoration: BoxDecoration(color: c.surface),
+              foregroundDecoration: BoxDecoration(
+                border: Border.all(
+                  color: c.accent.withValues(alpha: .7),
+                  width: 2,
+                ),
+              ),
+              clipBehavior: Clip.hardEdge,
               child: Listener(
                 onPointerDown: (e) {
                   if (reading ||
@@ -710,6 +719,54 @@ class _InkEditorState extends State<InkEditor> {
     if (yes == true && mounted) changeInk([]);
   }
 
+  Future<void> clearReview() async {
+    if (locked || rpcActive || activePointer != null || drafts.isEmpty) return;
+    await pending;
+    if (!mounted || draftDirty || inkDirty) return;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Clear the handwriting review list?'),
+        content: const Text(
+          'Remove unsaved review drafts and hide already-added passages. Your handwriting, saved appointments, lists and notes stay. Added-source history is kept to prevent duplicates. Unsaved handwriting can be reviewed again.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: const Text('Clear review list'),
+          ),
+        ],
+      ),
+    );
+    if (yes != true || !mounted) return;
+    setState(() => savingBatch = true);
+    try {
+      await service.clearInkReview();
+      if (!mounted) return;
+      setState(() {
+        drafts = service.data.inkReview.where((e) => !e.archived).toList();
+        draftRevision++;
+        reviewHistory.clear();
+        draftDirty = false;
+        message =
+            'Review list cleared. Ink and saved records are kept. Settings can undo the last saved change.';
+      });
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => message =
+              'Review could not be cleared. Existing drafts are kept.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => savingBatch = false);
+    }
+  }
+
   Widget tools() {
     final c = BoardColors.of(context);
     final controls = <Widget>[
@@ -750,6 +807,12 @@ class _InkEditorState extends State<InkEditor> {
         icon: const Icon(Icons.delete_outline),
         label: const Text('Clear'),
       ),
+      if (!reviewing && drafts.isNotEmpty)
+        TextButton.icon(
+          onPressed: locked || rpcActive ? null : clearReview,
+          icon: const Icon(Icons.playlist_remove),
+          label: const Text('Clear review'),
+        ),
       if (mode == 'select' && !reviewing)
         TextButton(
           onPressed: locked
@@ -987,6 +1050,13 @@ class _InkEditorState extends State<InkEditor> {
               Wrap(
                 spacing: 6,
                 children: [
+                  OutlinedButton.icon(
+                    onPressed: locked || rpcActive || drafts.isEmpty
+                        ? null
+                        : clearReview,
+                    icon: const Icon(Icons.playlist_remove),
+                    label: const Text('Clear review'),
+                  ),
                   OutlinedButton.icon(
                     onPressed:
                         locked ||

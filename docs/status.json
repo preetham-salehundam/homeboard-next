@@ -1,6 +1,6 @@
 {
-  "version": "0.1.16",
-  "stage": "INSTALLED_BACKUPS_WAITING_ANDROID_FOLDER_APPROVAL",
+  "version": "0.1.17",
+  "stage": "INSTALLED_SCRIBBLE_CONTROLS_DEVICE_VERIFIED",
   "features": {
     "HOME-01": "PARTIAL",
     "HOME-02": "IMPLEMENTED",
@@ -31,15 +31,15 @@
     "SYS-06": "PARTIAL"
   },
   "evidence": {
-    "flutter_tests": "48 passed; artifacts/flutter-test-0.1.16.txt",
-    "dart_analysis": "No issues found; artifacts/dart-analysis-0.1.16.txt",
-    "build": "standard offline debug/release13s/118tasks; artifacts/gradle-0.1.16.txt",
-    "device": "checked code19 same-identity upgrade; Backups page and native folder picker inspected; user folder approval pending",
+    "flutter_tests": "50 passed; artifacts/flutter-test-0.1.17.txt",
+    "dart_analysis": "No issues found; artifacts/dart-analysis-0.1.17.txt",
+    "build": "standard offline debug/release57s/118tasks; artifacts/gradle-0.1.17.txt",
+    "device": "code20 same-identity upgrade; landscape writing/review/clear confirmation and portrait writing inspected; confirmation canceled; rotation restored; no runtime errors",
     "handwriting": "native ML Kit read existing Tennis6pm into one draft; broad mixed-layout/offline accuracy unverified",
     "secureStorage": "native round trip passed on0.1.5; hardware-backed=false; crypto unchanged in0.1.6; artifacts/keystore-check-0.1.5.txt",
     "provider": "ONE_PRODUCTION_TEXT_REQUEST_HTTP200_SCHEMA_VALID_TIME_ERROR_OBSERVED_UNDONE;_NO_RETRY;_FINAL_PROMPT_NOT_REMOTELY_RETESTED",
-    "apk": "artifacts/HomeBoard-Next-0.1.16-armv7.apk",
-    "sha256": "8e42361f37dee070c4f56a7be72240b194c78d8bc53463c74755f480bf57c4b1",
+    "apk": "artifacts/HomeBoard-Next-0.1.17-armv7.apk",
+    "sha256": "d0131d68b12b335a37553fc563338bba908b4ef1a39de43ec8950d13a15159a0",
     "updatePolicy": "4 tests passed, including actual Java BackupPolicy path/duplicate/extra-file guards"
   },
   "weekMockups": {
@@ -246,7 +246,7 @@
     "workflowCommit": "361acec9bc960d28a452dfa90d825da853608b75"
   },
   "backups": {
-    "status": "INSTALLED_WAITING_USER_FOLDER_APPROVAL",
+    "status": "DESTINATION_FIRST_ARCHIVE_STILL_UNVERIFIED_CURRENT_SCREEN_SCRIBBLE",
     "spec": "docs/BACKUPS.md",
     "destination": "LOCAL_DISPLAY_OR_USB_ONLY",
     "macCopy": false,
@@ -259,5 +259,15 @@
     "nativeRestoreVerified": false,
     "archiveCopiedToMac": false,
     "releasePublished": false
+  },
+  "scribbleReviewClear": {
+    "status": "VERIFIED_HOST_AND_DEVICE_UI",
+    "domain": "BoardService.clearInkReview",
+    "savedRecordsPreserved": true,
+    "originalInkPreserved": true,
+    "addedReceiptsArchived": true,
+    "householdClearPerformed": false,
+    "canvas": "CONTRASTING_SURFACE_EXACT_BORDER_UNCHANGED_COORDINATES",
+    "orientations": "BOTH_INSPECTED"
   }
 }

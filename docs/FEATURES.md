@@ -67,3 +67,5 @@ ML Kit recognition → explicit recognized-text preview → SuperVL text-v3 stru
 0.1.15 SYS-05/DEV-01/UI-02: public GitHub stable-release checks, opt-in quiet daily checking, explicit bounded APK download/hash/package/version/certificate/ARM32 checks, Android install-permission/installer flow. Preserve core records/preferences/Photo Wall.43 Flutter/4 host policy checks, analysis/build/install pass; actual activation in OTA_UPDATES.md/RELEASE/status. Calendar integration excluded.
 
 SYS-06/SYS-04/MEDIA-01/UI-02 (0.1.16): local SAF-folder archives with board/original ink/photos/settings/layouts, manual/daily/pre-update/pre-restore snapshots, read-back verification, retention and validated atomic restore. No Mac/cloud copy or API-key export.48 Flutter/4 native-policy checks pass; device folder/roundtrip evidence tracked in BACKUPS.md/RELEASE/status. Unreadable-primary-store direct recovery remains planned.
+
+0.1.17 INK-01/03,UI-02,SYS-04: exact writable-surface frame; confirmed visible-review clearing with persistent added-source receipts. Host clear/undo/persistence checks and both-orientation hardware rendering VERIFIED; no destructive household test.

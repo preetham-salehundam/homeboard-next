@@ -1,3 +1,11 @@
+# Current0.1.17: clear visible review and framed writing area
+
+INK-01/03,UI-02,SYS-04. Clear review is available in both writing toolbar (when entries exist) and review drawer. Explicit confirmation removes unsaved drafts, archives added receipts out of the visible list, preserves original ink/saved records and blocks re-creation from already-added source strokes. Pending-source ink can be reviewed again. Existing Settings session undo can restore the clear while its snapshot remains current. No provider request is needed. Clear ink remains a separate action.
+
+Receipt `archived` defaults false for older files. BoardService.clearInkReview performs the atomic mutation; normal draft writes preserve immutable added receipts, recognition excludes all added sources including archived ones, and backup validation rejects an archived unsaved draft. History retention/storage limits remain as below.
+
+Canvas is aspect-fitted1200×700 logical units with contrasting theme surface and2dp accent frame at the actual painter/pointer bounds. Outside space is not writable. Geometry and existing stroke coordinates remain unchanged in both orientations.50 host checks/clean analysis/native screenshots verified; see RELEASE/status for exact evidence. Device confirmation was canceled to preserve current user content.
+
 # Current 0.1.14: local handwriting → Super VL → reviewed local actions
 
 This supersedes older GLM/Flint/test-only model statements below. Affected AI-01/INK-03/UI-02/SYS-04. Experimental model/image comparison UI, native sample endpoints, GET/key/storage test buttons and APK fixtures removed. Automated regression checks and immutable historical result records retained.

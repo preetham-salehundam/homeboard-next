@@ -83,3 +83,6 @@ Settings > App updates checks this public repository’s stable releases, shows 
 
 ## 0.1.16 display/USB backups
 Settings > Backups exports board data, handwriting, photos and layouts into a user-selected local folder that survives uninstall. First/manual/daily and pre-update/pre-restore snapshots are read-back verified. Restore previews counts and replaces records only after confirmation and a current-board backup. API keys excluded; archives contain private data and stay off GitHub/Mac. See docs/BACKUPS.md for retention, limits and actual device evidence.
+
+## 0.1.17 handwriting review controls
+Clear review removes pending drafts and hides added passages after confirmation; original handwriting and saved records remain. A contrasting border marks the exact writable canvas. See docs/INK_REVIEW.md and docs/RELEASE.md.
