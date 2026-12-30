@@ -29,3 +29,5 @@ CI uses JAVA_HOME instead of a committed Mac JDK path,4GiB Gradle heap and2CI wo
 Native GitHub/release/hosted-CI results are recorded in RELEASE/status after activation. Full native newer-release download→Android installer upgrade requires a later higher signed version and explicit Android install-source approval; host tests do not establish that end-to-end path. No extra AI request; existing records/ink/key/theme/layout/Photo Wall preserved.
 
 APK SHA256: 7192601a6546be509d09eee51c79349e671871cd09def941bc9e173a1df0bbb2.
+
+0.1.15 activation: public main and stable signed release published (https://github.com/preetham-salehundam/homeboard-next/releases/tag/v0.1.15); uploaded digest/size exactly match installed APK. Device anonymous latest-release check now200/up-to-date0.1.15 with actual successful-fetch timestamp; initial404 was truthful. Landscape/portrait inspected, rotation restored, app error capture has no entries. CLI workflow scope explicitly approved; cloud run in progress: https://github.com/preetham-salehundam/homeboard-next/actions/runs/52815508479. Full native newer-version download/install remains pending, not implied by same-version checking.

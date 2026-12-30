@@ -1,6 +1,6 @@
 {
   "version": "0.1.15",
-  "stage": "INSTALLED_GITHUB_UPDATER_PUBLICATION_PENDING",
+  "stage": "PUBLISHED_RELEASE_NATIVE_CHECK_VERIFIED_CI_QUEUED",
   "features": {
     "HOME-01": "PARTIAL",
     "HOME-02": "IMPLEMENTED",
@@ -33,7 +33,7 @@
     "flutter_tests": "43 passed; artifacts/flutter-test-0.1.15.txt",
     "dart_analysis": "No issues found; artifacts/dart-analysis-0.1.15.txt",
     "build": "standard offline debug/release56s/118tasks; artifacts/gradle-0.1.15.txt",
-    "device": "same-identity code18 install, provider/cache/ABI verified; UI activation in progress",
+    "device": "code18 matching-identity upgrade; native anonymous GitHub check404 before release then200/up-to-date after publication; both orientations inspected, rotation restored, runtime errors absent",
     "handwriting": "native ML Kit read existing Tennis6pm into one draft; broad mixed-layout/offline accuracy unverified",
     "secureStorage": "native round trip passed on0.1.5; hardware-backed=false; crypto unchanged in0.1.6; artifacts/keystore-check-0.1.5.txt",
     "provider": "ONE_PRODUCTION_TEXT_REQUEST_HTTP200_SCHEMA_VALID_TIME_ERROR_OBSERVED_UNDONE;_NO_RETRY;_FINAL_PROMPT_NOT_REMOTELY_RETESTED",
@@ -60,10 +60,12 @@
   "delivery": {
     "spec": "docs/DELIVERY.md",
     "githubRemote": "preetham-salehundam/homeboard-next",
-    "hostedCi": "ACTIVATION_PENDING",
+    "hostedCi": "QUEUED_NOT_YET_EXECUTED",
     "updater": "SIGNED_LOCAL_APK_CHECK_INSTALL_VERIFIED;_GITHUB_RELEASE_DOWNLOAD_UNTESTED",
-    "inAppOta": "CHECK_DOWNLOAD_INSTALL_CLIENT_IMPLEMENTED;_NATIVE_NEWER_UPGRADE_PENDING",
-    "emulator": "PROFILE_ONLY_NOT_CREATED"
+    "inAppOta": "NATIVE_PUBLIC_RELEASE_CHECK_VERIFIED;_NEWER_INSTALL_PENDING",
+    "emulator": "PROFILE_ONLY_NOT_CREATED",
+    "release": "https://github.com/preetham-salehundam/homeboard-next/releases/tag/v0.1.15",
+    "ciRun": "https://github.com/preetham-salehundam/homeboard-next/actions/runs/52815508479"
   },
   "scribbleOptions": {
     "status": "IMPLEMENTED",
@@ -217,7 +219,7 @@
     ]
   },
   "appUpdates": {
-    "status": "HOST_AND_NATIVE_MISSING_RELEASE_CHECK_VERIFIED",
+    "status": "NATIVE_GITHUB_LATEST_CHECK_VERIFIED",
     "spec": "docs/OTA_UPDATES.md",
     "repository": "preetham-salehundam/homeboard-next",
     "public": true,
@@ -227,14 +229,19 @@
     "photoWallOverlays": false,
     "calendarIntegration": "EXCLUDED_PER_USER",
     "nativeE2eUpgrade": "PENDING_HIGHER_RELEASE_AND_ANDROID_USER_APPROVAL",
-    "nativeInitialCheck": "HTTP404_NO_PUBLIC_STABLE_RELEASE_HONEST_ERROR"
+    "nativeInitialCheck": "HTTP404_NO_PUBLIC_STABLE_RELEASE_HONEST_ERROR",
+    "nativePublishedCheck": "HTTP200_UP_TO_DATE_0_1_15",
+    "githubAssetDigestMatchesInstalledApk": true,
+    "bothOrientations": "INSPECTED_ROTATION_RESTORED"
   },
   "sourcePublication": {
-    "status": "AUDITED_PREPARED",
+    "status": "PUBLISHED",
     "publicBranch": "main",
     "privateHistoryBranch": "master",
     "workEmailHistoryPushed": false,
     "credentialPatternFindings": 0,
-    "historicalBlobsScanned": 298
+    "historicalBlobsScanned": 298,
+    "publicRoot": "018f7db2e4cb8f5031bfa5d266489d5544e2c4d4",
+    "workflowCommit": "361acec9bc960d28a452dfa90d825da853608b75"
   }
 }

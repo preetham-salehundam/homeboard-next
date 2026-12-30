@@ -1,3 +1,13 @@
+# Current 0.1.15 delivery
+
+Public source: https://github.com/preetham-salehundam/homeboard-next (main). Stable signed release: https://github.com/preetham-salehundam/homeboard-next/releases/tag/v0.1.15. First public snapshot excludes earlier work-email history, preserved only on local master/ci-preparation. Personal Git email configured per user; repo-only credential helper uses the existing personal gh login. Never push --all/--mirror or private-history branches.
+
+In-app Settings > App updates now uses public releases, manual/optional quiet daily checks while running, and explicit checked download/Android install controls. Native latest check verified on hardware, correct404 before publication then200/up-to-date afterward. Signed APK checksum matches GitHub uploaded digest. Android install-source permission/newer-release installer path requires user approval and remains unverified until a higher release. Details: OTA_UPDATES.md and RELEASE.md. Calendar integration excluded.
+
+GitHub Actions workflow now authorized/published; first cloud build running: https://github.com/preetham-salehundam/homeboard-next/actions/runs/52815508479. It produces unsigned candidates only. Existing local development signing identity remains on the Mac; do not publish unsigned CI artifacts as OTA updates or change signer to bypass an upgrade. Local43 Flutter/4 policy checks and native debug/release passed. No source signing secrets or household captures published. Doc-only commits skip APK rebuilds.
+
+--- Historical preparation below (superseded by current state) ---
+
 # Build, release, updates and emulator plan
 
 Current state: local Git repository, no GitHub remote configured. Personal GitHub CLI login is available; no repository created, source pushed, secrets uploaded or releases published. This document distinguishes prepared tooling from an activated service.
