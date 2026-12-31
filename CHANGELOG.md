@@ -1,3 +1,8 @@
+# 0.1.22 — Save complete Kimi actions without review
+
+- AI-01/INK-03/UI-02/SYS-04: explicit user authorization for direct save after Read/Organize, without mandatory review/Save all. Complete new items use atomic domain save; incomplete items stay as drafts, original ink/duplicate receipts preserved. Validated groceries supported; legacy manual validation unchanged.
+- Snapshot-guarded save Undo, no replay on opening/upgrade, no destructive model execution. Native/model/prompt/caps unchanged. Tests/build/device evidence in RELEASE/status.
+
 # 0.1.21 — Scrollable handwriting and simpler bulk review
 
 - INK-01/03/UI-02: vertically extended original-coordinate canvas, always-visible draggable scrollbar in separate gutter, Move/Write panning and More space. Preserves original ink and review receipts.

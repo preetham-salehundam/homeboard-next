@@ -179,7 +179,7 @@ class _AiSetupState extends State<_AiSetup> {
         secret.clear();
         message = method == 'aiClear'
             ? 'Key removed. AI is off.'
-            : 'Settings saved. Smart review sends cropped handwriting images directly; review suggestions before saving.';
+            : 'Settings saved. Smart review sends cropped handwriting images directly; ready items save automatically; incomplete items stay as drafts.';
       });
     } catch (e) {
       if (mounted) setState(() => message = aiMessage(e));
@@ -245,7 +245,7 @@ class _AiSetupState extends State<_AiSetup> {
                 onChanged: busy ? null : (v) => setState(() => enabled = v),
               ),
               const Text(
-                'Only Kimi K3.2 Flash is used, with Low reasoning. Paid requests are capped at \$0.30/M input and \$1.20/M output tokens; no model fallback or add-ons. Use a dedicated key with a matching model allowlist. HomeBoard caps requests at 40 per UTC day and 5 per minute; provider limits can be lower. Always review the suggested fields.',
+                'Only Kimi K3.2 Flash is used, with Low reasoning. Paid requests are capped at \$0.30/M input and \$1.20/M output tokens; no model fallback or add-ons. Use a dedicated key with a matching model allowlist. HomeBoard caps requests at 40 per UTC day and 5 per minute; provider limits can be lower. Structurally valid, complete items save automatically after reading; Undo is available. Missing or invalid details stay as drafts.',
               ),
               const SizedBox(height: 12),
               if (message != null)

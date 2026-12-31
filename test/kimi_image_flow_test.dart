@@ -66,7 +66,7 @@ void main() {
           ),
         ),
       );
-      await tester.tap(find.text('Review handwriting'));
+      await tester.tap(find.text('Read handwriting'));
       await until(tester, () => requests == 1);
       await tester.tap(find.text('Stop review'));
       await tester.pump();

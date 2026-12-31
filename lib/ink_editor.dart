@@ -197,6 +197,76 @@ class _InkEditorState extends State<InkEditor> {
         [];
   }
 
+  Future<void> saveReadyKimiRows(List<InkReviewEntry> rows) async {
+    final candidates = rows.where(
+      (e) => !RegExp(
+        r'\b(every|daily|weekly|monthly|yearly|recurring|repeat|remind|reminder|alarm|notify|delete|cancel|remove)\b',
+        caseSensitive: false,
+      ).hasMatch(e.rawText),
+    );
+    final ready = candidates
+        .where(
+          (e) =>
+              (e.kind == 'grocery' ? e.copy(itemsReviewed: true) : e).problem ==
+              null,
+        )
+        .map((e) => e.id)
+        .toList();
+    if (ready.isEmpty) {
+      setState(
+        () => message =
+            'Some details are missing. Complete the remaining rows to save.',
+      );
+      return;
+    }
+    setState(() {
+      reading = false;
+      savingBatch = true;
+    });
+    try {
+      final count = await service.commitInkReview(
+        ready,
+        acceptValidatedGroceries: true,
+      );
+      final savedRevision = service.data.revision;
+      if (!mounted) return;
+      setState(() {
+        drafts = service.data.inkReview.where((e) => !e.archived).toList();
+        draftRevision++;
+        draftDirty = false;
+        reviewHistory.clear();
+        reviewing = drafts.any((e) => !e.added);
+        message =
+            '$count ${count == 1 ? 'item' : 'items'} saved.${reviewing ? ' Remaining items need manual attention.' : ''} Original handwriting is kept.';
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('$count items saved'),
+          action: SnackBarAction(
+            label: 'Undo',
+            onPressed: () async {
+              if (service.data.revision != savedRevision || !service.canUndo) {
+                return;
+              }
+              await service.undo();
+              if (!mounted) return;
+              setState(() {
+                drafts = service.data.inkReview
+                    .where((e) => !e.archived)
+                    .toList();
+                draftRevision++;
+                reviewing = true;
+                message = 'Save undone. Items remain as drafts.';
+              });
+            },
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => savingBatch = false);
+    }
+  }
+
   Future<void> reviewImageInk(
     List<InkStroke> values, {
     List<InkReviewEntry> replacing = const [],
@@ -247,9 +317,11 @@ class _InkEditorState extends State<InkEditor> {
         drafts = [...drafts.where((e) => !oldIds.contains(e.id)), ...parsed];
         draftRevision++;
         message =
-            'Kimi suggestions ready. Missing day uses the next occurrence; missing duration uses 60 minutes. Review before saving.';
+            'Kimi suggestions ready. Missing day uses the next occurrence; missing duration uses 60 minutes. Ready items will be saved automatically.';
       });
-      await persistDrafts();
+      if (!await persistDrafts()) return;
+      if (!mounted || ticket != request || at != revision) return;
+      await saveReadyKimiRows(parsed);
     } catch (e) {
       if (mounted && ticket == request) setState(() => message = aiMessage(e));
     } finally {
@@ -942,8 +1014,8 @@ class _InkEditorState extends State<InkEditor> {
               reviewing
                   ? 'Read new writing'
                   : selected.isEmpty
-                  ? 'Review handwriting'
-                  : 'Review selection',
+                  ? 'Read handwriting'
+                  : 'Read selection',
             ),
           );
     return Container(

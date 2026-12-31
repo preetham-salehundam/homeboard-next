@@ -1,6 +1,6 @@
 {
-  "version": "0.1.21",
-  "stage": "INSTALLED_SCROLL_CANVAS_AND_SCHEDULING_DEFAULTS",
+  "version": "0.1.22",
+  "stage": "INSTALLED_DIRECT_KIMI_SAVE",
   "features": {
     "HOME-01": "PARTIAL",
     "HOME-02": "IMPLEMENTED",
@@ -31,15 +31,15 @@
     "SYS-06": "PARTIAL"
   },
   "evidence": {
-    "flutter_tests": "66 passed; artifacts/flutter-test-0.1.21.txt; targeted thumb-drag check artifacts/scrollbar-test-0.1.21.txt",
-    "dart_analysis": "No issues found; artifacts/dart-analysis-0.1.21.txt",
-    "build": "standard offline debug/release42s/118tasks; artifacts/gradle-0.1.21.txt",
-    "device": "code25 same-identity install; code24 one authorized current-pending image refresh validated defaults/ready Save all; no calendar save; native screenshots artifacts/review-defaults-0.1.20.png and portrait; scroll capture artifacts/scroll-canvas-0.1.21.png",
+    "flutter_tests": "68 passed; artifacts/flutter-test-0.1.22-final.txt",
+    "dart_analysis": "No issues found; artifacts/dart-analysis-0.1.22.txt",
+    "build": "standard offline debug/release40s/118tasks; artifacts/gradle-0.1.22.txt",
+    "device": "code26 same-identity upgrade; no real reading/save triggered by agent; original pending rows/ink retained",
     "handwriting": "native ML Kit read existing Tennis6pm into one draft; broad mixed-layout/offline accuracy unverified",
     "secureStorage": "native round trip passed on0.1.5; hardware-backed=false; crypto unchanged in0.1.6; artifacts/keystore-check-0.1.5.txt",
     "provider": "KIMI_PRODUCTION_BRIDGE_HTTP200_ONE_KNOWN_SYNTHETIC_IMAGE;_NO_HOUSEHOLD_UPLOAD;_MODEL_TIMES_UNMODIFIED",
-    "apk": "artifacts/HomeBoard-Next-0.1.21-armv7.apk",
-    "sha256": "e854f127292798eae93091d4540453b1e2231180870f1027ebafb8305771a26b",
+    "apk": "artifacts/HomeBoard-Next-0.1.22-armv7.apk",
+    "sha256": "3be8a2f525c19cfdc331ef7aedc8ac218685ead51a32a72eaeeff7538984aa6f",
     "updatePolicy": "4 tests passed, including actual Java BackupPolicy path/duplicate/extra-file guards"
   },
   "weekMockups": {
@@ -352,7 +352,7 @@
     "schema": "STRICT_PASSAGES_ITEMS_LOCAL_FIELD_COVERAGE_DATE_TIME_GROCERY_VALIDATION",
     "appRepairsOrConvertsModelTimes": false,
     "perSendDialog": false,
-    "mutations": "PRESELECTED_PROPOSALS_EXPLICIT_SAVE_ALL_OR_SELECTED",
+    "mutations": "EXPLICIT_READ_OR_ORGANIZE_SAVES_COMPLETE_NEW_KIMI_ROWS_ATOMICALLY",
     "originalInkPreserved": true,
     "encryptedKeyAndEnablePreferencePreserved": true,
     "modelMigration": "SUPER_VL_TO_KIMI_EXPLICIT_USER_REQUEST",
@@ -386,7 +386,7 @@
     "appRepairsModelTimes": false,
     "crossMidnightDefault": "MANUAL_END_REQUIRED_SINGLE_DAY_SCHEMA",
     "newRowsPreselected": true,
-    "explicitSaveStillRequired": true,
+    "explicitSaveStillRequired": false,
     "currentPendingRefreshCalls": 1,
     "recordsSavedByAgent": 0,
     "privateScreenshotsNotPublished": true
@@ -401,5 +401,18 @@
     "moreSpaceUnits": 700,
     "inkCoordinatesPreserved": true,
     "blankExtentPersisted": false
+  },
+  "directKimiSave": {
+    "status": "IMPLEMENTED_HOST_VERIFIED_INSTALLED",
+    "explicitReadOrOrganizeRequired": true,
+    "mandatoryReview": false,
+    "newCompleteRowsOnly": true,
+    "validGroceriesAccepted": true,
+    "incompleteOrObviousUnsupportedRowsPending": true,
+    "snapshotGuardedUndo": true,
+    "originalInkAndReceiptsPreserved": true,
+    "automaticReplayOnOpenOrUpgrade": false,
+    "newLiveApiCalls": 0,
+    "realRecordsCreatedByAgent": 0
   }
 }

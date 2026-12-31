@@ -534,7 +534,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Review handwriting'));
+      await tester.tap(find.text('Read handwriting'));
       await tester.pump();
       await tester.tap(find.text('Stop review'));
       await tester.pump();
@@ -669,19 +669,27 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Review handwriting'));
+      await tester.tap(find.text('Read handwriting'));
       await tester.pumpAndSettle();
       expect(requests, 1);
       expect(find.text('Organize recognized text?'), findsNothing);
       expect(find.text('Send text to Super VL'), findsNothing);
+      expect(s.data.events.single.title, 'Tennis');
+      expect(s.data.events.single.start, 1080);
+      expect(s.data.events.single.end, 1140);
+      expect(s.data.inkReview.single.added, true);
+      expect(s.data.strokes.single.id, 'a');
+      expect(requests, 1);
+      await tester.tap(
+        find.descendant(of: find.byType(SnackBar), matching: find.text('Undo')),
+      );
+      await tester.pumpAndSettle();
       expect(s.data.events, isEmpty);
-      expect(s.data.inkReview.single.start, 1080);
-      expect(s.data.inkReview.single.end, 1140);
-      expect(s.data.inkReview.single.checked, true);
+      expect(s.data.inkReview.single.added, false);
+      malformed = true;
       final previous = jsonEncode(
         s.data.inkReview.map((e) => e.toJson()).toList(),
       );
-      malformed = true;
       await tester.tap(find.text('Organize with Kimi'));
       await tester.pumpAndSettle();
       expect(requests, 2);
@@ -690,14 +698,6 @@ void main() {
         previous,
       );
       expect(s.data.events, isEmpty);
-      await tester.tap(find.text('Save all'));
-      await tester.pumpAndSettle();
-      expect(s.data.events.single.title, 'Tennis');
-      expect(s.data.events.single.start, 1080);
-      expect(s.data.events.single.end, 1140);
-      expect(s.data.inkReview.single.added, true);
-      expect(s.data.strokes.single.id, 'a');
-      expect(requests, 2); // Saving never makes another model request.
       expect(tester.takeException(), null);
       await tester.pumpWidget(const SizedBox());
     },
@@ -751,7 +751,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byKey(const ValueKey('ink-review-drawer')), findsNothing);
-        await tester.tap(find.text('Review handwriting'));
+        await tester.tap(find.text('Read handwriting'));
         await tester.pumpAndSettle();
         expect(calls, 4);
         expect(s.data.inkReview.length, 4);
@@ -762,7 +762,7 @@ void main() {
         expect(find.text('Review items'), findsOneWidget);
         await tester.tap(find.text('Back to writing'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Review handwriting'));
+        await tester.tap(find.text('Read handwriting'));
         await tester.pumpAndSettle();
         expect(calls, 4);
         expect(s.data.inkReview.length, 4);

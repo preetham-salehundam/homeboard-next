@@ -671,7 +671,10 @@ class BoardService extends ChangeNotifier {
           .toList(),
     ),
   );
-  Future<int> commitInkReview(List<String> selectedIds) async {
+  Future<int> commitInkReview(
+    List<String> selectedIds, {
+    bool acceptValidatedGroceries = false,
+  }) async {
     int count = 0;
     await _commit((s) {
       final ids = selectedIds.toSet();
@@ -688,7 +691,10 @@ class BoardService extends ChangeNotifier {
         if (!e.strokeIds.every(inkIds.contains)) {
           throw StateError('Original ink changed. Review this passage again.');
         }
-        if (e.problem != null) throw ArgumentError(e.problem!);
+        final proposal = acceptValidatedGroceries && e.kind == 'grocery'
+            ? e.copy(itemsReviewed: true)
+            : e;
+        if (proposal.problem != null) throw ArgumentError(proposal.problem!);
       }
       final events = [...s.events];
       final items = [...s.items];
@@ -715,7 +721,13 @@ class BoardService extends ChangeNotifier {
           }
         }
         count += recordIds.length;
-        completed[e.id] = e.copy(addedIds: recordIds, checked: false);
+        completed[e.id] = e.copy(
+          addedIds: recordIds,
+          checked: false,
+          itemsReviewed: acceptValidatedGroceries && e.kind == 'grocery'
+              ? true
+              : e.itemsReviewed,
+        );
       }
       return s.copy(
         events: events,
