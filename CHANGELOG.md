@@ -1,3 +1,8 @@
+# Kimi image comparison and offline prompt refinement (same0.1.18 APK)
+
+- AI-01 / INK-03 / SYS-04: one newly authorized KimiK3.2Flash low-effort image call compared with saved GPT. Kimi4/6 known checks,3.488s/USD0.000928284; PM→AM error rejected by existing validator. GPT6/6,4.825s/USD0.0098785; not called again. Original fictional image only, no record save/production model change.
+- Added Kimi image-v1.1 prompt proposal with suffix preservation, crossed-out replacement handling and local AM/PM arithmetic/audit. Offline request invariants checked; no inference during refinement or claimed accuracy gain. Exact response and evidence in docs/PAID_IMAGE_TESTS.md/results. No app source/version/APK change.
+
 # 0.1.18 — Direct smart review
 
 - AI-01 / INK-03 / UI-02 / SYS-04: user-requested removal of repeated SuperVL send confirmation; enabled recognition, Organize and Extract fields send recognized text directly. Keep editable unchecked suggestions, explicit Save selected, undo and failure preservation.

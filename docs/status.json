@@ -289,6 +289,26 @@
     "gptNativeSeconds": 4.82480311,
     "gptReportedCostUsd": 0.0098785,
     "heldOutEvaluation": false,
-    "allInferenceStopped": true
+    "allInferenceStopped": true,
+    "kimiLowComparison": {
+      "status": "HTTP200_KNOWN_CASE_REJECTED_PM_TO_AM_SHIFT",
+      "results": "docs/results/kimi-low-vs-gpt-image-2026-12-30.json",
+      "checksPassed": 4,
+      "checksTotal": 6,
+      "nativeSeconds": 3.488290725,
+      "reportedCostUsd": 0.000928284,
+      "gptRerun": false,
+      "validatorRejectedSavedOutput": true,
+      "recordsCreated": 0,
+      "retries": 0
+    },
+    "kimiPromptRefinement": {
+      "version": "kimi-image-v1.1",
+      "file": "docs/references/prompts/kimi_image_v1_1.json",
+      "status": "OFFLINE_REFINED_NOT_REMOTELY_TESTED",
+      "knownFailureUsed": true,
+      "additionalApiCalls": 0,
+      "productionIntegration": false
+    }
   }
 }
