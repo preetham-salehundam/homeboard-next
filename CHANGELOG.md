@@ -1,3 +1,7 @@
+# Refined Kimi retest (same0.1.18 APK)
+
+- AI-01 / INK-03 / SYS-04: user authorized one image-v1.1 low-effort retest. HTTP200/3.305s/USD0.001077984,4/6 known checks. Explicitly transcribed PM interval still returned AM numbers; prompt change did not fix it. Existing validator rejects saved output offline (1 check passed). No GPT rerun, automatic retry, record creation, production change or rebuilt APK. Evidence docs/results/kimi-refined-image-2026-12-30.json and PAID_IMAGE_TESTS.md; all inference stopped.
+
 # Kimi image comparison and offline prompt refinement (same0.1.18 APK)
 
 - AI-01 / INK-03 / SYS-04: one newly authorized KimiK3.2Flash low-effort image call compared with saved GPT. Kimi4/6 known checks,3.488s/USD0.000928284; PM→AM error rejected by existing validator. GPT6/6,4.825s/USD0.0098785; not called again. Original fictional image only, no record save/production model change.

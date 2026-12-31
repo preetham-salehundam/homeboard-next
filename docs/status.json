@@ -305,10 +305,18 @@
     "kimiPromptRefinement": {
       "version": "kimi-image-v1.1",
       "file": "docs/references/prompts/kimi_image_v1_1.json",
-      "status": "OFFLINE_REFINED_NOT_REMOTELY_TESTED",
+      "status": "EXPLICIT_RETEST_HTTP200_KNOWN_PM_TO_AM_ERROR_UNFIXED",
       "knownFailureUsed": true,
       "additionalApiCalls": 0,
-      "productionIntegration": false
+      "productionIntegration": false,
+      "retestResults": "docs/results/kimi-refined-image-2026-12-30.json",
+      "newlyAuthorizedRetestCalls": 1,
+      "automaticRetries": 0,
+      "checksPassed": 4,
+      "checksTotal": 6,
+      "nativeSeconds": 3.304741082,
+      "reportedCostUsd": 0.001077984,
+      "validatorRejectedSavedOutput": true
     }
   }
 }
