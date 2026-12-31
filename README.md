@@ -6,7 +6,7 @@ Nightboard colors, large selected-day agenda, seven compact days listing every a
 
 Photo Wall uses locally imported images, clock/day/date and a deliberate return confirmation; household widgets are absent from its tree. Photo Wall mode persists across app restart. It is display concealment, not PIN-protected access or control of Android system notifications.
 
-Kimi K3.2 Flash is the default smart-review model. With OpenRouter enabled, Review handwriting sends a tightly cropped PNG of new/selected original strokes directly to Kimi, using Low reasoning and concrete JSON examples. Returned transcriptions/actions are strictly validated; complete new items save directly after Read/Organize with Undo, while incomplete items stay pending. Original ink stays local and unchanged; no app-side repair or conversion of model times. Existing encrypted key/enable preference migrate in place. Smart review off keeps the existing local English ML Kit/manual path. Requests use paid Kimi with input/output price ceilings and no retries/model fallback; settings explain image processing and prices. See docs/KIMI_IMAGE_REVIEW.md for schema, limits, source-batch behavior and actual verification.
+Kimi K3.2 Flash is the default smart-review model. With OpenRouter enabled, Review handwriting sends a tightly cropped PNG of new/selected original strokes directly to Kimi, using Low reasoning and concrete JSON examples. Returned transcriptions/actions are strictly validated; items remain as preselected drafts until explicit Save all or Save selected; no separate review dialog is required. Original ink stays local and unchanged; no app-side repair or conversion of model times. Existing encrypted key/enable preference migrate in place. Smart review off keeps the existing local English ML Kit/manual path. Requests use paid Kimi with input/output price ceilings and no retries/model fallback; settings explain image processing and prices. See docs/KIMI_IMAGE_REVIEW.md for schema, limits, source-batch behavior and actual verification.
 
 ## Build
 
@@ -93,3 +93,5 @@ With OpenRouter enabled, Review handwriting, Organize with Super VL and Extract 
 0.1.21: scroll the expanded pad using its right-hand scrollbar, or Move to drag; Write resumes pen. More space extends the page. Timed AI appointments default to60minutes and the next occurrence when the day is unwritten; model values are validated, not repaired. Review supports Select/Deselect all, individual delete and Clear.
 
 0.1.22: Read handwriting/Organize now saves complete valid Kimi results directly, as requested. Incomplete items stay as drafts. A snapshot-guarded save Undo is available; original ink/duplicate prevention remain. No automatic run on opening or upgrade.
+
+0.1.23 corrects the mistaken automatic-save behavior: Read/Organize only prepares drafts; Save all/selected is always required to create records. Existing saved items are left untouched.

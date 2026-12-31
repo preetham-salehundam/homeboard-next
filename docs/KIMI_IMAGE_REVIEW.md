@@ -1,3 +1,9 @@
+# Current0.1.23 correction: explicit Save all, never auto-save
+
+User clarified that0.1.22 automatic saving was an assistant misunderstanding. Read handwriting and Organize with Kimi ONLY prepare/preselect persistent drafts. Complete valid proposals enable Save all/selected without a separate review dialog. No records may be created until the user taps that explicit save button. Auto-save helper/call removed entirely; only Save selected/all invokes commitInkReview. Existing saved records, receipts and ink are not deleted or silently undone.
+
+Valid grocery arrays need no extra per-item review modal on explicit Save all; empty/invalid arrays, missing required fields and changed source ink still block save. User selections preserved; duplicate guards, original ink,60minute/next-occurrence defaults and scrolling unchanged. No AI call or actual record save/delete by agent for this correction. Prior direct-save documentation below is historical and superseded.
+
 # Current0.1.22: user-authorized direct save after Kimi
 
 AI-01/INK-03/UI-02/SYS-04. User explicitly removed mandatory action review. On an explicit Read handwriting or Organize with Kimi request, structurally valid complete newly returned proposals save directly through existing atomic BoardService operations. No background recognition on writing/opening and no auto replay of existing drafts on upgrade. Original strokes and added-source receipts remain; repeat/partial added-source re-extraction stays blocked. Incomplete/unknown rows stay pending for manual details. Obvious recurrence/reminder/destructive wording is conservatively withheld from direct creation; this is a heuristic, not full semantic verification. Model JSON/date/time validation remains unchanged and model times are never repaired.

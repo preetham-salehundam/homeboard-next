@@ -674,18 +674,11 @@ void main() {
       expect(requests, 1);
       expect(find.text('Organize recognized text?'), findsNothing);
       expect(find.text('Send text to Super VL'), findsNothing);
-      expect(s.data.events.single.title, 'Tennis');
-      expect(s.data.events.single.start, 1080);
-      expect(s.data.events.single.end, 1140);
-      expect(s.data.inkReview.single.added, true);
-      expect(s.data.strokes.single.id, 'a');
-      expect(requests, 1);
-      await tester.tap(
-        find.descendant(of: find.byType(SnackBar), matching: find.text('Undo')),
-      );
-      await tester.pumpAndSettle();
       expect(s.data.events, isEmpty);
+      expect(s.data.items, isEmpty);
       expect(s.data.inkReview.single.added, false);
+      expect(s.data.inkReview.single.checked, true);
+      expect(find.text('Save all'), findsOneWidget);
       malformed = true;
       final previous = jsonEncode(
         s.data.inkReview.map((e) => e.toJson()).toList(),
@@ -698,6 +691,13 @@ void main() {
         previous,
       );
       expect(s.data.events, isEmpty);
+      await tester.tap(find.text('Save all'));
+      await tester.pumpAndSettle();
+      expect(s.data.events.single.title, 'Tennis');
+      expect(s.data.events.single.start, 1080);
+      expect(s.data.events.single.end, 1140);
+      expect(s.data.inkReview.single.added, true);
+      expect(requests, 2);
       expect(tester.takeException(), null);
       await tester.pumpWidget(const SizedBox());
     },
@@ -759,7 +759,7 @@ void main() {
         expect(s.data.items, isEmpty);
         expect(tester.takeException(), null);
         expect(find.text('Choose duration'), findsOneWidget);
-        expect(find.text('Review items'), findsOneWidget);
+        expect(find.text('Review items'), findsNothing);
         await tester.tap(find.text('Back to writing'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Read handwriting'));

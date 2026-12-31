@@ -197,76 +197,6 @@ class _InkEditorState extends State<InkEditor> {
         [];
   }
 
-  Future<void> saveReadyKimiRows(List<InkReviewEntry> rows) async {
-    final candidates = rows.where(
-      (e) => !RegExp(
-        r'\b(every|daily|weekly|monthly|yearly|recurring|repeat|remind|reminder|alarm|notify|delete|cancel|remove)\b',
-        caseSensitive: false,
-      ).hasMatch(e.rawText),
-    );
-    final ready = candidates
-        .where(
-          (e) =>
-              (e.kind == 'grocery' ? e.copy(itemsReviewed: true) : e).problem ==
-              null,
-        )
-        .map((e) => e.id)
-        .toList();
-    if (ready.isEmpty) {
-      setState(
-        () => message =
-            'Some details are missing. Complete the remaining rows to save.',
-      );
-      return;
-    }
-    setState(() {
-      reading = false;
-      savingBatch = true;
-    });
-    try {
-      final count = await service.commitInkReview(
-        ready,
-        acceptValidatedGroceries: true,
-      );
-      final savedRevision = service.data.revision;
-      if (!mounted) return;
-      setState(() {
-        drafts = service.data.inkReview.where((e) => !e.archived).toList();
-        draftRevision++;
-        draftDirty = false;
-        reviewHistory.clear();
-        reviewing = drafts.any((e) => !e.added);
-        message =
-            '$count ${count == 1 ? 'item' : 'items'} saved.${reviewing ? ' Remaining items need manual attention.' : ''} Original handwriting is kept.';
-      });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('$count items saved'),
-          action: SnackBarAction(
-            label: 'Undo',
-            onPressed: () async {
-              if (service.data.revision != savedRevision || !service.canUndo) {
-                return;
-              }
-              await service.undo();
-              if (!mounted) return;
-              setState(() {
-                drafts = service.data.inkReview
-                    .where((e) => !e.archived)
-                    .toList();
-                draftRevision++;
-                reviewing = true;
-                message = 'Save undone. Items remain as drafts.';
-              });
-            },
-          ),
-        ),
-      );
-    } finally {
-      if (mounted) setState(() => savingBatch = false);
-    }
-  }
-
   Future<void> reviewImageInk(
     List<InkStroke> values, {
     List<InkReviewEntry> replacing = const [],
@@ -317,11 +247,10 @@ class _InkEditorState extends State<InkEditor> {
         drafts = [...drafts.where((e) => !oldIds.contains(e.id)), ...parsed];
         draftRevision++;
         message =
-            'Kimi suggestions ready. Missing day uses the next occurrence; missing duration uses 60 minutes. Ready items will be saved automatically.';
+            'Kimi suggestions ready. Missing day uses the next occurrence; missing duration uses 60 minutes. Tap Save all when ready.';
       });
       if (!await persistDrafts()) return;
       if (!mounted || ticket != request || at != revision) return;
-      await saveReadyKimiRows(parsed);
     } catch (e) {
       if (mounted && ticket == request) setState(() => message = aiMessage(e));
     } finally {
@@ -485,6 +414,7 @@ class _InkEditorState extends State<InkEditor> {
     try {
       final count = await service.commitInkReview(
         chosen.map((e) => e.id).toList(),
+        acceptValidatedGroceries: true,
       );
       if (!mounted) return;
       setState(() {
@@ -1092,7 +1022,9 @@ class _InkEditorState extends State<InkEditor> {
   Widget reviewRow(InkReviewEntry e, int index, bool wide) {
     final c = BoardColors.of(context);
     final exists = e.strokeIds.every((id) => strokes.any((s) => s.id == id));
-    final problem = !exists && !e.added ? 'Ink changed' : e.problem;
+    final problem = !exists && !e.added
+        ? 'Ink changed'
+        : (e.kind == 'grocery' ? e.copy(itemsReviewed: true) : e).problem;
     final label = e.title.isEmpty ? 'Unread passage' : e.title;
     final check = SizedBox(
       width: 48,
@@ -1200,7 +1132,10 @@ class _InkEditorState extends State<InkEditor> {
         pendingRows.isNotEmpty && chosen.length == pendingRows.length;
     final inkIds = strokes.map((s) => s.id).toSet();
     final invalid = chosen.any(
-      (e) => e.problem != null || !e.strokeIds.every(inkIds.contains),
+      (e) =>
+          (e.kind == 'grocery' ? e.copy(itemsReviewed: true) : e).problem !=
+              null ||
+          !e.strokeIds.every(inkIds.contains),
     );
     return Container(
       key: const ValueKey('ink-review-drawer'),

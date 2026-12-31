@@ -1,3 +1,8 @@
+# 0.1.23 — Correct unintended automatic saving
+
+- AI-01/INK-03/UI-02/SYS-04: user clarified Save all must be enabled, not automatic. Removed auto-save function/call; Kimi only prepares preselected drafts. Explicit Save all/selected is the sole creation trigger.
+- Valid grocery arrays enable Save all without an extra review dialog; invalid/incomplete items still block. Already-saved records are not deleted/undone. Regression tests verify no creation on reading/organizing and explicit button-only creation. Evidence in RELEASE/status.
+
 # 0.1.22 — Save complete Kimi actions without review
 
 - AI-01/INK-03/UI-02/SYS-04: explicit user authorization for direct save after Read/Organize, without mandatory review/Save all. Complete new items use atomic domain save; incomplete items stay as drafts, original ink/duplicate receipts preserved. Validated groceries supported; legacy manual validation unchanged.

@@ -4,7 +4,7 @@ import 'ink_review_test.dart' show ReviewRepository, line;
 
 void main() {
   test(
-    'Authorized direct grocery save is atomic, receipt-protected and undoable without changing ink',
+    'Explicit validated grocery save is atomic, receipt-protected and undoable without changing ink',
     () async {
       final repo = ReviewRepository()
         ..data = BoardData(strokes: [line('a', 10, 20)]);
@@ -41,7 +41,7 @@ void main() {
     },
   );
   test(
-    'Direct save permission does not bypass invalid grocery or missing appointment fields',
+    'Validated grocery save permission does not bypass invalid grocery or missing appointment fields',
     () async {
       final repo = ReviewRepository()
         ..data = BoardData(strokes: [line('a', 10, 20)]);
