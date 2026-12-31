@@ -317,6 +317,25 @@
       "nativeSeconds": 3.304741082,
       "reportedCostUsd": 0.001077984,
       "validatorRejectedSavedOutput": true
+    },
+    "kimiPromptSweep": {
+      "status": "FOUR_HTTP200_C_AND_D_KNOWN_CASE_PASS_NO_APP_CONVERSION",
+      "spec": "docs/references/prompts/kimi_prompt_sweep_v2.json",
+      "results": "docs/results/kimi-prompt-sweep-v2-2026-12-30.json",
+      "candidate": "docs/references/prompts/kimi_image_v2_candidate.json",
+      "calls": 4,
+      "automaticRetries": 0,
+      "validatorChecksPassed": 4,
+      "totalReportedCostUsd": 0.003132036,
+      "bestLowNativeSeconds": 3.307686374,
+      "bestLowReportedCostUsd": 0.000795684,
+      "knownCaseChecksPassed": 6,
+      "knownCaseChecksTotal": 6,
+      "heldOutEvaluation": false,
+      "repeatedReliabilityVerified": false,
+      "appConvertsOrRepairsModelTimes": false,
+      "productionIntegration": false,
+      "estOnlyFixedKnownFailure": false
     }
   }
 }

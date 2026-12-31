@@ -1,0 +1,307 @@
+{
+  "scope": "four newly authorized distinct prompt/effort variants, one call each; GPT not rerun",
+  "imageSha256": "c37230582f054303b0c54db2ce59c496ac7805122419b74c31b0f7624b5007cc",
+  "syntheticFixture": "docs/references/super-vl-image-v1.png",
+  "fixedLocalDate": "2026-12-30",
+  "spec": "docs/references/prompts/kimi_prompt_sweep_v2.json",
+  "specSha256": "9b3451d893e8f2c3280e502eef852913cf6c887d85fb21ae809078fa08e4e63c",
+  "sources": [
+    {
+      "url": "https://platform.kimi.ai/docs/guide/use-json-mode-feature-of-kimi-api",
+      "technique": "explicit field meanings plus concrete output examples; strict schema retained rather than json_object"
+    },
+    {
+      "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "technique": "concise requested output and Low/High effort rather than Max"
+    }
+  ],
+  "noAppTimeConversionOrRepair": true,
+  "knownFailureUsedForDevelopment": true,
+  "heldOutEvaluation": false,
+  "recordsSaved": false,
+  "automaticRetries": 0,
+  "variants": [
+    {
+      "attempts": 1,
+      "retries": 0,
+      "imageSha256": "c37230582f054303b0c54db2ce59c496ac7805122419b74c31b0f7624b5007cc",
+      "model": "moonshotai/kimi-k3.2-flash",
+      "at": "2026-12-31T03:38:41.198Z",
+      "householdDataSent": false,
+      "recordsSaved": false,
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 1639,
+        "completion_tokens": 238,
+        "total_tokens": 1877,
+        "cost": 0.000758484
+      },
+      "nativeSeconds": 2.923512461,
+      "output": {
+        "passages": [
+          {
+            "source_index": 0,
+            "text": "Bike svc tmrw 4:15p-5p"
+          },
+          {
+            "source_index": 1,
+            "text": "shop: 2x oat milk, beer + tortilla chips (family size)"
+          }
+        ],
+        "items": [
+          {
+            "source_index": 0,
+            "kind": "event",
+            "title": "Bike svc",
+            "date": "2026-12-31",
+            "start": 990,
+            "end": 1020,
+            "all_day": false,
+            "groceries": []
+          },
+          {
+            "source_index": 1,
+            "kind": "grocery",
+            "title": "Shop for oat milk, beer, and tortilla chips",
+            "date": null,
+            "start": null,
+            "end": null,
+            "all_day": false,
+            "groceries": [
+              "2x oat milk",
+              "beer",
+              "tortilla chips (family size)"
+            ]
+          }
+        ]
+      },
+      "checks": {
+        "uniqueSequentialSourceIndexes": true,
+        "appointmentKind": true,
+        "tomorrowDate": true,
+        "correctedStart1615": false,
+        "explicitEnd1700": true,
+        "groceryListQuantityAndSize": true
+      },
+      "id": "A_concise",
+      "reasoningEffort": "low",
+      "acceptedKnownCase": false,
+      "checksPassed": 5,
+      "costPer100IdenticalUsd": 0.0758484,
+      "keyReturnedOrLogged": false
+    },
+    {
+      "attempts": 1,
+      "retries": 0,
+      "imageSha256": "c37230582f054303b0c54db2ce59c496ac7805122419b74c31b0f7624b5007cc",
+      "model": "moonshotai/kimi-k3.2-flash",
+      "at": "2026-12-31T03:38:48.055Z",
+      "householdDataSent": false,
+      "recordsSaved": false,
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 1670,
+        "completion_tokens": 182,
+        "total_tokens": 1852,
+        "cost": 0.000700584
+      },
+      "nativeSeconds": 2.550605839,
+      "output": {
+        "passages": [
+          {
+            "source_index": 0,
+            "text": "Bike svc tmrw 4:15p\u20135p"
+          },
+          {
+            "source_index": 1,
+            "text": "shop: 2x oat milk, beer + tortilla chips (family size)"
+          }
+        ],
+        "items": [
+          {
+            "source_index": 0,
+            "kind": "event",
+            "title": "Bike svc",
+            "date": "2026-12-31",
+            "start": 255,
+            "end": 300,
+            "all_day": false,
+            "groceries": []
+          },
+          {
+            "source_index": 1,
+            "kind": "grocery",
+            "title": "Shop",
+            "date": null,
+            "start": null,
+            "end": null,
+            "all_day": false,
+            "groceries": [
+              "2x oat milk",
+              "beer",
+              "tortilla chips (family size)"
+            ]
+          }
+        ]
+      },
+      "checks": {
+        "uniqueSequentialSourceIndexes": true,
+        "appointmentKind": true,
+        "tomorrowDate": true,
+        "correctedStart1615": false,
+        "explicitEnd1700": false,
+        "groceryListQuantityAndSize": true
+      },
+      "id": "B_concise_EST",
+      "reasoningEffort": "low",
+      "acceptedKnownCase": false,
+      "checksPassed": 4,
+      "costPer100IdenticalUsd": 0.07005839999999999,
+      "keyReturnedOrLogged": false
+    },
+    {
+      "attempts": 1,
+      "retries": 0,
+      "imageSha256": "c37230582f054303b0c54db2ce59c496ac7805122419b74c31b0f7624b5007cc",
+      "model": "moonshotai/kimi-k3.2-flash",
+      "at": "2026-12-31T03:38:54.617Z",
+      "householdDataSent": false,
+      "recordsSaved": false,
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 1955,
+        "completion_tokens": 190,
+        "total_tokens": 2145,
+        "cost": 0.000795684
+      },
+      "nativeSeconds": 3.307686374,
+      "output": {
+        "passages": [
+          {
+            "source_index": 0,
+            "text": "Bike svc tmrw 4:15p-5p"
+          },
+          {
+            "source_index": 1,
+            "text": "shop: 2x oat milk, beer + tortilla chips (family size)"
+          }
+        ],
+        "items": [
+          {
+            "source_index": 0,
+            "kind": "event",
+            "title": "Bike svc",
+            "date": "2026-12-31",
+            "start": 975,
+            "end": 1020,
+            "all_day": false,
+            "groceries": []
+          },
+          {
+            "source_index": 1,
+            "kind": "grocery",
+            "title": "Shop",
+            "date": null,
+            "start": null,
+            "end": null,
+            "all_day": false,
+            "groceries": [
+              "2x oat milk",
+              "beer",
+              "tortilla chips (family size)"
+            ]
+          }
+        ]
+      },
+      "checks": {
+        "uniqueSequentialSourceIndexes": true,
+        "appointmentKind": true,
+        "tomorrowDate": true,
+        "correctedStart1615": true,
+        "explicitEnd1700": true,
+        "groceryListQuantityAndSize": true
+      },
+      "id": "C_EST_examples",
+      "reasoningEffort": "low",
+      "acceptedKnownCase": true,
+      "checksPassed": 6,
+      "costPer100IdenticalUsd": 0.0795684,
+      "keyReturnedOrLogged": false
+    },
+    {
+      "attempts": 1,
+      "retries": 0,
+      "imageSha256": "c37230582f054303b0c54db2ce59c496ac7805122419b74c31b0f7624b5007cc",
+      "model": "moonshotai/kimi-k3.2-flash",
+      "at": "2026-12-31T03:39:01.847Z",
+      "householdDataSent": false,
+      "recordsSaved": false,
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 1955,
+        "completion_tokens": 258,
+        "total_tokens": 2213,
+        "cost": 0.000877284
+      },
+      "nativeSeconds": 3.850636512,
+      "output": {
+        "passages": [
+          {
+            "source_index": 0,
+            "text": "Bike svc tmrw 4:15p-5p"
+          },
+          {
+            "source_index": 1,
+            "text": "Shop: 2x oat milk, beer + tortilla chips (family size)"
+          }
+        ],
+        "items": [
+          {
+            "source_index": 0,
+            "kind": "event",
+            "title": "Bike svc",
+            "date": "2026-12-31",
+            "start": 975,
+            "end": 1020,
+            "all_day": false,
+            "groceries": []
+          },
+          {
+            "source_index": 1,
+            "kind": "grocery",
+            "title": "Shop",
+            "date": null,
+            "start": null,
+            "end": null,
+            "all_day": false,
+            "groceries": [
+              "2x oat milk",
+              "beer",
+              "tortilla chips (family size)"
+            ]
+          }
+        ]
+      },
+      "checks": {
+        "uniqueSequentialSourceIndexes": true,
+        "appointmentKind": true,
+        "tomorrowDate": true,
+        "correctedStart1615": true,
+        "explicitEnd1700": true,
+        "groceryListQuantityAndSize": true
+      },
+      "id": "D_EST_examples_high",
+      "reasoningEffort": "high",
+      "acceptedKnownCase": true,
+      "checksPassed": 6,
+      "costPer100IdenticalUsd": 0.0877284,
+      "keyReturnedOrLogged": false
+    }
+  ],
+  "totalReportedCostUsd": 0.003132036,
+  "allInferenceStopped": true
+}

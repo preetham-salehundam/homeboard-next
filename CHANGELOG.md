@@ -1,3 +1,8 @@
+# Research-informed Kimi prompt sweep (same0.1.18 APK)
+
+- AI-01 / INK-03 / SYS-04: user requested prompt-only improvements, rejected app time conversion. Four newly authorized one-shot Kimi variants use vendor-recommended clear fields/concrete examples/concise JSON and Low/High effort, plus explicit EST hypothesis. EST alone failed; unrelated-example variants passed6/6 known checks atLow3.308s/USD0.000795684 andHigh3.851s/USD0.000877284. All final times model-generated and unmodified.
+- Saved all outputs/specifications/source links and best Low candidate. Four offline validator checks pass (rejectA/B, acceptC/D unchecked). No GPT rerun/automatic retry/runtime integration/APK change; only one known synthetic image, no broad reliability claim. See docs/PAID_IMAGE_TESTS.md/results.
+
 # Refined Kimi retest (same0.1.18 APK)
 
 - AI-01 / INK-03 / SYS-04: user authorized one image-v1.1 low-effort retest. HTTP200/3.305s/USD0.001077984,4/6 known checks. Explicitly transcribed PM interval still returned AM numbers; prompt change did not fix it. Existing validator rejects saved output offline (1 check passed). No GPT rerun, automatic retry, record creation, production change or rebuilt APK. Evidence docs/results/kimi-refined-image-2026-12-30.json and PAID_IMAGE_TESTS.md; all inference stopped.
