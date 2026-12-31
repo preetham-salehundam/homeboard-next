@@ -74,12 +74,13 @@ class MainActivity: FlutterActivity() {
                 }
                 "updatesPermission" -> {try{startActivity(updates.permissionIntent());result.success(null)}catch(_:Exception){result.error("update_unavailable","This firmware does not expose install permissions. Use the checked Mac/ADB updater.",null)}}
                 "aiSecureInput" -> { if(call.argument<Boolean>("enabled")==true)window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);result.success(null) }
-                "aiStatus", "aiSave", "aiClear", "aiExtract" -> aiWorker.execute {
+                "aiStatus", "aiSave", "aiClear", "aiExtract", "aiExtractImage" -> aiWorker.execute {
                     try {
                         val value:Any?=when(call.method) {
                             "aiStatus" -> ai.status()
                             "aiSave" -> { ai.save(call.argument<String>("secret")?:"", call.argument<String>("model")?:"", call.argument<Boolean>("enabled")?:false);ai.status() }
                             "aiClear" -> { ai.clear();ai.status() }
+                            "aiExtractImage" -> ai.extractImage(call.argument<ByteArray>("png")?:byteArrayOf(),call.argument<String>("localDate")?:"",call.argument<Int>("offsetMinutes")?:0)
                             else -> ai.extract(call.argument<List<String>>("texts")?:emptyList(),call.argument<String>("localDate")?:"",call.argument<Int>("offsetMinutes")?:0)
                         }
                         runOnUiThread { result.success(value) }

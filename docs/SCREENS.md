@@ -38,3 +38,5 @@ Scribble defaults to full canvas; existing pending drafts resume in bottom revie
 0.1.15 Settings > App updates: repository field/Done IME, optional daily switch, separate Save/Check now, last successful check, errors, newer-version notes, Download/cancel and Android permission/Install. No automatic modal/download/installer; Photo Wall unaffected.
 
 0.1.16 Settings > Backups: local display/USB folder picker, read-back verified first/manual archive, daily switch, latest real backup time/file, error state, Restore backup picker and counts-only destructive confirmation. API keys excluded; no backup appears in GitHub or on Mac. USB write/read-back must finish before disconnecting.
+
+0.1.19 supersedes SuperVL controls: setup shows KimiK3.2Flash/Low/image disclosure/paid price ceilings and preserves stored key. Scribble Organize with Kimi re-reads pending source image batches; Review handwriting sends new/selected cropped strokes. No extra send modal; review rows remain unchecked, JSON stays behind UI, source/batch conflicts are actionable errors, and existing manual/grocery/day/duration editors remain.

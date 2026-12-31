@@ -6,7 +6,7 @@ Nightboard colors, large selected-day agenda, seven compact days listing every a
 
 Photo Wall uses locally imported images, clock/day/date and a deliberate return confirmation; household widgets are absent from its tree. Photo Wall mode persists across app restart. It is display concealment, not PIN-protected access or control of Android system notifications.
 
-English ML Kit reads grouped handwriting on-device after explicit Review handwriting (initial model download if needed). Review/edit separate drafts, types and fields, then Save selected atomically; original ink remains. Optional OpenRouter Nemotron3.5SuperVL:free uses the revised text-v3.1 prompt to organize recognized text, using your existing personal Keystore-encrypted key. Each send previews the text and provider privacy notice; returned rows stay unchecked until you review and Save selected. No ink upload or offline LLM. See docs/INK_REVIEW.md for scope, limits and actual verification.
+Kimi K3.2 Flash is the default smart-review model. With OpenRouter enabled, Review handwriting sends a tightly cropped PNG of new/selected original strokes directly to Kimi, using Low reasoning and concrete JSON examples. Returned transcriptions/actions are strictly validated and remain unchecked until you review and Save selected. Original ink stays local and unchanged; no app-side repair or conversion of model times. Existing encrypted key/enable preference migrate in place. Smart review off keeps the existing local English ML Kit/manual path. Requests use paid Kimi with input/output price ceilings and no retries/model fallback; settings explain image processing and prices. See docs/KIMI_IMAGE_REVIEW.md for schema, limits, source-batch behavior and actual verification.
 
 ## Build
 

@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'domain.dart';
 
-const superVlModel = 'nvidia/nemotron-3.5-super-vl:free';
-const superVlName = 'Nemotron 3.5 Super VL (free)';
+const kimiModel = 'moonshotai/kimi-k3.2-flash';
+const kimiName = 'Kimi K3.2 Flash';
 
 Future<Map<String, dynamic>> aiStatus() async => Map<String, dynamic>.from(
   await AndroidBoardRepository.channel.invokeMapMethod<String, dynamic>(
@@ -14,7 +14,7 @@ Future<Map<String, dynamic>> aiStatus() async => Map<String, dynamic>.from(
       {},
 );
 
-Future<Map<String, dynamic>> extractWithSuperVl(
+Future<Map<String, dynamic>> extractWithKimi(
   List<String> texts,
   DateTime now,
 ) async {
@@ -36,6 +36,26 @@ Future<Map<String, dynamic>> extractWithSuperVl(
       .timeout(const Duration(seconds: 90));
   final decoded = jsonDecode(value ?? '');
   if (decoded is! Map) throw const FormatException('Invalid AI response.');
+  return Map<String, dynamic>.from(decoded);
+}
+
+Future<Map<String, dynamic>> extractImageWithKimi(
+  Uint8List png,
+  DateTime now,
+) async {
+  if (png.isEmpty || png.length > 3145728) {
+    throw const FormatException('Choose a smaller handwriting image.');
+  }
+  FocusManager.instance.primaryFocus?.unfocus();
+  final value = await AndroidBoardRepository.channel
+      .invokeMethod<String>('aiExtractImage', {
+        'png': png,
+        'localDate': dayKey(now),
+        'offsetMinutes': now.timeZoneOffset.inMinutes,
+      })
+      .timeout(const Duration(seconds: 90));
+  final decoded = jsonDecode(value ?? '');
+  if (decoded is! Map) throw const FormatException('Invalid image response.');
   return Map<String, dynamic>.from(decoded);
 }
 
@@ -157,7 +177,7 @@ class _AiSetupState extends State<_AiSetup> {
         secret.clear();
         message = method == 'aiClear'
             ? 'Key removed. AI is off.'
-            : 'Settings saved. Smart review sends recognized text directly; review suggestions before saving.';
+            : 'Settings saved. Smart review sends cropped handwriting images directly; review suggestions before saving.';
       });
     } catch (e) {
       if (mounted) setState(() => message = aiMessage(e));
@@ -185,7 +205,7 @@ class _AiSetupState extends State<_AiSetup> {
               Text(
                 configured
                     ? 'A key is stored. Leave blank to keep it.'
-                    : 'No key stored. Enter your dedicated free-model key.',
+                    : 'No key stored. Enter your dedicated OpenRouter key.',
               ),
               const SizedBox(height: 10),
               TextField(
@@ -208,22 +228,22 @@ class _AiSetupState extends State<_AiSetup> {
               const ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(Icons.auto_awesome_outlined),
-                title: Text(superVlName),
+                title: Text(kimiName),
                 subtitle: Text(
-                  'ML Kit reads handwriting here; Super VL organizes the recognized text.',
+                  'Kimi reads a cropped image of your handwriting and returns reviewable actions. ML Kit remains available when smart review is off.',
                 ),
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text('Use OpenRouter for smart review'),
                 subtitle: const Text(
-                  'Review handwriting, Organize and Extract fields send recognized text directly. Original ink stays here. Do not send personal or confidential information; the provider may log requests.',
+                  'Review handwriting and Organize send cropped handwriting images directly to Kimi through OpenRouter. Extract fields sends the edited text. Your original strokes remain here; requests are processed by the provider.',
                 ),
                 value: enabled,
                 onChanged: busy ? null : (v) => setState(() => enabled = v),
               ),
               const Text(
-                'Only Super VL free is allowed. No paid fallback or add-ons. Use a dedicated key with a matching model allowlist. HomeBoard caps requests at 40 per UTC day and 5 per minute; provider limits can be lower. Always review the suggested fields.',
+                'Only Kimi K3.2 Flash is used, with Low reasoning. Paid requests are capped at \$0.30/M input and \$1.20/M output tokens; no model fallback or add-ons. Use a dedicated key with a matching model allowlist. HomeBoard caps requests at 40 per UTC day and 5 per minute; provider limits can be lower. Always review the suggested fields.',
               ),
               const SizedBox(height: 12),
               if (message != null)
@@ -274,7 +294,7 @@ class _AiSetupState extends State<_AiSetup> {
               ? null
               : () => perform('aiSave', {
                   'secret': secret.text,
-                  'model': superVlModel,
+                  'model': kimiModel,
                   'enabled': enabled,
                 }),
           child: const Text('Save AI settings'),

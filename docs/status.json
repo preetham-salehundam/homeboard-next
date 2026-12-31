@@ -1,6 +1,6 @@
 {
-  "version": "0.1.18",
-  "stage": "INSTALLED_DIRECT_TEXT_REVIEW_TESTED",
+  "version": "0.1.19",
+  "stage": "INSTALLED_KIMI_IMAGE_REVIEW_HOST_NATIVE_SYNTHETIC_VERIFIED",
   "features": {
     "HOME-01": "PARTIAL",
     "HOME-02": "IMPLEMENTED",
@@ -31,15 +31,15 @@
     "SYS-06": "PARTIAL"
   },
   "evidence": {
-    "flutter_tests": "50 regression checks passed; plus2 saved erroneous image outputs rejected and1 GPT image output accepted by existing validator offline; artifacts/*validator-0.1.18.txt",
-    "dart_analysis": "No issues found; artifacts/dart-analysis-0.1.18.txt",
-    "build": "standard offline debug/release63s/118tasks; artifacts/gradle-0.1.18.txt",
-    "device": "code21 same-identity upgrade; Scribble screenshots inspected both orientations; rotation restored; no process runtime errors; no live household request by agent",
+    "flutter_tests": "58 passed; artifacts/flutter-test-0.1.19-final.txt; plus1 actual production image response validation in artifacts/kimi-production-validator-0.1.19.txt",
+    "dart_analysis": "No issues found; artifacts/dart-analysis-0.1.19.txt",
+    "build": "standard offline debug/release final35s/118tasks; artifacts/gradle-0.1.19-final.txt; initial native49s/118tasks",
+    "device": "finalcode23 same-identity upgrade; Kimi model/pricing visible in native setup; Scribble inspected both orientations; rotation restored; no runtime errors; synthetic production bridgecode22 HTTP200 (native/prompt unchanged in23)",
     "handwriting": "native ML Kit read existing Tennis6pm into one draft; broad mixed-layout/offline accuracy unverified",
     "secureStorage": "native round trip passed on0.1.5; hardware-backed=false; crypto unchanged in0.1.6; artifacts/keystore-check-0.1.5.txt",
-    "provider": "ONE_PRODUCTION_TEXT_REQUEST_HTTP200_SCHEMA_VALID_TIME_ERROR_OBSERVED_UNDONE;_NO_RETRY;_FINAL_PROMPT_NOT_REMOTELY_RETESTED",
-    "apk": "artifacts/HomeBoard-Next-0.1.18-armv7.apk",
-    "sha256": "99c342d6172c4733a6e37b2ecce6b74e6c3f342858a96600d6a669792526f8f9",
+    "provider": "KIMI_PRODUCTION_BRIDGE_HTTP200_ONE_KNOWN_SYNTHETIC_IMAGE;_NO_HOUSEHOLD_UPLOAD;_MODEL_TIMES_UNMODIFIED",
+    "apk": "artifacts/HomeBoard-Next-0.1.19-armv7.apk",
+    "sha256": "414f9390dbe8df8a91b421d927414a6bdbbc2838f743741360ae93cf5236f72c",
     "updatePolicy": "4 tests passed, including actual Java BackupPolicy path/duplicate/extra-file guards"
   },
   "weekMockups": {
@@ -78,9 +78,9 @@
     ],
     "selected": "B batch write/review",
     "capture": "artifacts/0.1.6-review-landscape.png",
-    "fieldExtraction": "MLKIT_LOCAL_TEXT_TO_SUPER_VL_TEXT_V3_PREVIEW_REVIEW_DOMAIN_COMMIT",
+    "fieldExtraction": "CROPPED_ORIGINAL_STROKE_PNG_TO_KIMI_LOW_STRICT_PASSAGES_ITEMS_REVIEW_DOMAIN_COMMIT",
     "localLlm": "NOT_BENCHMARKED",
-    "openRouter": "SUPER_VL_FREE_TEXT_ONLY_EXISTING_ENCRYPTED_KEY",
+    "openRouter": "KIMI_K3_2_FLASH_PAID_IMAGE_AND_EDITED_TEXT_EXISTING_ENCRYPTED_KEY",
     "batchFlow": {
       "status": "IMPLEMENTED",
       "writingReference": "docs/references/scribble-options/batch-write.png",
@@ -166,7 +166,7 @@
       "evidence": "docs/results/gemma-dummy-2026-12-30.json",
       "priorModelRetries": 0
     },
-    "activeModel": "nvidia/nemotron-3.5-super-vl:free"
+    "activeModel": "moonshotai/kimi-k3.2-flash"
   },
   "superVlPromptRevision": {
     "version": "super-vl-v2",
@@ -222,7 +222,8 @@
       "Review handwriting",
       "Organize with Super VL",
       "Extract fields"
-    ]
+    ],
+    "scope": "Historical SuperVL production evidence through0.1.18; current edited-text extraction uses Kimi; see kimiImageReview"
   },
   "appUpdates": {
     "status": "NATIVE_GITHUB_LATEST_CHECK_VERIFIED",
@@ -337,5 +338,43 @@
       "productionIntegration": false,
       "estOnlyFixedKnownFailure": false
     }
+  },
+  "kimiImageReview": {
+    "status": "IMPLEMENTED_HOST_AND_NATIVE_SYNTHETIC_VERIFIED_BROAD_ACCURACY_PARTIAL",
+    "spec": "docs/KIMI_IMAGE_REVIEW.md",
+    "model": "moonshotai/kimi-k3.2-flash",
+    "default": true,
+    "reasoningEffort": "low",
+    "imagesFromOriginalStrokesOnly": true,
+    "screenshotsOrHouseholdDatabaseSent": false,
+    "cropping": "HOST_VERIFIED_20_LOGICAL_PADDING_MAX1536PX_3MIB",
+    "nativeImageValidation": "SIGNATURE_DIMENSIONS_DECODE_VALIDATED_BEFORE_REQUEST",
+    "schema": "STRICT_PASSAGES_ITEMS_LOCAL_FIELD_COVERAGE_DATE_TIME_GROCERY_VALIDATION",
+    "appRepairsOrConvertsModelTimes": false,
+    "perSendDialog": false,
+    "mutations": "UNCHECKED_REVIEW_THEN_ATOMIC_SAVE_SELECTED",
+    "originalInkPreserved": true,
+    "encryptedKeyAndEnablePreferencePreserved": true,
+    "modelMigration": "SUPER_VL_TO_KIMI_EXPLICIT_USER_REQUEST",
+    "batchProvenance": "EXACT_SUBMITTED_STROKE_IDS_SHARED_ACROSS_RETURNED_ROWS",
+    "partialOrAlreadyAddedBatchReread": "BLOCKED_EDIT_REMAINING_ROWS_MANUALLY",
+    "automaticRetries": false,
+    "modelFallback": false,
+    "priceCeilingUsdPerMillion": {
+      "input": 0.3,
+      "output": 1.2
+    },
+    "liveEvidence": "docs/results/kimi-production-image-0.1.19.json",
+    "liveCalls": 1,
+    "liveHttpStatus": 200,
+    "nativeSeconds": 3.893752183,
+    "liveSyntheticOnly": true,
+    "householdUploadOrSaveTested": false,
+    "nativeCodeAtLiveCall": 22,
+    "finalInstalledCode": 23,
+    "nativeAndPromptUnchangedInFinal": true,
+    "uiRendering": "BOTH_ORIENTATIONS_INSPECTED",
+    "recordsCreatedByAgent": 0,
+    "broadHandwritingReliabilityVerified": false
   }
 }

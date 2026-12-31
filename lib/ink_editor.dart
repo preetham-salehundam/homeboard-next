@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'domain.dart';
@@ -7,13 +8,22 @@ import 'ink_painter.dart';
 import 'ink_review.dart';
 import 'ink_review_edit.dart';
 import 'ai_setup.dart';
+import 'ink_image.dart';
+
+typedef InkImageRenderer = Future<Uint8List> Function(List<InkStroke>);
 
 typedef InkReader = Future<List<String>> Function(List<InkStroke>);
 
 class InkEditor extends StatefulWidget {
   final BoardService service;
   final InkReader? reader;
-  const InkEditor({super.key, required this.service, this.reader});
+  final InkImageRenderer? imageRenderer;
+  const InkEditor({
+    super.key,
+    required this.service,
+    this.reader,
+    this.imageRenderer,
+  });
   @override
   State<InkEditor> createState() => _InkEditorState();
 }
@@ -170,6 +180,72 @@ class _InkEditorState extends State<InkEditor> {
         [];
   }
 
+  Future<void> reviewImageInk(
+    List<InkStroke> values, {
+    List<InkReviewEntry> replacing = const [],
+  }) async {
+    if (locked || rpcActive || activePointer != null) return;
+    if (values.isEmpty || values.length > 2000) {
+      setState(
+        () => message =
+            'Select a smaller handwriting area. Original ink is kept.',
+      );
+      return;
+    }
+    final ticket = ++request, at = revision;
+    final oldIds = replacing.map((e) => e.id).toSet();
+    setState(() {
+      reading = true;
+      rpcActive = true;
+      reviewing = true;
+      message = null;
+      progress = 'Preparing handwriting image…';
+    });
+    try {
+      if (replacing.isEmpty) {
+        final pendingEntry = InkReviewEntry(
+          id: newId(),
+          rawText: '',
+          title: 'Handwriting awaiting review',
+          strokeIds: values.map((e) => e.id).toList(),
+        );
+        oldIds.add(pendingEntry.id);
+        setState(() {
+          drafts = [...drafts, pendingEntry];
+          draftRevision++;
+        });
+        if (!await persistDrafts()) return;
+      }
+      final png =
+          await (widget.imageRenderer?.call(values) ?? renderInkImage(values));
+      if (!mounted || ticket != request || at != revision) return;
+      setState(() => progress = 'Reading handwriting with Kimi…');
+      final now = DateTime.now();
+      final response = await extractImageWithKimi(png, now);
+      if (!mounted || ticket != request || at != revision) return;
+      final parsed = readKimiImageDrafts(response, values, now);
+      reviewHistory.add(List.of(drafts));
+      if (reviewHistory.length > 20) reviewHistory.removeAt(0);
+      setState(() {
+        drafts = [...drafts.where((e) => !oldIds.contains(e.id)), ...parsed];
+        draftRevision++;
+        message =
+            'Kimi suggestions ready. Review the text, dates, times and grocery items before saving.';
+      });
+      await persistDrafts();
+    } catch (e) {
+      if (mounted && ticket == request) setState(() => message = aiMessage(e));
+    } finally {
+      if (mounted) {
+        setState(() {
+          rpcActive = false;
+          reading = false;
+          progress = '';
+        });
+      }
+    }
+  }
+
   Future<void> reviewInk() async {
     if (locked || rpcActive || activePointer != null) return;
     FocusManager.instance.primaryFocus?.unfocus();
@@ -195,6 +271,35 @@ class _InkEditorState extends State<InkEditor> {
       });
       return;
     }
+    final entryRevision = revision, setupTicket = ++request;
+    setState(() {
+      reading = true;
+      progress = "Checking smart review…";
+    });
+    try {
+      final config = await aiStatus();
+      if (!mounted ||
+          setupTicket != request ||
+          entryRevision != revision ||
+          activePointer != null) {
+        return;
+      }
+      if (config['configured'] == true && config['enabled'] == true) {
+        setState(() {
+          reading = false;
+          progress = '';
+        });
+        await reviewImageInk(fresh);
+        return;
+      }
+    } catch (_) {
+      /* Local reader remains usable if AI setup is unavailable. */
+    }
+    if (!mounted || setupTicket != request) return;
+    setState(() {
+      reading = false;
+      progress = '';
+    });
     List<List<InkStroke>> groups;
     try {
       groups = groupInk(fresh);
@@ -207,7 +312,6 @@ class _InkEditorState extends State<InkEditor> {
     }
     final limited = groups.take(32).toList();
     final ticket = ++request, at = revision;
-    final created = <InkReviewEntry>[];
     setState(() {
       reading = true;
       reviewing = true;
@@ -244,7 +348,6 @@ class _InkEditorState extends State<InkEditor> {
           DateTime.now(),
           candidates: candidates,
         );
-        created.add(entry);
         setState(() {
           final sources = entry.strokeIds.toSet();
           drafts = [
@@ -262,44 +365,10 @@ class _InkEditorState extends State<InkEditor> {
         if (!await persistDrafts()) return;
       }
       if (!mounted || ticket != request) return;
-      final readable = created.where((e) => e.rawText.isNotEmpty).toList();
-      if (readable.isNotEmpty) {
-        try {
-          final config = await aiStatus();
-          if (!mounted || ticket != request) return;
-          if (config['configured'] == true && config['enabled'] == true) {
-            setState(() {
-              progress = 'Organizing with Super VL…';
-              rpcActive = true;
-            });
-            final response = await extractWithSuperVl(
-              readable.map((e) => e.rawText).toList(),
-              DateTime.now(),
-            );
-            if (!mounted || ticket != request || revision != at) return;
-            final parsed = readCloudDrafts(response, readable);
-            final old = readable.map((e) => e.id).toSet();
-            setState(() {
-              drafts = [...drafts.where((e) => !old.contains(e.id)), ...parsed];
-              draftRevision++;
-              message =
-                  'Super VL suggestions ready. Check the text, types and fields before saving.';
-            });
-            await persistDrafts();
-          } else {
-            setState(
-              () => message =
-                  'Local suggestions ready. OpenRouter is off or needs a key; you can edit every field.',
-            );
-          }
-        } catch (e) {
-          if (mounted && ticket == request) {
-            setState(() => message = aiMessage(e));
-          }
-        } finally {
-          if (mounted) setState(() => rpcActive = false);
-        }
-      }
+      setState(
+        () => message =
+            'Local ML Kit suggestions ready. Enable Kimi smart review to read handwriting images.',
+      );
       if (groups.length > 32 && mounted && ticket == request) {
         setState(
           () => message =
@@ -350,68 +419,47 @@ class _InkEditorState extends State<InkEditor> {
   }
 
   Future<void> refreshAi() async {
-    if (locked || rpcActive) return;
+    if (locked || rpcActive || activePointer != null) return;
     await pending;
     if (!mounted || inkDirty || draftDirty) return;
-    final pendingRows = drafts.where((e) => !e.added).toList();
-    final checked = pendingRows.where((e) => e.checked).toList();
-    final chosen = (checked.isEmpty ? pendingRows : checked)
-        .where((e) => e.rawText.isNotEmpty)
-        .toList();
-    if (chosen.isEmpty) {
+    final rows = drafts.where((e) => !e.added).toList();
+    final checked = rows.where((e) => e.checked).toList();
+    final chosen = checked.isEmpty ? rows : checked;
+    if (chosen.isEmpty) return;
+    final ids = chosen.expand((e) => e.strokeIds).toSet();
+    if (rows.any((e) => !chosen.contains(e) && e.strokeIds.any(ids.contains))) {
       setState(
-        () => message = 'Correct unread text first. Original ink is kept.',
+        () => message =
+            'These rows share an image batch. Clear selection to organize the whole batch, or edit this row manually.',
+      );
+      return;
+    }
+    final at = revision, draftAt = draftRevision;
+    final values = strokes.where((e) => ids.contains(e.id)).toList();
+    final added = service.data.inkReview
+        .where((e) => e.added)
+        .expand((e) => e.strokeIds)
+        .toSet();
+    if (values.length != ids.length || ids.any(added.contains)) {
+      setState(
+        () => message =
+            'Some source ink changed or this image batch was partly added. Edit the remaining rows manually to avoid duplicates.',
       );
       return;
     }
     try {
       final config = await aiStatus();
-      if (!mounted) return;
+      if (!mounted ||
+          at != revision ||
+          draftAt != draftRevision ||
+          activePointer != null) {
+        return;
+      }
       if (config['configured'] != true || config['enabled'] != true) {
         await showAiSetup(context);
         return;
       }
-      final ticket = ++request, at = revision;
-      setState(() {
-        reading = true;
-        rpcActive = true;
-        progress = 'Organizing with Super VL…';
-        message = null;
-      });
-      try {
-        final response = await extractWithSuperVl(
-          chosen.map((e) => e.rawText).toList(),
-          DateTime.now(),
-        );
-        if (!mounted || ticket != request || at != revision) {
-          return;
-        }
-        final parsed = readCloudDrafts(response, chosen);
-        reviewHistory.add(List.of(drafts));
-        if (reviewHistory.length > 20) reviewHistory.removeAt(0);
-        final ids = chosen.map((e) => e.id).toSet();
-        setState(() {
-          drafts = [...drafts.where((e) => !ids.contains(e.id)), ...parsed];
-          draftRevision++;
-          message =
-              'Super VL suggestions ready. Review every selected item before saving.';
-        });
-        await persistDrafts();
-      } catch (e) {
-        if (mounted && ticket == request) {
-          setState(() => message = aiMessage(e));
-        }
-      } finally {
-        if (mounted) {
-          setState(() {
-            rpcActive = false;
-            if (ticket == request) {
-              reading = false;
-              progress = '';
-            }
-          });
-        }
-      }
+      await reviewImageInk(values, replacing: chosen);
     } catch (e) {
       if (mounted) setState(() => message = aiMessage(e));
     }
@@ -715,7 +763,7 @@ class _InkEditorState extends State<InkEditor> {
       builder: (dialog) => AlertDialog(
         title: const Text('Clear the handwriting review list?'),
         content: const Text(
-          'Remove unsaved review drafts and hide already-added passages. Your handwriting, saved appointments, lists and notes stay. Added-source history is kept to prevent duplicates. Unsaved handwriting can be reviewed again.',
+          'Remove unsaved review drafts and hide already-added passages. Your handwriting, saved appointments, lists and notes stay. Added-source history is kept to prevent duplicates. A partly saved image batch cannot be read again; edit its remaining rows before clearing.',
         ),
         actions: [
           TextButton(
@@ -1052,7 +1100,7 @@ class _InkEditorState extends State<InkEditor> {
                         ? null
                         : refreshAi,
                     icon: const Icon(Icons.auto_fix_high_outlined),
-                    label: const Text('Organize with Super VL'),
+                    label: const Text('Organize with Kimi'),
                   ),
                   IconButton(
                     tooltip: 'Undo review edit',

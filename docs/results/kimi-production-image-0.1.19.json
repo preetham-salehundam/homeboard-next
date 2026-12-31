@@ -1,0 +1,61 @@
+{
+  "invalidImageRejectedBeforeRequest": true,
+  "attempts": 1,
+  "retries": 0,
+  "model": "moonshotai/kimi-k3.2-flash",
+  "imageSha256": "c37230582f054303b0c54db2ce59c496ac7805122419b74c31b0f7624b5007cc",
+  "at": "2026-12-31T03:52:38.602Z",
+  "householdDataSent": false,
+  "recordsSaved": false,
+  "actualProductionBridge": true,
+  "versionCode": 22,
+  "httpStatus": 200,
+  "nativeSeconds": 3.893752183,
+  "output": {
+    "passages": [
+      {
+        "source_index": 0,
+        "text": "Bike svc tmrw 4:15p-5p"
+      },
+      {
+        "source_index": 1,
+        "text": "shop: 2x oat milk, beer + tortilla chips (family size)"
+      }
+    ],
+    "items": [
+      {
+        "source_index": 0,
+        "kind": "event",
+        "title": "Bike svc",
+        "date": "2026-12-31",
+        "start": 975,
+        "end": 1020,
+        "all_day": false,
+        "groceries": []
+      },
+      {
+        "source_index": 1,
+        "kind": "grocery",
+        "title": "shop",
+        "date": null,
+        "start": null,
+        "end": null,
+        "all_day": false,
+        "groceries": [
+          "2x oat milk",
+          "beer",
+          "tortilla chips (family size)"
+        ]
+      }
+    ]
+  },
+  "prompt": "android/app/src/main/assets/prompts/kimi_review_v2.json",
+  "localDateReference": "2026-12-30",
+  "zone": "America/New_York / EST / -300",
+  "scope": "real installed release22 OpenRouterBridge.extractImage invoked by signed synthetic-only instrumentation, no BoardService access",
+  "keyReturnedOrLogged": false,
+  "reasoning": "low",
+  "costReportedByBridge": null,
+  "appRepairsOrConvertsModelTimes": false,
+  "actualUiHouseholdUploadTested": false
+}

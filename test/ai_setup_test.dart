@@ -5,72 +5,69 @@ import 'package:homeboard_flutter/ai_setup.dart';
 import 'package:homeboard_flutter/domain.dart';
 
 void main() {
-  testWidgets(
-    'Super VL settings keep the stored key and expose no experiments',
-    (tester) async {
-      tester.view.physicalSize = const Size(1920, 1080);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      Map<String, dynamic>? saved;
-      final calls = <String>[];
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(AndroidBoardRepository.channel, (
-            call,
-          ) async {
-            calls.add(call.method);
-            if (call.method == 'aiStatus') {
-              return {
-                'configured': true,
-                'enabled': true,
-                'model': 'z-ai/glm-5.3:free',
-              };
-            }
-            if (call.method == 'aiSave') {
-              saved = Map<String, dynamic>.from(call.arguments);
-              return {
-                'configured': true,
-                'enabled': true,
-                'model': 'nvidia/nemotron-3.5-super-vl:free',
-              };
-            }
-            expect(call.method, 'aiSecureInput');
-            return null;
-          });
-      addTearDown(
-        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(AndroidBoardRepository.channel, null),
-      );
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Builder(
-            builder: (context) => Scaffold(
-              body: TextButton(
-                onPressed: () => showAiSetup(context),
-                child: const Text('Open setup'),
-              ),
+  testWidgets('Kimi settings keep the stored key and expose no experiments', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1920, 1080);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    Map<String, dynamic>? saved;
+    final calls = <String>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(AndroidBoardRepository.channel, (call) async {
+          calls.add(call.method);
+          if (call.method == 'aiStatus') {
+            return {
+              'configured': true,
+              'enabled': true,
+              'model': 'z-ai/glm-5.3:free',
+            };
+          }
+          if (call.method == 'aiSave') {
+            saved = Map<String, dynamic>.from(call.arguments);
+            return {
+              'configured': true,
+              'enabled': true,
+              'model': 'moonshotai/kimi-k3.2-flash',
+            };
+          }
+          expect(call.method, 'aiSecureInput');
+          return null;
+        });
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(AndroidBoardRepository.channel, null),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () => showAiSetup(context),
+              child: const Text('Open setup'),
             ),
           ),
         ),
-      );
-      await tester.tap(find.text('Open setup'));
-      await tester.pumpAndSettle();
-      expect(find.text('Nemotron 3.5 Super VL (free)'), findsOneWidget);
-      expect(find.text('Compare models with dummy data'), findsNothing);
-      expect(find.text('Check connection and limits'), findsNothing);
-      await tester.tap(find.text('Save AI settings'));
-      await tester.pumpAndSettle();
-      expect(saved, {
-        'secret': '',
-        'model': 'nvidia/nemotron-3.5-super-vl:free',
-        'enabled': true,
-      });
-      expect(calls, isNot(contains('aiExtract')));
-      await tester.tap(find.text('Close'));
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), null);
-    },
-  );
+      ),
+    );
+    await tester.tap(find.text('Open setup'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kimi K3.2 Flash'), findsOneWidget);
+    expect(find.text('Compare models with dummy data'), findsNothing);
+    expect(find.text('Check connection and limits'), findsNothing);
+    await tester.tap(find.text('Save AI settings'));
+    await tester.pumpAndSettle();
+    expect(saved, {
+      'secret': '',
+      'model': 'moonshotai/kimi-k3.2-flash',
+      'enabled': true,
+    });
+    expect(calls, isNot(contains('aiExtract')));
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), null);
+  });
   test(
     'Unclassified HTTP429 does not claim the daily allowance is exhausted',
     () {

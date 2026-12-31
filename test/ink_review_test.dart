@@ -589,7 +589,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
   testWidgets(
-    'Enabled smart review sends ML text without a send dialog; invalid refresh preserves drafts; save uses domain action',
+    'Enabled smart review sends only an ink image without ML or a send dialog; invalid JSON preserves drafts; save uses domain action',
     (tester) async {
       tester.view.physicalSize = const Size(1920, 1080);
       tester.view.devicePixelRatio = 1.08125;
@@ -604,17 +604,26 @@ void main() {
             if (call.method == 'aiStatus') {
               return {'configured': true, 'enabled': true};
             }
-            if (call.method == 'aiExtract') {
+            if (call.method == 'aiExtractImage') {
               requests++;
               final args = Map<String, dynamic>.from(call.arguments);
-              expect(args.keys.toSet(), {
-                'texts',
-                'localDate',
-                'offsetMinutes',
-              });
-              expect(args['texts'], ['Tennis tomorrow 6pm for 1 hour']);
+              expect(args.keys.toSet(), {'png', 'localDate', 'offsetMinutes'});
+              expect(args['png'], isA<Uint8List>());
+              expect((args['png'] as Uint8List).take(8).toList(), [
+                137,
+                80,
+                78,
+                71,
+                13,
+                10,
+                26,
+                10,
+              ]);
               final base = DateTime.parse(args['localDate']);
               return jsonEncode({
+                'passages': [
+                  {'source_index': 0, 'text': 'Tennis tomorrow 6pm for 1 hour'},
+                ],
                 'items': [
                   {
                     'source_index': 0,
@@ -647,7 +656,10 @@ void main() {
           theme: boardTheme('night'),
           home: InkEditor(
             service: s,
-            reader: (_) async => ['Tennis tomorrow 6pm for 1 hour'],
+            reader: (_) async =>
+                throw StateError('ML Kit must not run in image mode'),
+            imageRenderer: (_) async =>
+                Uint8List.fromList([137, 80, 78, 71, 13, 10, 26, 10]),
           ),
         ),
       );
@@ -665,7 +677,7 @@ void main() {
         s.data.inkReview.map((e) => e.toJson()).toList(),
       );
       malformed = true;
-      await tester.tap(find.text('Organize with Super VL'));
+      await tester.tap(find.text('Organize with Kimi'));
       await tester.pumpAndSettle();
       expect(requests, 2);
       expect(

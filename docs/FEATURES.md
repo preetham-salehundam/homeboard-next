@@ -71,3 +71,5 @@ SYS-06/SYS-04/MEDIA-01/UI-02 (0.1.16): local SAF-folder archives with board/orig
 0.1.17 INK-01/03,UI-02,SYS-04: exact writable-surface frame; confirmed visible-review clearing with persistent added-source receipts. Host clear/undo/persistence checks and both-orientation hardware rendering VERIFIED; no destructive household test.
 
 0.1.18 AI-01/INK-03/UI-02/SYS-04: enabled recognition/Organize/Extract fields send text directly without a repeated send prompt. No auto-save or cloud ink in production; errors retain local drafts. Offline mocked behavioral regression verified.
+
+0.1.19 AI-01/INK-01/03/UI-02/SYS-04: default Kimi image review IMPLEMENTED,58 host regressions/native production synthetic HTTP200 VERIFIED; broader handwriting remains PARTIAL. Tight padded stroke-only PNG, strict passages/items JSON, unchanged model time values, shared batch duplicate guards, existing reviewed atomic save. Off mode retains MLKit. KIMI_IMAGE_REVIEW.md is current spec.

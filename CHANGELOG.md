@@ -1,3 +1,8 @@
+# 0.1.19 — Default Kimi handwriting images
+
+- AI-01 / INK-01 / INK-03 / UI-02 / SYS-04: switch configured smart review to KimiK3.2Flash/Low and tight padded original-stroke PNGs; strict passages/items JSON, unchanged model times, unchecked editable review and existing atomic selected save. Manual text extraction also uses Kimi; disabled smart review retains ML Kit.
+- Keep encrypted key/enabled flag, original ink/data/layouts; bound image/network/model prices; reject malformed/stale responses and partial/shared/added-source re-extraction without repairs or automatic retries. No per-send prompt/auto-save.58 tests and clean analysis; real installed native synthetic bridge200, correct times/groceries, invalid image rejected before request. Exact build/install/UI evidence and shared-batch limitations in docs/KIMI_IMAGE_REVIEW.md and RELEASE/status.
+
 # Research-informed Kimi prompt sweep (same0.1.18 APK)
 
 - AI-01 / INK-03 / SYS-04: user requested prompt-only improvements, rejected app time conversion. Four newly authorized one-shot Kimi variants use vendor-recommended clear fields/concrete examples/concise JSON and Low/High effort, plus explicit EST hypothesis. EST alone failed; unrelated-example variants passed6/6 known checks atLow3.308s/USD0.000795684 andHigh3.851s/USD0.000877284. All final times model-generated and unmodified.

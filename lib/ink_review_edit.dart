@@ -88,7 +88,7 @@ Future<InkReviewEntry?> editInkEntry(
                                   if (!dialog.mounted) return;
                                   if (config['enabled'] == true &&
                                       config['configured'] == true) {
-                                    final response = await extractWithSuperVl([
+                                    final response = await extractWithKimi([
                                       raw.text,
                                     ], DateTime.now());
                                     final values = readCloudDrafts(response, [

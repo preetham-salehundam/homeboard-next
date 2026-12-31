@@ -23,7 +23,7 @@ class OpenRouterBridge(context: Context) {
     private val appContext = context.applicationContext
     private val prefs = context.getSharedPreferences("openrouter-private-v1", Context.MODE_PRIVATE)
     private val alias = "homeboard.openrouter.aes.v1"
-    private val defaultModel = "nvidia/nemotron-3.5-super-vl:free"
+    private val defaultModel = "moonshotai/kimi-k3.2-flash"
     private val models = setOf(defaultModel)
     init {
         // Explicit user-requested model migration. Keep the same sealed key
@@ -32,16 +32,8 @@ class OpenRouterBridge(context: Context) {
             check(prefs.edit().putString("model", defaultModel).commit()) { "Could not update the review model." }
         }
     }
-    private val superVlPrompt by lazy {
-        val spec = JSONObject(appContext.assets.open("prompts/super_vl_text_v3.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
-        val instructions = spec.getJSONArray("instructions")
-        val examples = spec.getJSONArray("examples")
-        (0 until instructions.length()).joinToString("\n") { instructions.getString(it) } +
-            "\nExamples illustrate the contract. Extract the new input, not the examples.\n" +
-            (0 until examples.length()).joinToString("\n") {
-                val example = examples.getJSONObject(it)
-                "INPUT: ${example.getJSONObject("input")}\nOUTPUT: ${example.getJSONObject("output")}"
-            }
+    private val kimiPrompt by lazy {
+        JSONObject(appContext.assets.open("prompts/kimi_review_v2.json").bufferedReader(Charsets.UTF_8).use { it.readText() }).getString("system")
     }
     // Only allowlisted categories/counters cross the bridge. Never return raw
     // provider messages, headers, account identity, keys or household content.
@@ -97,7 +89,7 @@ class OpenRouterBridge(context: Context) {
             "model" to (prefs.getString("model", defaultModel) ?: defaultModel), "hardwareBacked" to hardware)
     }
     fun save(secret: String, model: String, enabled: Boolean) {
-        require(model in models) { "Choose a supported free model." }
+        require(model in models) { "Choose the supported Kimi model." }
         val edit = prefs.edit()
         if (secret.isNotBlank()) {
             val value = secret.trim()
@@ -124,51 +116,67 @@ class OpenRouterBridge(context: Context) {
         cipher.updateAAD(alias.toByteArray(Charsets.UTF_8))
         return String(cipher.doFinal(Base64.decode(j.getString("data"), Base64.NO_WRAP)), Charsets.UTF_8)
     }
-    fun extract(texts: List<String>, localDate: String, offsetMinutes: Int): String {
-        check(prefs.getBoolean("enabled", false)) { "OpenRouter is off. You can edit the local drafts." }
-        val model = prefs.getString("model", defaultModel) ?: defaultModel
-        check(model in models) { "Only approved household-review models are allowed." }
-        return request(texts, localDate, offsetMinutes, model)
+    private fun enabled() {
+        check(prefs.getBoolean("enabled", false)) { "OpenRouter is off. You can edit local drafts." }
+        check(prefs.getString("model", defaultModel) == defaultModel) { "Choose Kimi in settings." }
     }
-    private fun request(texts: List<String>, localDate: String, offsetMinutes: Int, model: String): String {
+    fun extract(texts: List<String>, localDate: String, offsetMinutes: Int): String {
+        enabled()
         require(texts.isNotEmpty() && texts.size <= 32 && texts.sumOf { it.length } <= 8000 && texts.all { it.isNotBlank() }) { "Review a smaller set of passages." }
-        require(Regex("20\\d\\d-\\d{2}-\\d{2}").matches(localDate) && offsetMinutes in -840..840) { "Invalid local date context." }
-        check(model in models && model.endsWith(":free")) { "Only approved free models are allowed." }
+        val input = context(localDate, offsetMinutes).put("passages", JSONArray(texts.mapIndexed { i, text -> JSONObject().put("source_index", i).put("text", text) }))
+        val messages = JSONArray().put(JSONObject().put("role", "system").put("content", kimiPrompt + "\nFor this TEXT request use the supplied passage indexes/text as source; do not invent visual content. Return items only, without a passages field."))
+            .put(JSONObject().put("role", "user").put("content", input.toString()))
+        return send(messages, schema(false, texts.lastIndex))
+    }
+    fun extractImage(png: ByteArray, localDate: String, offsetMinutes: Int): String {
+        enabled()
+        require(png.size in 32..3145728 && png.take(8).toByteArray().contentEquals(byteArrayOf(-119,80,78,71,13,10,26,10))) { "Choose a smaller valid handwriting image." }
+        val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        android.graphics.BitmapFactory.decodeByteArray(png, 0, png.size, bounds)
+        require(bounds.outWidth in 1..1536 && bounds.outHeight in 1..1536 && bounds.outWidth.toLong()*bounds.outHeight <= 2359296) { "Handwriting image dimensions are invalid." }
+        val decoded = android.graphics.BitmapFactory.decodeByteArray(png,0,png.size) ?: error("Handwriting image could not be decoded.")
+        decoded.recycle()
+        val content = JSONArray().put(JSONObject().put("type", "text").put("text", context(localDate, offsetMinutes).toString() + " Read the handwriting image and propose actions. Never execute anything."))
+            .put(JSONObject().put("type", "image_url").put("image_url", JSONObject().put("url", "data:image/png;base64," + Base64.encodeToString(png, Base64.NO_WRAP))))
+        val messages = JSONArray().put(JSONObject().put("role", "system").put("content", kimiPrompt))
+            .put(JSONObject().put("role", "user").put("content", content))
+        return send(messages, schema(true, 31))
+    }
+    private fun context(date: String, offset: Int): JSONObject {
+        require(Regex("20\\d\\d-\\d{2}-\\d{2}").matches(date) && offset in -840..840) { "Invalid local date context." }
+        val parsed = java.time.LocalDate.parse(date)
+        require(parsed.year in 2000..2100) { "Invalid local date context." }
+        val zone = java.util.TimeZone.getDefault()
+        val label = zone.getDisplayName(zone.inDaylightTime(java.util.Date()), java.util.TimeZone.SHORT, java.util.Locale.US)
+        return JSONObject().put("local_date", date).put("utc_offset_minutes", offset).put("time_zone", zone.id).put("zone_label", label)
+            .put("time_rule", "All output times are local civil time in this zone; do not shift clock values to UTC.")
+    }
+    private fun schema(image: Boolean, lastIndex: Int): JSONObject {
+        fun integer() = JSONObject().put("type", JSONArray(listOf("integer", "null")))
+        val fields = JSONObject().put("source_index", JSONObject().put("type", "integer").put("minimum", 0).put("maximum", lastIndex))
+            .put("kind", JSONObject().put("type", "string").put("enum", JSONArray(listOf("event", "task", "grocery", "note", "unknown"))))
+            .put("title", JSONObject().put("type", "string")).put("date", JSONObject().put("type", JSONArray(listOf("string", "null"))))
+            .put("start", integer()).put("end", integer()).put("all_day", JSONObject().put("type", "boolean"))
+            .put("groceries", JSONObject().put("type", "array").put("items", JSONObject().put("type", "string")))
+        fun obj(properties: JSONObject) = JSONObject().put("type", "object").put("additionalProperties", false).put("properties", properties).put("required", properties.names())
+        val properties = JSONObject()
+        if(image) properties.put("passages", JSONObject().put("type", "array").put("items", obj(JSONObject()
+            .put("source_index", JSONObject().put("type", "integer").put("minimum",0).put("maximum",31)).put("text",JSONObject().put("type","string")))))
+        properties.put("items", JSONObject().put("type", "array").put("items", obj(fields)))
+        return obj(properties)
+    }
+    private fun send(messages: JSONArray, schema: JSONObject): String {
         val token = secret()
-        // Local caps bound this app, not other clients or the provider's billing.
         val day = java.time.LocalDate.now(java.time.ZoneOffset.UTC).toString()
         val minute = System.currentTimeMillis() / 60000
         val count = if (prefs.getString("day", "") == day) prefs.getInt("dayCount", 0) else 0
         val recent = if (prefs.getLong("minute", -1) == minute) prefs.getInt("minuteCount", 0) else 0
         check(count < 40 && recent < 5) { "HomeBoard AI request limit reached. Your drafts are kept." }
-        check(prefs.edit().putString("day", day).putInt("dayCount", count + 1)
-            .putLong("minute", minute).putInt("minuteCount", recent + 1).commit()) { "Could not record the request limit." }
-        val nullableInt = JSONObject().put("type", JSONArray(listOf("integer", "null")))
-        val fields = JSONObject().put("source_index", JSONObject().put("type", "integer").put("minimum", 0).put("maximum", texts.lastIndex))
-            .put("kind", JSONObject().put("type", "string").put("enum", JSONArray(listOf("event", "task", "grocery", "note", "unknown"))))
-            .put("title", JSONObject().put("type", "string"))
-            .put("date", JSONObject().put("type", JSONArray(listOf("string", "null"))))
-            .put("start", nullableInt).put("end", JSONObject(nullableInt.toString()))
-            .put("all_day", JSONObject().put("type", "boolean"))
-            .put("groceries", JSONObject().put("type", "array").put("items", JSONObject().put("type", "string")))
-        val itemSchema = JSONObject().put("type", "object").put("additionalProperties", false).put("properties", fields)
-            .put("required", JSONArray(listOf("source_index", "kind", "title", "date", "start", "end", "all_day", "groceries")))
-        val schema = JSONObject().put("type", "object").put("additionalProperties", false)
-            .put("properties", JSONObject().put("items", JSONObject().put("type", "array").put("items", itemSchema)))
-            .put("required", JSONArray(listOf("items")))
-        val input = JSONObject().put("local_date", localDate).put("utc_offset_minutes", offsetMinutes)
-            .put("passages", JSONArray(texts.mapIndexed { i, text -> JSONObject().put("source_index", i).put("text", text) }))
-        val messages = JSONArray(listOf(
-            JSONObject().put("role", "system").put("content", superVlPrompt),
-            JSONObject().put("role", "user").put("content", input.toString())
-        ))
-        val body = JSONObject().put("model", model).put("temperature", 0).put("max_tokens", 4096)
-            .put("messages", messages)
-            .put("response_format", JSONObject().put("type", "json_schema").put("json_schema",
-                JSONObject().put("name", "homeboard_drafts").put("strict", true).put("schema", schema)))
-            .put("reasoning", JSONObject().put("enabled", false))
-            .put("provider", JSONObject().put("require_parameters", true).put("allow_fallbacks", false)
-                .put("max_price", JSONObject().put("prompt", 0).put("completion", 0)))
+        check(prefs.edit().putString("day", day).putInt("dayCount", count + 1).putLong("minute", minute).putInt("minuteCount", recent + 1).commit()) { "Could not record the request limit." }
+        val body = JSONObject().put("model", defaultModel).put("max_tokens",4096).put("messages",messages)
+            .put("response_format",JSONObject().put("type","json_schema").put("json_schema",JSONObject().put("name","homeboard_drafts").put("strict",true).put("schema",schema)))
+            .put("reasoning",JSONObject().put("effort","low").put("exclude",true))
+            .put("provider",JSONObject().put("require_parameters",true).put("allow_fallbacks",false).put("max_price",JSONObject().put("prompt",0.30).put("completion",1.20)))
         val connection = URL("https://openrouter.ai/api/v1/chat/completions").openConnection() as HttpsURLConnection
         try {
             connection.instanceFollowRedirects = false
