@@ -88,12 +88,13 @@ Future<InkReviewEntry?> editInkEntry(
                                   if (!dialog.mounted) return;
                                   if (config['enabled'] == true &&
                                       config['configured'] == true) {
+                                    final referenceNow = DateTime.now();
                                     final response = await extractWithKimi([
                                       raw.text,
-                                    ], DateTime.now());
+                                    ], referenceNow);
                                     final values = readCloudDrafts(response, [
                                       draft,
-                                    ]);
+                                    ], schedulingNow: referenceNow);
                                     if (values.length != 1) {
                                       throw const FormatException(
                                         'Multiple thoughts: use Split in the review list.',

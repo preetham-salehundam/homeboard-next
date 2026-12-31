@@ -8,18 +8,20 @@ class InkPainter extends CustomPainter {
   final Color color;
   final Set<String> selected;
   final Rect? selection;
+  final double logicalHeight;
   InkPainter(
     this.strokes,
     this.live,
     this.color, {
     this.selected = const {},
     this.selection,
+    this.logicalHeight = 700,
   });
   @override
   void paint(Canvas canvas, Size size) {
-    final scale = math.min(size.width / 1200, size.height / 700);
+    final scale = math.min(size.width / 1200, size.height / logicalHeight);
     final dx = (size.width - 1200 * scale) / 2,
-        dy = (size.height - 700 * scale) / 2;
+        dy = (size.height - logicalHeight * scale) / 2;
     canvas.save();
     canvas.translate(dx, dy);
     canvas.scale(scale);

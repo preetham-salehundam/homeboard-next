@@ -80,8 +80,8 @@ class MainActivity: FlutterActivity() {
                             "aiStatus" -> ai.status()
                             "aiSave" -> { ai.save(call.argument<String>("secret")?:"", call.argument<String>("model")?:"", call.argument<Boolean>("enabled")?:false);ai.status() }
                             "aiClear" -> { ai.clear();ai.status() }
-                            "aiExtractImage" -> ai.extractImage(call.argument<ByteArray>("png")?:byteArrayOf(),call.argument<String>("localDate")?:"",call.argument<Int>("offsetMinutes")?:0)
-                            else -> ai.extract(call.argument<List<String>>("texts")?:emptyList(),call.argument<String>("localDate")?:"",call.argument<Int>("offsetMinutes")?:0)
+                            "aiExtractImage" -> ai.extractImage(call.argument<ByteArray>("png")?:byteArrayOf(),call.argument<String>("localDate")?:"",call.argument<Int>("offsetMinutes")?:0,call.argument<Int>("localTimeMinutes")?:-1)
+                            else -> ai.extract(call.argument<List<String>>("texts")?:emptyList(),call.argument<String>("localDate")?:"",call.argument<Int>("offsetMinutes")?:0,call.argument<Int>("localTimeMinutes")?:-1)
                         }
                         runOnUiThread { result.success(value) }
                     } catch(t:OpenRouterHttpException) {

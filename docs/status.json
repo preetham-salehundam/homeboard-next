@@ -1,6 +1,6 @@
 {
-  "version": "0.1.19",
-  "stage": "INSTALLED_KIMI_IMAGE_REVIEW_HOST_NATIVE_SYNTHETIC_VERIFIED",
+  "version": "0.1.21",
+  "stage": "INSTALLED_SCROLL_CANVAS_AND_SCHEDULING_DEFAULTS",
   "features": {
     "HOME-01": "PARTIAL",
     "HOME-02": "IMPLEMENTED",
@@ -31,15 +31,15 @@
     "SYS-06": "PARTIAL"
   },
   "evidence": {
-    "flutter_tests": "58 passed; artifacts/flutter-test-0.1.19-final.txt; plus1 actual production image response validation in artifacts/kimi-production-validator-0.1.19.txt",
-    "dart_analysis": "No issues found; artifacts/dart-analysis-0.1.19.txt",
-    "build": "standard offline debug/release final35s/118tasks; artifacts/gradle-0.1.19-final.txt; initial native49s/118tasks",
-    "device": "finalcode23 same-identity upgrade; Kimi model/pricing visible in native setup; Scribble inspected both orientations; rotation restored; no runtime errors; synthetic production bridgecode22 HTTP200 (native/prompt unchanged in23)",
+    "flutter_tests": "66 passed; artifacts/flutter-test-0.1.21.txt; targeted thumb-drag check artifacts/scrollbar-test-0.1.21.txt",
+    "dart_analysis": "No issues found; artifacts/dart-analysis-0.1.21.txt",
+    "build": "standard offline debug/release42s/118tasks; artifacts/gradle-0.1.21.txt",
+    "device": "code25 same-identity install; code24 one authorized current-pending image refresh validated defaults/ready Save all; no calendar save; native screenshots artifacts/review-defaults-0.1.20.png and portrait; scroll capture artifacts/scroll-canvas-0.1.21.png",
     "handwriting": "native ML Kit read existing Tennis6pm into one draft; broad mixed-layout/offline accuracy unverified",
     "secureStorage": "native round trip passed on0.1.5; hardware-backed=false; crypto unchanged in0.1.6; artifacts/keystore-check-0.1.5.txt",
     "provider": "KIMI_PRODUCTION_BRIDGE_HTTP200_ONE_KNOWN_SYNTHETIC_IMAGE;_NO_HOUSEHOLD_UPLOAD;_MODEL_TIMES_UNMODIFIED",
-    "apk": "artifacts/HomeBoard-Next-0.1.19-armv7.apk",
-    "sha256": "414f9390dbe8df8a91b421d927414a6bdbbc2838f743741360ae93cf5236f72c",
+    "apk": "artifacts/HomeBoard-Next-0.1.21-armv7.apk",
+    "sha256": "e854f127292798eae93091d4540453b1e2231180870f1027ebafb8305771a26b",
     "updatePolicy": "4 tests passed, including actual Java BackupPolicy path/duplicate/extra-file guards"
   },
   "weekMockups": {
@@ -352,7 +352,7 @@
     "schema": "STRICT_PASSAGES_ITEMS_LOCAL_FIELD_COVERAGE_DATE_TIME_GROCERY_VALIDATION",
     "appRepairsOrConvertsModelTimes": false,
     "perSendDialog": false,
-    "mutations": "UNCHECKED_REVIEW_THEN_ATOMIC_SAVE_SELECTED",
+    "mutations": "PRESELECTED_PROPOSALS_EXPLICIT_SAVE_ALL_OR_SELECTED",
     "originalInkPreserved": true,
     "encryptedKeyAndEnablePreferencePreserved": true,
     "modelMigration": "SUPER_VL_TO_KIMI_EXPLICIT_USER_REQUEST",
@@ -376,5 +376,30 @@
     "uiRendering": "BOTH_ORIENTATIONS_INSPECTED",
     "recordsCreatedByAgent": 0,
     "broadHandwritingReliabilityVerified": false
+  },
+  "schedulingDefaults": {
+    "status": "IMPLEMENTED_HOST_AND_NATIVE_UI_REFRESH_VERIFIED",
+    "durationMinutes": 60,
+    "undatedStart": "TODAY_IF_AT_OR_AFTER_CURRENT_MINUTE_OTHERWISE_TOMORROW",
+    "explicitFieldsOverride": true,
+    "modelGeneratesValues": true,
+    "appRepairsModelTimes": false,
+    "crossMidnightDefault": "MANUAL_END_REQUIRED_SINGLE_DAY_SCHEMA",
+    "newRowsPreselected": true,
+    "explicitSaveStillRequired": true,
+    "currentPendingRefreshCalls": 1,
+    "recordsSavedByAgent": 0,
+    "privateScreenshotsNotPublished": true
+  },
+  "scrollCanvas": {
+    "status": "IMPLEMENTED_HOST_VERIFIED_NATIVE_CAPTURE",
+    "initialLogicalHeight": 2100,
+    "logicalWidth": 1200,
+    "gutterPixels": 24,
+    "thumbDraggableInPen": true,
+    "moveMode": true,
+    "moreSpaceUnits": 700,
+    "inkCoordinatesPreserved": true,
+    "blankExtentPersisted": false
   }
 }

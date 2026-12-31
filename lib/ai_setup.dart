@@ -32,6 +32,7 @@ Future<Map<String, dynamic>> extractWithKimi(
         'texts': texts,
         'localDate': dayKey(now),
         'offsetMinutes': now.timeZoneOffset.inMinutes,
+        'localTimeMinutes': now.hour * 60 + now.minute,
       })
       .timeout(const Duration(seconds: 90));
   final decoded = jsonDecode(value ?? '');
@@ -52,6 +53,7 @@ Future<Map<String, dynamic>> extractImageWithKimi(
         'png': png,
         'localDate': dayKey(now),
         'offsetMinutes': now.timeZoneOffset.inMinutes,
+        'localTimeMinutes': now.hour * 60 + now.minute,
       })
       .timeout(const Duration(seconds: 90));
   final decoded = jsonDecode(value ?? '');
@@ -230,7 +232,7 @@ class _AiSetupState extends State<_AiSetup> {
                 leading: Icon(Icons.auto_awesome_outlined),
                 title: Text(kimiName),
                 subtitle: Text(
-                  'Kimi reads a cropped image of your handwriting and returns reviewable actions. ML Kit remains available when smart review is off.',
+                  'Kimi reads a cropped image of your handwriting and returns reviewable actions. Missing duration defaults to 60 minutes; an undated start uses its next occurrence. ML Kit remains available when smart review is off.',
                 ),
               ),
               SwitchListTile(

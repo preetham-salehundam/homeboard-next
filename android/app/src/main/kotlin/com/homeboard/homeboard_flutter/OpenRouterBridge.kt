@@ -120,15 +120,15 @@ class OpenRouterBridge(context: Context) {
         check(prefs.getBoolean("enabled", false)) { "OpenRouter is off. You can edit local drafts." }
         check(prefs.getString("model", defaultModel) == defaultModel) { "Choose Kimi in settings." }
     }
-    fun extract(texts: List<String>, localDate: String, offsetMinutes: Int): String {
+    fun extract(texts: List<String>, localDate: String, offsetMinutes: Int, localTimeMinutes: Int): String {
         enabled()
         require(texts.isNotEmpty() && texts.size <= 32 && texts.sumOf { it.length } <= 8000 && texts.all { it.isNotBlank() }) { "Review a smaller set of passages." }
-        val input = context(localDate, offsetMinutes).put("passages", JSONArray(texts.mapIndexed { i, text -> JSONObject().put("source_index", i).put("text", text) }))
+        val input = context(localDate, offsetMinutes, localTimeMinutes).put("passages", JSONArray(texts.mapIndexed { i, text -> JSONObject().put("source_index", i).put("text", text) }))
         val messages = JSONArray().put(JSONObject().put("role", "system").put("content", kimiPrompt + "\nFor this TEXT request use the supplied passage indexes/text as source; do not invent visual content. Return items only, without a passages field."))
             .put(JSONObject().put("role", "user").put("content", input.toString()))
         return send(messages, schema(false, texts.lastIndex))
     }
-    fun extractImage(png: ByteArray, localDate: String, offsetMinutes: Int): String {
+    fun extractImage(png: ByteArray, localDate: String, offsetMinutes: Int, localTimeMinutes: Int): String {
         enabled()
         require(png.size in 32..3145728 && png.take(8).toByteArray().contentEquals(byteArrayOf(-119,80,78,71,13,10,26,10))) { "Choose a smaller valid handwriting image." }
         val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -136,19 +136,20 @@ class OpenRouterBridge(context: Context) {
         require(bounds.outWidth in 1..1536 && bounds.outHeight in 1..1536 && bounds.outWidth.toLong()*bounds.outHeight <= 2359296) { "Handwriting image dimensions are invalid." }
         val decoded = android.graphics.BitmapFactory.decodeByteArray(png,0,png.size) ?: error("Handwriting image could not be decoded.")
         decoded.recycle()
-        val content = JSONArray().put(JSONObject().put("type", "text").put("text", context(localDate, offsetMinutes).toString() + " Read the handwriting image and propose actions. Never execute anything."))
+        val content = JSONArray().put(JSONObject().put("type", "text").put("text", context(localDate, offsetMinutes, localTimeMinutes).toString() + " Read the handwriting image and propose actions. Never execute anything."))
             .put(JSONObject().put("type", "image_url").put("image_url", JSONObject().put("url", "data:image/png;base64," + Base64.encodeToString(png, Base64.NO_WRAP))))
         val messages = JSONArray().put(JSONObject().put("role", "system").put("content", kimiPrompt))
             .put(JSONObject().put("role", "user").put("content", content))
         return send(messages, schema(true, 31))
     }
-    private fun context(date: String, offset: Int): JSONObject {
+    private fun context(date: String, offset: Int, localTimeMinutes: Int): JSONObject {
         require(Regex("20\\d\\d-\\d{2}-\\d{2}").matches(date) && offset in -840..840) { "Invalid local date context." }
+        require(localTimeMinutes in 0..1439) { "Invalid local clock context." }
         val parsed = java.time.LocalDate.parse(date)
         require(parsed.year in 2000..2100) { "Invalid local date context." }
         val zone = java.util.TimeZone.getDefault()
         val label = zone.getDisplayName(zone.inDaylightTime(java.util.Date()), java.util.TimeZone.SHORT, java.util.Locale.US)
-        return JSONObject().put("local_date", date).put("utc_offset_minutes", offset).put("time_zone", zone.id).put("zone_label", label)
+        return JSONObject().put("local_date", date).put("utc_offset_minutes", offset).put("time_zone", zone.id).put("zone_label", label).put("local_time_minutes",localTimeMinutes).put("local_time",String.format(java.util.Locale.US,"%02d:%02d",localTimeMinutes/60,localTimeMinutes%60)).put("default_duration_minutes",60)
             .put("time_rule", "All output times are local civil time in this zone; do not shift clock values to UTC.")
     }
     private fun schema(image: Boolean, lastIndex: Int): JSONObject {

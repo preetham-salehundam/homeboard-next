@@ -111,7 +111,12 @@ List<InkReviewEntry> readKimiImageDrafts(
   if (total > 8000) {
     throw const FormatException('Image review text is too large.');
   }
-  final values = readCloudDrafts({'items': response['items']}, sources);
+  final values = readCloudDrafts(
+    {'items': response['items']},
+    sources,
+    schedulingNow: now,
+    selectByDefault: true,
+  );
   for (final e in values) {
     if ((e.kind == 'grocery' &&
             (e.groceries.isEmpty ||

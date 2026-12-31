@@ -1,3 +1,9 @@
+# 0.1.21 — Scrollable handwriting and simpler bulk review
+
+- INK-01/03/UI-02: vertically extended original-coordinate canvas, always-visible draggable scrollbar in separate gutter, Move/Write panning and More space. Preserves original ink and review receipts.
+- AI-01/SYS-04: user-approved60minute default and next-occurrence day when unwritten; pass current local clock to Kimi, preserve explicit fields and reject inconsistent model output without repair. New review rows preselected; Save all/subset, select/deselect all, direct delete and Clear.
+-66 tests pass; build/device evidence and limits in RELEASE/status. No calendar records saved by agent.0.1.20/code24 installed/tested defaults/UI refresh; final0.1.21 adds scroll surface, no additional model request needed.
+
 # 0.1.19 — Default Kimi handwriting images
 
 - AI-01 / INK-01 / INK-03 / UI-02 / SYS-04: switch configured smart review to KimiK3.2Flash/Low and tight padded original-stroke PNGs; strict passages/items JSON, unchanged model times, unchecked editable review and existing atomic selected save. Manual text extraction also uses Kimi; disabled smart review retains ML Kit.

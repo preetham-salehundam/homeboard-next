@@ -91,12 +91,12 @@ void main() {
         tester.getSize(find.byKey(const ValueKey('ink-writing-surface'))),
         tester.getSize(find.byKey(const ValueKey('ink-canvas'))),
       );
-      await tester.tap(find.text('Clear review'));
+      await tester.tap(find.byKey(const ValueKey('clear-review')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
       expect(service.data.inkReview.length, 1);
-      await tester.tap(find.text('Clear review'));
+      await tester.tap(find.byKey(const ValueKey('clear-review')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Clear review list'));
       await tester.pumpAndSettle();
@@ -497,10 +497,7 @@ void main() {
         greaterThan(compactHeight),
       );
       expect(s.data.strokes.length, 1);
-      await tester.tap(find.byType(Checkbox).first);
-      await tester.pumpAndSettle();
-      await tester.tap(find.byType(Checkbox).at(1));
-      await tester.pumpAndSettle();
+      expect(s.data.inkReview.every((e) => e.checked), true);
       await tester.tap(find.text('Combine'));
       await tester.pumpAndSettle();
       expect(s.data.inkReview.length, 1);
@@ -567,7 +564,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final center = tester.getCenter(find.byKey(const ValueKey('ink-canvas')));
+    final center =
+        tester.getTopLeft(find.byKey(const ValueKey('ink-canvas'))) +
+        const Offset(200, 150);
     for (int i = 0; i < 2; i++) {
       final gesture = await tester.startGesture(
         center + Offset(i * 60, 0),
@@ -607,7 +606,13 @@ void main() {
             if (call.method == 'aiExtractImage') {
               requests++;
               final args = Map<String, dynamic>.from(call.arguments);
-              expect(args.keys.toSet(), {'png', 'localDate', 'offsetMinutes'});
+              expect(args.keys.toSet(), {
+                'png',
+                'localDate',
+                'offsetMinutes',
+                'localTimeMinutes',
+              });
+              expect(args['localTimeMinutes'], inInclusiveRange(0, 1439));
               expect(args['png'], isA<Uint8List>());
               expect((args['png'] as Uint8List).take(8).toList(), [
                 137,
@@ -672,7 +677,7 @@ void main() {
       expect(s.data.events, isEmpty);
       expect(s.data.inkReview.single.start, 1080);
       expect(s.data.inkReview.single.end, 1140);
-      expect(s.data.inkReview.single.checked, false);
+      expect(s.data.inkReview.single.checked, true);
       final previous = jsonEncode(
         s.data.inkReview.map((e) => e.toJson()).toList(),
       );
@@ -685,9 +690,7 @@ void main() {
         previous,
       );
       expect(s.data.events, isEmpty);
-      await tester.tap(find.byType(Checkbox).first);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Save selected'));
+      await tester.tap(find.text('Save all'));
       await tester.pumpAndSettle();
       expect(s.data.events.single.title, 'Tennis');
       expect(s.data.events.single.start, 1080);
@@ -763,6 +766,8 @@ void main() {
         await tester.pumpAndSettle();
         expect(calls, 4);
         expect(s.data.inkReview.length, 4);
+        await tester.tap(find.text('Deselect all'));
+        await tester.pumpAndSettle();
         final boxes = find.byType(Checkbox);
         await tester.tap(boxes.at(2));
         await tester.pumpAndSettle();

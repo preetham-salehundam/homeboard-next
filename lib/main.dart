@@ -1836,7 +1836,7 @@ class _BoardHomeState extends State<BoardHome> {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'Version 0.1.19 · Flutter · separate from HomeBoard\nAppointments, lists, notes and ink are saved locally.',
+                    'Version 0.1.21 · Flutter · separate from HomeBoard\nAppointments, lists, notes and ink are saved locally.',
                   ),
                   const SizedBox(height: 20),
                   OutlinedButton.icon(

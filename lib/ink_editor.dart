@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:typed_data';
+import 'dart:ui' show PointerDeviceKind;
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'domain.dart';
@@ -31,6 +32,21 @@ class InkEditor extends StatefulWidget {
 class _InkEditorState extends State<InkEditor> {
   late List<InkStroke> strokes;
   late List<InkReviewEntry> drafts;
+  final canvasScroll = ScrollController();
+  double canvasExtent = 2100;
+  double get pageHeight {
+    double bottom = 0;
+    for (final s in strokes) {
+      for (final p in s.points) {
+        bottom = math.max(bottom, p.y);
+      }
+    }
+    return math
+        .max(canvasExtent, ((bottom / 700).floor() + 2) * 700.0)
+        .clamp(2100, 1000000)
+        .toDouble();
+  }
+
   final history = <List<InkStroke>>[];
   final reviewHistory = <List<InkReviewEntry>>[];
   List<InkPoint> live = [];
@@ -61,6 +77,7 @@ class _InkEditorState extends State<InkEditor> {
   @override
   void dispose() {
     request++;
+    canvasScroll.dispose();
     super.dispose();
   }
 
@@ -230,7 +247,7 @@ class _InkEditorState extends State<InkEditor> {
         drafts = [...drafts.where((e) => !oldIds.contains(e.id)), ...parsed];
         draftRevision++;
         message =
-            'Kimi suggestions ready. Review the text, dates, times and grocery items before saving.';
+            'Kimi suggestions ready. Missing day uses the next occurrence; missing duration uses 60 minutes. Review before saving.';
       });
       await persistDrafts();
     } catch (e) {
@@ -347,7 +364,7 @@ class _InkEditorState extends State<InkEditor> {
           limited[i].map((s) => s.id).toList(),
           DateTime.now(),
           candidates: candidates,
-        );
+        ).copy(checked: true);
         setState(() {
           final sources = entry.strokeIds.toSet();
           drafts = [
@@ -479,7 +496,7 @@ class _InkEditorState extends State<InkEditor> {
       builder: (c) => AlertDialog(
         title: const Text('Remove this unsaved draft?'),
         content: const Text(
-          'Original handwriting stays. You can review it again. No calendar or list record is removed.',
+          'Original handwriting stays. No saved appointment or list item is deleted. Use Undo review edit to restore this row; partly saved image batches cannot be read again.',
         ),
         actions: [
           TextButton(
@@ -550,7 +567,13 @@ class _InkEditorState extends State<InkEditor> {
       final next = List<InkReviewEntry>.of(drafts)..removeAt(index);
       next.insertAll(
         index,
-        result.map((t) => localInkDraft(t, entry.strokeIds, DateTime.now())),
+        result.map(
+          (t) => localInkDraft(
+            t,
+            entry.strokeIds,
+            DateTime.now(),
+          ).copy(checked: true),
+        ),
       );
       changeDrafts(next);
     }
@@ -564,7 +587,7 @@ class _InkEditorState extends State<InkEditor> {
       chosen.map((e) => e.rawText).join('\n'),
       chosen.expand((e) => e.strokeIds).toSet().toList(),
       DateTime.now(),
-    );
+    ).copy(checked: true);
     final next = <InkReviewEntry>[];
     bool inserted = false;
     for (final old in drafts) {
@@ -581,10 +604,10 @@ class _InkEditorState extends State<InkEditor> {
   }
 
   Offset point(Offset p, Size size) {
-    final scale = math.min(size.width / 1200, size.height / 700);
+    final scale = size.width / 1200;
     return Offset(
-      ((p.dx - (size.width - 1200 * scale) / 2) / scale).clamp(0, 1200),
-      ((p.dy - (size.height - 700 * scale) / 2) / scale).clamp(0, 700),
+      (p.dx / scale).clamp(0, 1200),
+      (p.dy / scale).clamp(0, pageHeight),
     );
   }
 
@@ -595,133 +618,162 @@ class _InkEditorState extends State<InkEditor> {
         : selected;
     return LayoutBuilder(
       builder: (context, limits) {
-        final scale = math.min(limits.maxWidth / 1200, limits.maxHeight / 700),
-            size = Size(1200 * scale, 700 * scale);
+        final scale = (limits.maxWidth - 24) / 1200,
+            size = Size(1200 * scale, pageHeight * scale);
         return ColoredBox(
           color: c.background,
-          child: Center(
-            child: Container(
-              key: const ValueKey('ink-writing-surface'),
-              width: size.width,
-              height: size.height,
-              decoration: BoxDecoration(color: c.surface),
-              foregroundDecoration: BoxDecoration(
-                border: Border.all(
-                  color: c.accent.withValues(alpha: .7),
-                  width: 2,
+          child: Scrollbar(
+            controller: canvasScroll,
+            thumbVisibility: true,
+            interactive: true,
+            thickness: 14,
+            child: Padding(
+              padding: const EdgeInsets.only(right: 24),
+              child: ScrollConfiguration(
+                behavior: ScrollConfiguration.of(context).copyWith(
+                  dragDevices: mode == 'move' || reviewing
+                      ? PointerDeviceKind.values.toSet()
+                      : <PointerDeviceKind>{},
                 ),
-              ),
-              clipBehavior: Clip.hardEdge,
-              child: Listener(
-                onPointerDown: (e) {
-                  if (reading ||
-                      savingBatch ||
-                      reviewing ||
-                      activePointer != null) {
-                    return;
-                  }
-                  activePointer = e.pointer;
-                  final p = point(e.localPosition, size);
-                  if (mode == 'select') {
-                    setState(() {
-                      origin = p;
-                      selection = Rect.fromPoints(p, p);
-                      selected = {};
-                    });
-                  } else if (mode == 'pen') {
-                    setState(
-                      () => live = [
-                        InkPoint(
-                          p.dx,
-                          p.dy,
-                          DateTime.now().millisecondsSinceEpoch,
+                child: SingleChildScrollView(
+                  key: const ValueKey('ink-scroll'),
+                  controller: canvasScroll,
+                  physics: const ClampingScrollPhysics(),
+                  child: Container(
+                    key: const ValueKey('ink-writing-surface'),
+                    width: size.width,
+                    height: size.height,
+                    decoration: BoxDecoration(color: c.surface),
+                    foregroundDecoration: BoxDecoration(
+                      border: Border.all(
+                        color: c.accent.withValues(alpha: .7),
+                        width: 2,
+                      ),
+                    ),
+                    clipBehavior: Clip.hardEdge,
+                    child: Listener(
+                      onPointerDown: (e) {
+                        if (mode == 'move' ||
+                            reading ||
+                            savingBatch ||
+                            reviewing ||
+                            activePointer != null) {
+                          return;
+                        }
+                        activePointer = e.pointer;
+                        final p = point(e.localPosition, size);
+                        if (mode == 'select') {
+                          setState(() {
+                            origin = p;
+                            selection = Rect.fromPoints(p, p);
+                            selected = {};
+                          });
+                        } else if (mode == 'pen') {
+                          setState(
+                            () => live = [
+                              InkPoint(
+                                p.dx,
+                                p.dy,
+                                DateTime.now().millisecondsSinceEpoch,
+                              ),
+                            ],
+                          );
+                        } else {
+                          final hit = strokes
+                              .where(
+                                (s) => s.points.any(
+                                  (q) => (Offset(q.x, q.y) - p).distance < 24,
+                                ),
+                              )
+                              .firstOrNull;
+                          if (hit != null) {
+                            changeInk(
+                              strokes.where((s) => s.id != hit.id).toList(),
+                            );
+                          }
+                        }
+                      },
+                      onPointerMove: (e) {
+                        if (reading ||
+                            savingBatch ||
+                            reviewing ||
+                            e.pointer != activePointer) {
+                          return;
+                        }
+                        final p = point(e.localPosition, size);
+                        if (mode == 'select' && origin != null) {
+                          setState(
+                            () => selection = Rect.fromPoints(origin!, p),
+                          );
+                        } else if (mode == 'pen' && live.isNotEmpty) {
+                          setState(
+                            () => live = [
+                              ...live,
+                              InkPoint(
+                                p.dx,
+                                p.dy,
+                                DateTime.now().millisecondsSinceEpoch,
+                              ),
+                            ],
+                          );
+                        }
+                      },
+                      onPointerUp: (e) {
+                        if (e.pointer != activePointer) return;
+                        activePointer = null;
+                        if (reviewing) return;
+                        if (mode == 'select' && selection != null) {
+                          setState(() {
+                            selected = strokes
+                                .where(
+                                  (s) => s.points.any(
+                                    (p) =>
+                                        selection!.contains(Offset(p.x, p.y)),
+                                  ),
+                                )
+                                .map((s) => s.id)
+                                .toSet();
+                            origin = null;
+                          });
+                        } else if (live.isNotEmpty) {
+                          final complete = InkStroke(newId(), live);
+                          live = [];
+                          changeInk([...strokes, complete]);
+                        }
+                      },
+                      onPointerCancel: (e) {
+                        if (e.pointer == activePointer) {
+                          setState(() {
+                            activePointer = null;
+                            live = [];
+                            origin = null;
+                          });
+                        }
+                      },
+                      child: CustomPaint(
+                        key: const ValueKey('ink-canvas'),
+                        painter: InkPainter(
+                          strokes,
+                          live,
+                          c.ink,
+                          logicalHeight: pageHeight,
+                          selected: highlighted,
+                          selection: reviewing ? null : selection,
                         ),
-                      ],
-                    );
-                  } else {
-                    final hit = strokes
-                        .where(
-                          (s) => s.points.any(
-                            (q) => (Offset(q.x, q.y) - p).distance < 24,
-                          ),
-                        )
-                        .firstOrNull;
-                    if (hit != null) {
-                      changeInk(strokes.where((s) => s.id != hit.id).toList());
-                    }
-                  }
-                },
-                onPointerMove: (e) {
-                  if (reading ||
-                      savingBatch ||
-                      reviewing ||
-                      e.pointer != activePointer) {
-                    return;
-                  }
-                  final p = point(e.localPosition, size);
-                  if (mode == 'select' && origin != null) {
-                    setState(() => selection = Rect.fromPoints(origin!, p));
-                  } else if (mode == 'pen' && live.isNotEmpty) {
-                    setState(
-                      () => live = [
-                        ...live,
-                        InkPoint(
-                          p.dx,
-                          p.dy,
-                          DateTime.now().millisecondsSinceEpoch,
-                        ),
-                      ],
-                    );
-                  }
-                },
-                onPointerUp: (e) {
-                  if (e.pointer != activePointer) return;
-                  activePointer = null;
-                  if (reviewing) return;
-                  if (mode == 'select' && selection != null) {
-                    setState(() {
-                      selected = strokes
-                          .where(
-                            (s) => s.points.any(
-                              (p) => selection!.contains(Offset(p.x, p.y)),
-                            ),
-                          )
-                          .map((s) => s.id)
-                          .toSet();
-                      origin = null;
-                    });
-                  } else if (live.isNotEmpty) {
-                    final complete = InkStroke(newId(), live);
-                    live = [];
-                    changeInk([...strokes, complete]);
-                  }
-                },
-                onPointerCancel: (e) {
-                  if (e.pointer == activePointer) {
-                    setState(() {
-                      activePointer = null;
-                      live = [];
-                      origin = null;
-                    });
-                  }
-                },
-                child: CustomPaint(
-                  key: const ValueKey('ink-canvas'),
-                  painter: InkPainter(
-                    strokes,
-                    live,
-                    c.ink,
-                    selected: highlighted,
-                    selection: reviewing ? null : selection,
+                        child: strokes.isEmpty
+                            ? Center(
+                                child: Text(
+                                  'Write everything. Review when ready.',
+                                  style: TextStyle(
+                                    color: c.muted,
+                                    fontSize: 20,
+                                  ),
+                                ),
+                              )
+                            : null,
+                      ),
+                    ),
                   ),
-                  child: strokes.isEmpty
-                      ? Center(
-                          child: Text(
-                            'Write everything. Review when ready.',
-                            style: TextStyle(color: c.muted, fontSize: 20),
-                          ),
-                        )
-                      : null,
                 ),
               ),
             ),
@@ -805,6 +857,23 @@ class _InkEditorState extends State<InkEditor> {
   Widget tools() {
     final c = BoardColors.of(context);
     final controls = <Widget>[
+      TextButton.icon(
+        onPressed: locked
+            ? null
+            : () => setState(() => mode = mode == 'move' ? 'pen' : 'move'),
+        icon: Icon(
+          mode == 'move' ? Icons.edit_outlined : Icons.pan_tool_outlined,
+        ),
+        label: Text(mode == 'move' ? 'Write' : 'Move'),
+      ),
+      TextButton.icon(
+        onPressed: locked
+            ? null
+            : () => setState(() => canvasExtent = pageHeight + 700),
+        icon: const Icon(Icons.expand_more),
+        label: const Text('More space'),
+      ),
+
       for (final e in [
         ('pen', 'Pen', Icons.edit_outlined),
         ('erase', 'Eraser', Icons.auto_fix_normal),
@@ -843,10 +912,11 @@ class _InkEditorState extends State<InkEditor> {
         label: const Text('Clear'),
       ),
       if (!reviewing && drafts.isNotEmpty)
-        TextButton.icon(
+        IconButton(
+          key: const ValueKey('clear-review'),
+          tooltip: 'Clear review list',
           onPressed: locked || rpcActive ? null : clearReview,
           icon: const Icon(Icons.playlist_remove),
-          label: const Text('Clear review'),
         ),
       if (mode == 'select' && !reviewing)
         TextButton(
@@ -986,16 +1056,10 @@ class _InkEditorState extends State<InkEditor> {
             child: Text(problem ?? 'Edit'),
           ),
         if (!e.added)
-          PopupMenuButton<String>(
-            tooltip: 'Passage options ${index + 1}',
-            enabled: !locked,
-            itemBuilder: (_) => const [
-              PopupMenuItem(
-                value: 'remove',
-                child: Text('Remove unsaved draft'),
-              ),
-            ],
-            onSelected: (_) => removeDraft(e),
+          IconButton(
+            tooltip: 'Delete review row ${index + 1}',
+            onPressed: locked ? null : () => removeDraft(e),
+            icon: const Icon(Icons.delete_outline),
           ),
       ],
     );
@@ -1058,7 +1122,10 @@ class _InkEditorState extends State<InkEditor> {
 
   Widget reviewDrawer() {
     final c = BoardColors.of(context);
-    final chosen = drafts.where((e) => e.checked && !e.added).toList();
+    final pendingRows = drafts.where((e) => !e.added).toList();
+    final chosen = pendingRows.where((e) => e.checked).toList();
+    final allSelected =
+        pendingRows.isNotEmpty && chosen.length == pendingRows.length;
     final inkIds = strokes.map((s) => s.id).toSet();
     final invalid = chosen.any(
       (e) => e.problem != null || !e.strokeIds.every(inkIds.contains),
@@ -1086,11 +1153,28 @@ class _InkEditorState extends State<InkEditor> {
                 spacing: 6,
                 children: [
                   OutlinedButton.icon(
+                    key: const ValueKey('clear-review'),
                     onPressed: locked || rpcActive || drafts.isEmpty
                         ? null
                         : clearReview,
                     icon: const Icon(Icons.playlist_remove),
-                    label: const Text('Clear review'),
+                    label: const Text('Clear'),
+                  ),
+                  TextButton.icon(
+                    onPressed: locked || pendingRows.isEmpty
+                        ? null
+                        : () => changeDrafts(
+                            drafts
+                                .map(
+                                  (e) => e.added
+                                      ? e
+                                      : e.copy(checked: !allSelected),
+                                )
+                                .toList(),
+                            remember: false,
+                          ),
+                    icon: Icon(allSelected ? Icons.deselect : Icons.select_all),
+                    label: Text(allSelected ? 'Deselect all' : 'Select all'),
                   ),
                   OutlinedButton.icon(
                     onPressed:
@@ -1178,7 +1262,13 @@ class _InkEditorState extends State<InkEditor> {
                     onPressed: locked || chosen.isEmpty || invalid
                         ? null
                         : saveSelected,
-                    child: Text(savingBatch ? 'Saving…' : 'Save selected'),
+                    child: Text(
+                      savingBatch
+                          ? 'Saving…'
+                          : allSelected
+                          ? 'Save all'
+                          : 'Save selected',
+                    ),
                   ),
                 ],
               ),

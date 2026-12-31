@@ -14,7 +14,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final now = DateTime(2026, 12, 30);
   test(
-    'Image envelope preserves model numbers and immutable source identities; proposals unchecked',
+    'Image envelope preserves model numbers and immutable source identities; proposals preselected',
     () {
       final original = response();
       final result = readKimiImageDrafts(original, ink, now);
@@ -24,7 +24,7 @@ void main() {
       expect(result.first.date, '2026-12-31');
       expect(
         result.every(
-          (e) => !e.checked && !e.added && e.strokeIds.single == 'original',
+          (e) => e.checked && !e.added && e.strokeIds.single == 'original',
         ),
         true,
       );

@@ -295,8 +295,10 @@ InkReviewEntry localInkDraft(
 /// Strict typed boundary: source references come from our request, IDs from our app.
 List<InkReviewEntry> readCloudDrafts(
   Map<String, dynamic> response,
-  List<InkReviewEntry> source,
-) {
+  List<InkReviewEntry> source, {
+  DateTime? schedulingNow,
+  bool selectByDefault = false,
+}) {
   if (response.length != 1 || !response.containsKey('items')) {
     throw const FormatException('Unexpected AI response fields.');
   }
@@ -355,7 +357,7 @@ List<InkReviewEntry> readCloudDrafts(
     final original = source[index];
     final text = original.rawText.toLowerCase();
     final explicitDate = RegExp(
-      r'\b(today|tomorrow|tmrw|tomo|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next|weekend|january|february|march|april|may|june|july|august|september|october|november|december)\b|\d+[/-]\d+',
+      r'\b(today|tomorrow|tmrw|tomo|tonight|mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?|next|weekend|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b|\d+[/-]\d+',
     ).hasMatch(text);
     final explicitTime = RegExp(
       r'\d\s*(?:[ap](?:\.?m\.?)?\b|:\d)|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight|morning|evening|o.clock)\b',
@@ -363,13 +365,44 @@ List<InkReviewEntry> readCloudDrafts(
     final explicitEnd = RegExp(
       r'\b(to|until|for|hour|hours|minute|minutes|mins)\b|\d\s*[ap](?:m)?\s*[-–]',
     ).hasMatch(text);
-    if ((j['date'] != null && !explicitDate) ||
+    final scheduled =
+        schedulingNow != null &&
+        j['kind'] == 'event' &&
+        j['all_day'] == false &&
+        j['start'] is int;
+    final defaultDateAllowed = scheduled && !explicitDate && explicitTime;
+    final defaultEndAllowed = scheduled && !explicitEnd;
+    if ((j['date'] != null && !explicitDate && !defaultDateAllowed) ||
         (j['start'] != null && !explicitTime) ||
-        (j['end'] != null && !explicitEnd) ||
+        (j['end'] != null && !explicitEnd && !defaultEndAllowed) ||
         (j['all_day'] == true && !RegExp(r'\ball[ -]day\b').hasMatch(text))) {
       throw const FormatException(
         'AI filled an unstated field. Local drafts are kept for review.',
       );
+    }
+    if (defaultDateAllowed) {
+      final now = schedulingNow;
+      final expected = dayKey(
+        DateTime(
+          now.year,
+          now.month,
+          now.day + (j['start'] < now.hour * 60 + now.minute ? 1 : 0),
+        ),
+      );
+      if (j['date'] != expected) {
+        throw const FormatException(
+          'The suggested default day is not the next occurrence of the written time.',
+        );
+      }
+    }
+    if (defaultEndAllowed) {
+      final expected = j['start'] + 60;
+      if ((expected <= 1440 && j['end'] != expected) ||
+          (expected > 1440 && j['end'] != null)) {
+        throw const FormatException(
+          'The suggested default duration must be 60 minutes, within the same day.',
+        );
+      }
     }
     // An offset describes the local zone; it must never shift a literal time.
     // With several clauses, each proposed start must still occur in the source.
@@ -418,6 +451,7 @@ List<InkReviewEntry> readCloudDrafts(
         rawText: original.rawText,
         strokeIds: original.strokeIds,
         candidates: original.candidates,
+        checked: selectByDefault,
         kind: j['kind'],
         title: j['title'],
         date: j['date'],
