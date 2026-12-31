@@ -69,3 +69,5 @@ ML Kit recognition → explicit recognized-text preview → SuperVL text-v3 stru
 SYS-06/SYS-04/MEDIA-01/UI-02 (0.1.16): local SAF-folder archives with board/original ink/photos/settings/layouts, manual/daily/pre-update/pre-restore snapshots, read-back verification, retention and validated atomic restore. No Mac/cloud copy or API-key export.48 Flutter/4 native-policy checks pass; device folder/roundtrip evidence tracked in BACKUPS.md/RELEASE/status. Unreadable-primary-store direct recovery remains planned.
 
 0.1.17 INK-01/03,UI-02,SYS-04: exact writable-surface frame; confirmed visible-review clearing with persistent added-source receipts. Host clear/undo/persistence checks and both-orientation hardware rendering VERIFIED; no destructive household test.
+
+0.1.18 AI-01/INK-03/UI-02/SYS-04: enabled recognition/Organize/Extract fields send text directly without a repeated send prompt. No auto-save or cloud ink in production; errors retain local drafts. Offline mocked behavioral regression verified.

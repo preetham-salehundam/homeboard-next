@@ -88,12 +88,9 @@ Future<InkReviewEntry?> editInkEntry(
                                   if (!dialog.mounted) return;
                                   if (config['enabled'] == true &&
                                       config['configured'] == true) {
-                                    final response = await reviewWithSuperVl(
-                                      dialog,
-                                      [raw.text],
-                                      DateTime.now(),
-                                    );
-                                    if (response == null) return;
+                                    final response = await extractWithSuperVl([
+                                      raw.text,
+                                    ], DateTime.now());
                                     final values = readCloudDrafts(response, [
                                       draft,
                                     ]);

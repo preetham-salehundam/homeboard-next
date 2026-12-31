@@ -26,3 +26,6 @@ APK SHA256: 947c04a22db663d3f30d7ae2e5183ed981a23b75657b399916e602763719fcce. Br
 
 ## Superseded by0.1.14
 User requested removing experiments and using local ML Kit text→SuperVL review. Test pages/native routes and APK fixture removed. Historical generated image archived at docs/references/super-vl-image-v1.png; original v2 prompt at docs/references/prompts/super_vl_v2.json. Saved HTTP503 result remains immutable. Current implementation uses text-v3 only; no image upload.
+
+## Newly authorized0.1.18 follow-ups
+Reused fictional fixture only; original historical result above unchanged. New freeSuperVL attempt503; paid models and frontier follow-up in PAID_IMAGE_TESTS.md and results/*.json. GPT passes one known case; no production cloud-image route enabled.

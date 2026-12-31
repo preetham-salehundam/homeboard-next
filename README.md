@@ -86,3 +86,6 @@ Settings > Backups exports board data, handwriting, photos and layouts into a us
 
 ## 0.1.17 handwriting review controls
 Clear review removes pending drafts and hides added passages after confirmation; original handwriting and saved records remain. A contrasting border marks the exact writable canvas. See docs/INK_REVIEW.md and docs/RELEASE.md.
+
+## 0.1.18 direct smart review
+With OpenRouter enabled, Review handwriting, Organize with Super VL and Extract fields send recognized text directly. The repeated send dialog is removed at user request; returned suggestions still require review and Save selected. Original ink stays local. Settings retains the enable switch/provider notice.

@@ -14,12 +14,10 @@ Future<Map<String, dynamic>> aiStatus() async => Map<String, dynamic>.from(
       {},
 );
 
-Future<Map<String, dynamic>?> reviewWithSuperVl(
-  BuildContext context,
+Future<Map<String, dynamic>> extractWithSuperVl(
   List<String> texts,
-  DateTime now, {
-  bool replacing = false,
-}) async {
+  DateTime now,
+) async {
   if (texts.isEmpty ||
       texts.length > 32 ||
       texts.any((t) => t.trim().isEmpty) ||
@@ -29,56 +27,6 @@ Future<Map<String, dynamic>?> reviewWithSuperVl(
     );
   }
   FocusManager.instance.primaryFocus?.unfocus();
-  final approved = await showDialog<bool>(
-    context: context,
-    builder: (dialog) => AlertDialog(
-      title: const Text('Organize recognized text?'),
-      content: SizedBox(
-        width: 680,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'Only the text below and local date/time-zone context go to Super VL through OpenRouter. Original handwriting stays on this display.',
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                'NVIDIA’s free endpoint asks you not to send personal or confidential information. Requests may be logged by the provider.',
-              ),
-              if (replacing) ...[
-                const SizedBox(height: 12),
-                const Text(
-                  'These suggestions will replace the selected pending drafts. Undo review edit can restore them.',
-                ),
-              ],
-              const SizedBox(height: 16),
-              for (int i = 0; i < texts.length; i++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: SelectableText('${i + 1}. ${texts[i]}'),
-                ),
-              const Text(
-                'Nothing is added until you review the returned items and choose Save selected.',
-              ),
-            ],
-          ),
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialog, false),
-          child: const Text('Cancel'),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.pop(dialog, true),
-          child: const Text('Send text to Super VL'),
-        ),
-      ],
-    ),
-  );
-  if (approved != true || !context.mounted) return null;
   final value = await AndroidBoardRepository.channel
       .invokeMethod<String>('aiExtract', {
         'texts': texts,
@@ -209,7 +157,7 @@ class _AiSetupState extends State<_AiSetup> {
         secret.clear();
         message = method == 'aiClear'
             ? 'Key removed. AI is off.'
-            : 'Settings saved. Review recognized text before sending it to Super VL.';
+            : 'Settings saved. Smart review sends recognized text directly; review suggestions before saving.';
       });
     } catch (e) {
       if (mounted) setState(() => message = aiMessage(e));
@@ -269,7 +217,7 @@ class _AiSetupState extends State<_AiSetup> {
                 contentPadding: EdgeInsets.zero,
                 title: const Text('Use OpenRouter for smart review'),
                 subtitle: const Text(
-                  'Preview and approve recognized text before sending. Do not send personal or confidential information to this free endpoint.',
+                  'Review handwriting, Organize and Extract fields send recognized text directly. Original ink stays here. Do not send personal or confidential information; the provider may log requests.',
                 ),
                 value: enabled,
                 onChanged: busy ? null : (v) => setState(() => enabled = v),

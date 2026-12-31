@@ -1,3 +1,8 @@
+# 0.1.18 — Direct smart review
+
+- AI-01 / INK-03 / UI-02 / SYS-04: user-requested removal of repeated SuperVL send confirmation; enabled recognition, Organize and Extract fields send recognized text directly. Keep editable unchecked suggestions, explicit Save selected, undo and failure preservation.
+- Settings explains direct-send behavior; no paid model/ink-image switch in production.50 Flutter tests pass; clean analysis and standard ARM32 build. Release and isolated synthetic image-test evidence in docs/RELEASE.md/results. GPT passes the original difficult image known case; Qwen/GeminiLite plans rejected, Sonnet400/freeSuperVL503. No production image/model switch.
+
 # 0.1.17 — Clear handwriting review and show canvas bounds
 
 - INK-01/03 / UI-02 / SYS-04: confirmed Clear review removes pending entries/hides added receipts, preserving ink, saved records and duplicate prevention; existing session undo supported.

@@ -269,22 +269,14 @@ class _InkEditorState extends State<InkEditor> {
           if (!mounted || ticket != request) return;
           if (config['configured'] == true && config['enabled'] == true) {
             setState(() {
-              progress = 'Review text for Super VL…';
+              progress = 'Organizing with Super VL…';
               rpcActive = true;
             });
-            final response = await reviewWithSuperVl(
-              context,
+            final response = await extractWithSuperVl(
               readable.map((e) => e.rawText).toList(),
               DateTime.now(),
             );
             if (!mounted || ticket != request || revision != at) return;
-            if (response == null) {
-              setState(
-                () => message =
-                    'Local suggestions ready. Nothing sent to Super VL.',
-              );
-              return;
-            }
             final parsed = readCloudDrafts(response, readable);
             final old = readable.map((e) => e.id).toSet();
             setState(() {
@@ -383,20 +375,15 @@ class _InkEditorState extends State<InkEditor> {
       setState(() {
         reading = true;
         rpcActive = true;
-        progress = 'Review text for Super VL…';
+        progress = 'Organizing with Super VL…';
         message = null;
       });
       try {
-        final response = await reviewWithSuperVl(
-          context,
+        final response = await extractWithSuperVl(
           chosen.map((e) => e.rawText).toList(),
           DateTime.now(),
-          replacing: true,
         );
-        if (!mounted ||
-            ticket != request ||
-            at != revision ||
-            response == null) {
+        if (!mounted || ticket != request || at != revision) {
           return;
         }
         final parsed = readCloudDrafts(response, chosen);

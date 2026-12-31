@@ -589,7 +589,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
   testWidgets(
-    'Super VL receives reviewed ML text; invalid refresh preserves drafts; selected save uses domain action',
+    'Enabled smart review sends ML text without a send dialog; invalid refresh preserves drafts; save uses domain action',
     (tester) async {
       tester.view.physicalSize = const Size(1920, 1080);
       tester.view.devicePixelRatio = 1.08125;
@@ -653,26 +653,11 @@ void main() {
       );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Review handwriting'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 400));
-      expect(
-        requests,
-        0,
-      ); // Local recognition never uploads without preview approval.
-      expect(
-        find.textContaining('Tennis tomorrow 6pm for 1 hour'),
-        findsWidgets,
-      );
-      await tester.tap(find.text('Cancel'));
-      await tester.pumpAndSettle();
-      expect(requests, 0);
-      await tester.tap(find.text('Organize with Super VL'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 400));
-      expect(requests, 0);
-      await tester.tap(find.text('Send text to Super VL'));
       await tester.pumpAndSettle();
       expect(requests, 1);
+      expect(find.text('Organize recognized text?'), findsNothing);
+      expect(find.text('Send text to Super VL'), findsNothing);
+      expect(s.data.events, isEmpty);
       expect(s.data.inkReview.single.start, 1080);
       expect(s.data.inkReview.single.end, 1140);
       expect(s.data.inkReview.single.checked, false);
@@ -681,14 +666,6 @@ void main() {
       );
       malformed = true;
       await tester.tap(find.text('Organize with Super VL'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 400));
-      await tester.tap(
-        find.descendant(
-          of: find.byType(AlertDialog),
-          matching: find.text('Send text to Super VL'),
-        ),
-      );
       await tester.pumpAndSettle();
       expect(requests, 2);
       expect(

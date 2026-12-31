@@ -1,0 +1,273 @@
+{
+  "fixture": "docs/references/super-vl-image-v1.png",
+  "synthetic": true,
+  "comparisonScope": "same image, same prompt/schema; model/tokenizer/routing price caps differ",
+  "originalPolicyBlockedAttempts": {
+    "gemini": {
+      "attempts": 1,
+      "retries": 0,
+      "imageSha256": "c37230582f054303b0c54db2ce59c496ac7805122419b74c31b0f7624b5007cc",
+      "model": "google/gemini-2.5-flash-lite",
+      "at": "2026-12-31T03:07:45.860Z",
+      "householdDataSent": false,
+      "recordsSaved": false,
+      "httpStatus": 404,
+      "content": null,
+      "nativeSeconds": 1.504848235,
+      "request": {
+        "localDate": "2026-12-30",
+        "utcOffsetMinutes": -300,
+        "expectedAnswersSent": false,
+        "mlKitTextSent": false,
+        "promptVersion": "text-v3.1 instructions plus visual transcription; no examples",
+        "responseFormat": "json_schema",
+        "maxTokens": 4096,
+        "provider": {
+          "require_parameters": true,
+          "allow_fallbacks": false,
+          "max_price": {
+            "prompt": 0.1,
+            "completion": 0.4
+          }
+        },
+        "retries": 0,
+        "paidRequest": true
+      },
+      "qualityEstablished": false,
+      "reportedUsage": null,
+      "reportedCost": null,
+      "actualChargeVerified": false,
+      "keyReturnedOrLogged": false,
+      "productionModelChanged": false,
+      "classification": "HTTP404_NO_FINAL_MODEL_OUTPUT"
+    },
+    "qwen": {
+      "attempts": 1,
+      "retries": 0,
+      "imageSha256": "c37230582f054303b0c54db2ce59c496ac7805122419b74c31b0f7624b5007cc",
+      "model": "qwen/qwen3.5-flash-02-23",
+      "at": "2026-12-31T03:08:26.209Z",
+      "householdDataSent": false,
+      "recordsSaved": false,
+      "httpStatus": 404,
+      "content": null,
+      "noEligibleEndpoint": false,
+      "policyMentioned": true,
+      "parameterMentioned": false,
+      "privacyMentioned": true,
+      "nativeSeconds": 1.379703138,
+      "request": {
+        "localDate": "2026-12-30",
+        "utcOffsetMinutes": -300,
+        "expectedAnswersSent": false,
+        "mlKitTextSent": false,
+        "promptVersion": "text-v3.1 instructions plus visual transcription; no examples",
+        "responseFormat": "json_schema",
+        "maxTokens": 4096,
+        "provider": {
+          "require_parameters": true,
+          "allow_fallbacks": false,
+          "max_price": {
+            "prompt": 0.065,
+            "completion": 0.26
+          }
+        },
+        "retries": 0,
+        "paidRequest": true
+      },
+      "qualityEstablished": false,
+      "reportedUsage": null,
+      "reportedCost": null,
+      "actualChargeVerified": false,
+      "keyReturnedOrLogged": false,
+      "productionModelChanged": false,
+      "classification": "HTTP404_NO_FINAL_MODEL_OUTPUT"
+    }
+  },
+  "afterGuardrailRemoval": {
+    "qwen": {
+      "attempts": 1,
+      "retries": 0,
+      "imageSha256": "c37230582f054303b0c54db2ce59c496ac7805122419b74c31b0f7624b5007cc",
+      "model": "qwen/qwen3.5-flash-02-23",
+      "at": "2026-12-31T03:09:45.546Z",
+      "householdDataSent": false,
+      "recordsSaved": false,
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 2974,
+        "completion_tokens": 286,
+        "total_tokens": 3260,
+        "cost": 0.00026767
+      },
+      "nativeSeconds": 5.609839563,
+      "request": {
+        "localDate": "2026-12-30",
+        "utcOffsetMinutes": -300,
+        "expectedAnswersSent": false,
+        "mlKitTextSent": false,
+        "promptVersion": "text-v3.1 instructions plus visual transcription; no examples",
+        "responseFormat": "json_schema",
+        "maxTokens": 4096,
+        "provider": {
+          "require_parameters": true,
+          "allow_fallbacks": false,
+          "max_price": {
+            "prompt": 0.065,
+            "completion": 0.26
+          }
+        },
+        "retries": 0,
+        "paidRequest": true
+      },
+      "afterUserReportedGuardrailRemoval": true,
+      "automaticRetry": false,
+      "output": {
+        "passages": [
+          {
+            "source_index": 0,
+            "text": "Bike svc tmrw\n3:30p -> 4:15p-5p"
+          },
+          {
+            "source_index": 0,
+            "text": "shop: 2x oat milk, beer + tortilla chips (family size)"
+          }
+        ],
+        "items": [
+          {
+            "source_index": 0,
+            "kind": "task",
+            "title": "Bike svc",
+            "date": "2026-12-31",
+            "start": 975,
+            "end": 1080,
+            "all_day": false,
+            "groceries": []
+          },
+          {
+            "source_index": 0,
+            "kind": "grocery",
+            "title": "Groceries",
+            "date": null,
+            "start": null,
+            "end": null,
+            "all_day": false,
+            "groceries": [
+              "2x oat milk",
+              "beer",
+              "tortilla chips (family size)"
+            ]
+          }
+        ]
+      },
+      "costPer100IdenticalUsd": 0.026767000000000003,
+      "checks": {
+        "uniqueSequentialSourceIndexes": false,
+        "appointmentKind": false,
+        "tomorrowDate": true,
+        "correctedStart1615": true,
+        "explicitEnd1700": false,
+        "groceryListQuantityAndSize": true
+      },
+      "acceptedAsActionPlan": false,
+      "keyReturnedOrLogged": false,
+      "productionModelChanged": false
+    },
+    "gemini": {
+      "attempts": 1,
+      "retries": 0,
+      "imageSha256": "c37230582f054303b0c54db2ce59c496ac7805122419b74c31b0f7624b5007cc",
+      "model": "google/gemini-2.5-flash-lite",
+      "at": "2026-12-31T03:10:19.771Z",
+      "householdDataSent": false,
+      "recordsSaved": false,
+      "httpStatus": 200,
+      "finishReason": "stop",
+      "usage": {
+        "prompt_tokens": 1392,
+        "completion_tokens": 284,
+        "total_tokens": 1676,
+        "cost": 0.0002528
+      },
+      "nativeSeconds": 3.681068036,
+      "request": {
+        "localDate": "2026-12-30",
+        "utcOffsetMinutes": -300,
+        "expectedAnswersSent": false,
+        "mlKitTextSent": false,
+        "promptVersion": "text-v3.1 instructions plus visual transcription; no examples",
+        "responseFormat": "json_schema",
+        "maxTokens": 4096,
+        "provider": {
+          "require_parameters": true,
+          "allow_fallbacks": false,
+          "max_price": {
+            "prompt": 0.1,
+            "completion": 0.4
+          }
+        },
+        "retries": 0,
+        "paidRequest": true
+      },
+      "afterUserReportedGuardrailRemoval": true,
+      "automaticRetry": false,
+      "output": {
+        "passages": [
+          {
+            "source_index": 12,
+            "text": "Bike svc tmrw\n3:30p \u2192 4:15p - 5p"
+          },
+          {
+            "source_index": 12,
+            "text": "shop: 2x oat milk, beer + tortilla chips (family size)"
+          }
+        ],
+        "items": [
+          {
+            "source_index": 12,
+            "kind": "task",
+            "title": "Bike svc",
+            "date": "2026-12-31",
+            "start": 915,
+            "end": 975,
+            "all_day": false,
+            "groceries": []
+          },
+          {
+            "source_index": 12,
+            "kind": "grocery",
+            "title": "Groceries",
+            "date": null,
+            "start": null,
+            "end": null,
+            "all_day": false,
+            "groceries": [
+              "2x oat milk",
+              "beer",
+              "tortilla chips (family size)"
+            ]
+          }
+        ]
+      },
+      "costPer100IdenticalUsd": 0.02528,
+      "checks": {
+        "uniqueSequentialSourceIndexes": false,
+        "appointmentKind": false,
+        "tomorrowDate": true,
+        "correctedStart1615": false,
+        "explicitEnd1700": false,
+        "groceryListQuantityAndSize": true
+      },
+      "acceptedAsActionPlan": false,
+      "keyReturnedOrLogged": false,
+      "productionModelChanged": false
+    }
+  },
+  "totalInferenceAttempts": 4,
+  "automaticRetries": 0,
+  "recordsCreated": 0,
+  "actualAccountBillingIndependentlyVerified": false,
+  "croppingTested": false,
+  "reportedCostIsOpenRouterResponseUsage": true
+}

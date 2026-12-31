@@ -1,3 +1,9 @@
+# Current0.1.18: direct text send when smart review is enabled
+
+User explicitly requested removing the repeated send-confirmation dialog. AI-01/INK-03/UI-02/SYS-04: Review handwriting reads on-device, persists local drafts, then sends readable recognized text directly if OpenRouter is configured/enabled. Organize with Super VL re-extracts selected pending passages (or eligible pending passages); Extract fields uses the same direct text helper. No per-send preview/Cancel step. Settings keeps an explicit enable toggle and accurate text-only/provider-data notice. Disabled/unconfigured recognition remains local. No background send merely on opening/writing/saving settings; no retries or automatic record creation. Model suggestions remain unchecked/editable, validated, explicitly saved through BoardService; refresh retains Undo review edit and errors preserve drafts. This supersedes older preview-every-send requirements below. Current production model remains SuperVL free; paid image experiments are isolated synthetic diagnostics, not a production model change.
+
+50 Flutter checks pass including no send dialog, immediate enabled extraction, invalid refresh preservation and selected-only save with no extra model call. Exact build/device evidence in RELEASE/status.
+
 # Current0.1.17: clear visible review and framed writing area
 
 INK-01/03,UI-02,SYS-04. Clear review is available in both writing toolbar (when entries exist) and review drawer. Explicit confirmation removes unsaved drafts, archives added receipts out of the visible list, preserves original ink/saved records and blocks re-creation from already-added source strokes. Pending-source ink can be reviewed again. Existing Settings session undo can restore the clear while its snapshot remains current. No provider request is needed. Clear ink remains a separate action.

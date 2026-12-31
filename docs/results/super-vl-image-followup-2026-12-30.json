@@ -1,0 +1,20 @@
+{
+  "attempts": 1,
+  "retries": 0,
+  "imageSha256": "c37230582f054303b0c54db2ce59c496ac7805122419b74c31b0f7624b5007cc",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "at": "2026-12-31T03:05:16.878Z",
+  "householdDataSent": false,
+  "recordsSaved": false,
+  "httpStatus": 503,
+  "content": null,
+  "nativeSeconds": 4.315818475,
+  "test": "super-vl-image-v3-instructions-followup",
+  "syntheticGeneratedHandwriting": true,
+  "expectedAnswersSent": false,
+  "promptVersion": "text-v3.1 instructions plus visual transcription; examples omitted",
+  "keyReturnedOrLogged": false,
+  "appChanged": false,
+  "productionWorkflow": "MLKIT_TEXT_ONLY",
+  "classification": "HTTP503_NO_MODEL_QUALITY_EVIDENCE"
+}
