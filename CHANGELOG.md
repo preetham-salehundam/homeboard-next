@@ -1,3 +1,10 @@
+# 0.1.25 — Simplify navigation and connect Media shortcuts
+
+- UI-07/AI-01: remove AI and Weather from the dock at user request; retain secured AI setup under Settings > Handwriting AI. Remaining9 actions keep their order, size, orientation behavior and Photo Wall.
+- CAL-01/CAL-11: user chose Calendar=month plus selected-day agenda and Planner=week. Add native-rendered month navigation/counts, leap-month handling and circular date selection, using existing local records.
+- MEDIA-03: restore fixed YouTube/YouTube TV links in Firefox with explicit selection and actionable launch errors. No WebView, arbitrary URL/intent, native-app fallback or claimed playback integration.
+-85 Flutter checks,4 host policy checks and clean analysis; standard ARM32 debug/release33s/118tasks. Checked code29over28 installed. Native month/menu/AI settings and YouTube launch checked; user requested shutdown before remaining native checks. Exact scope in docs/NAVIGATION_0.1.25.md.
+
 # 0.1.24 — Resolve QA layout and UI findings
 
 - HOME-01/03/SYS-04: fix nested placement-list type cast blocking valid layout saves, reloads and restores; add serialized persistence and actual touch-drag regressions. UI-02: separate edit controls from content.

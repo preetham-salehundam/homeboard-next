@@ -7,6 +7,8 @@ import 'ai_setup.dart';
 import 'photo_wall.dart';
 import 'app_updates.dart';
 import 'backups.dart';
+import 'media_shortcuts.dart';
+import 'month_calendar.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -250,20 +252,8 @@ class _BoardHomeState extends State<BoardHome> {
       });
       return;
     }
-    if (value == 'AI') {
-      if (service.preview) {
-        notice('Leave sample preview to configure your personal AI key.');
-      } else {
-        showAiSetup(context);
-      }
-      return;
-    }
-    if (value == 'Weather' || value == 'Media') {
-      notice(
-        value == 'Weather'
-            ? 'Weather has not been connected in this app yet. The existing HomeBoard weather service is unchanged.'
-            : 'Media shortcuts are not connected in this app yet.',
-      );
+    if (value == 'Media') {
+      showMediaShortcuts(context);
       return;
     }
     setState(() {
@@ -369,8 +359,6 @@ class _BoardHomeState extends State<BoardHome> {
     ('Tasks', Icons.check_box_outlined),
     ('Board', Icons.draw_outlined),
     ('Photos', Icons.photo_outlined),
-    ('AI', Icons.auto_awesome_outlined),
-    ('Weather', Icons.wb_sunny_outlined),
     ('Media', Icons.play_arrow_outlined),
     ('Settings', Icons.settings_outlined),
     ('Edit', Icons.tune_outlined),
@@ -1510,14 +1498,39 @@ class _BoardHomeState extends State<BoardHome> {
     );
   }
 
-  Widget calendarPage() => Row(
+  Widget calendarPage() => LayoutBuilder(
+    builder: (context, size) {
+      final month = MonthCalendar(
+        board: board,
+        selected: focus,
+        today: now,
+        onSelect: (day) => setState(() => focus = day),
+      );
+      if (size.maxHeight > size.maxWidth) {
+        return Column(
+          children: [
+            Expanded(flex: 3, child: month),
+            const SizedBox(height: 12),
+            Expanded(flex: 2, child: todayPanel()),
+          ],
+        );
+      }
+      return Row(
+        children: [
+          Expanded(flex: 6, child: month),
+          const SizedBox(width: 12),
+          Expanded(flex: 4, child: todayPanel()),
+        ],
+      );
+    },
+  );
+  Widget plannerPage() => Row(
     children: [
       Expanded(flex: 4, child: todayPanel()),
       const SizedBox(width: 12),
       Expanded(flex: 6, child: weekPanel()),
     ],
   );
-  Widget plannerPage() => calendarPage();
   Future<void> eventEditor({Appointment? existing, String? prefill}) async {
     if (service.preview) {
       notice(
@@ -1961,7 +1974,7 @@ class _BoardHomeState extends State<BoardHome> {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'Version 0.1.24 · Flutter · separate from HomeBoard\nAppointments, lists, notes and ink are saved locally.',
+                    'Version 0.1.25 · Flutter · separate from HomeBoard\nAppointments, lists, notes and ink are saved locally.',
                   ),
                   const SizedBox(height: 20),
                   OutlinedButton.icon(
@@ -2030,7 +2043,7 @@ class _BoardHomeState extends State<BoardHome> {
                   OutlinedButton.icon(
                     onPressed: service.preview ? null : () => showAiSetup(ctx),
                     icon: const Icon(Icons.key_outlined),
-                    label: const Text('OpenRouter setup'),
+                    label: const Text('Handwriting AI'),
                   ),
                   OutlinedButton.icon(
                     onPressed: service.canUndo ? () => run(service.undo) : null,
@@ -2122,7 +2135,7 @@ class _BoardHomeState extends State<BoardHome> {
                   ),
                   const SizedBox(height: 16),
                   const Text(
-                    'OpenRouter smart ink review is optional and uses your personal encrypted key. Calendar sync, voice commands and live weather are not connected in this separate app. Existing HomeBoard settings remain there.',
+                    'OpenRouter smart ink review is optional and uses your personal encrypted key. Calendar sync and voice commands are not connected in this separate app. Existing HomeBoard settings remain there.',
                   ),
                 ],
               ),

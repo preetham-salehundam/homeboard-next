@@ -1,3 +1,7 @@
+## Current0.1.25
+
+MonthCalendar and media_shortcuts Flutter components plus native MediaShortcuts allowlisted Firefox intents. MainActivity handles missing/restricted browser; no new dependency or permission. Main dock removes AI/Weather; secured Handwriting AI stays in Settings.85 Flutter tests,4 policy checks and clean analysis; standard ARM32 build/install succeeded. Device checks intentionally incomplete at user-requested shutdown; see NAVIGATION_0.1.25.md before claiming native completion.
+
 # Implementation and verification
 
 Automated checks: atomic publish on save/failure/reload/undo, event validation/order, preview isolation, collision-safe placement across orientations, timestamped ink roundtrip, landscape large task dialog save, portrait layout, all busy-day events present, Photo Wall absence of household widgets. Flutter analyze and target-device evidence belong in RELEASE.md/status.json, not inferred from source.

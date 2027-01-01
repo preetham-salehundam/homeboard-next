@@ -1,3 +1,9 @@
+# Release0.1.25/code29 — Navigation, month Calendar and Media
+
+User requested AI moved into Settings, Weather removed, and distinct Calendar/Planner (explicitly month/week). Added fixed Firefox YouTube/YouTube TV chooser with native allowlisting/errors. No database/schema, saved layout, credentials or OS/default-launcher migration.85 Flutter +4 host policy checks pass; analysis clean. Standard offline Gradle debug/release33s/118tasks, ARM32-only. Matching-signature code29over28 installed.
+
+Native landscape month/dock/AI settings and YouTube→Firefox checked. User requested wrap-up/shutdown before YouTube TV, portrait and fresh Planner screenshot verification; these remain pending. ADB shutdown returned Done. [Current handoff and exact evidence](NAVIGATION_0.1.25.md). No live model call, household mutation or new GitHub APK Release.
+
 # Release0.1.24/code28 — Fix QA findings
 
 Typed immutable layout persistence fixes native drag/resize/restore; separate edit strips, fixed seven-day navigation, explicit content-focused orientation presets, persistent Photo Fit/Fill, clear Now/Agenda and ahead-of-public-release wording. Partial handwriting save warns inline; very long padded ink bounds ask for smaller selection before upload. Explicit Save only remains mandatory. No automatic layout migration, model/prompt/provider change or extra API call.

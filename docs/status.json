@@ -1,6 +1,6 @@
 {
-  "version": "0.1.24",
-  "stage": "INSTALLED_QA_FINDINGS_FIXED_NATIVE_VERIFIED",
+  "version": "0.1.25",
+  "stage": "INSTALLED_NAVIGATION_UPDATE_USER_SHUTDOWN_NATIVE_CHECKS_PARTIAL",
   "features": {
     "HOME-01": "PARTIAL",
     "HOME-02": "IMPLEMENTED",
@@ -28,18 +28,19 @@
     "SYS-05": "PARTIAL",
     "DEV-01": "PARTIAL",
     "DEV-02": "PLANNED",
-    "SYS-06": "PARTIAL"
+    "SYS-06": "PARTIAL",
+    "MEDIA-03": "PARTIAL"
   },
   "evidence": {
-    "flutter_tests": "78 passed; artifacts/qa-fixes-tests-final.txt",
-    "dart_analysis": "No issues found; artifacts/qa-fixes-analysis.txt",
-    "build": "standard offline debug/release42s/118tasks; artifacts/qa-fixes-0.1.24/gradle.txt",
-    "device": "code28 checked same-identity upgrade over27; isolated native drag/resize both orientations, custom-layout restore, production Fit/Fill/restart and live GitHub check",
+    "flutter_tests": "85 passed; artifacts/navigation-media-tests.txt",
+    "dart_analysis": "No issues found; artifacts/navigation-media-analysis.txt",
+    "build": "standard offline debug/release33s/118tasks; artifacts/navigation-0.1.25/gradle.txt",
+    "device": "code29 matching-signature upgrade; landscape month/dock, secured AI settings and YouTube Firefox launch checked; user shutdown interrupted remaining native checks",
     "handwriting": "native ML Kit read existing Tennis6pm into one draft; broad mixed-layout/offline accuracy unverified",
     "secureStorage": "native round trip passed on0.1.5; hardware-backed=false; crypto unchanged in0.1.6; artifacts/keystore-check-0.1.5.txt",
     "provider": "KIMI_PRODUCTION_BRIDGE_HTTP200_ONE_KNOWN_SYNTHETIC_IMAGE;_NO_HOUSEHOLD_UPLOAD;_MODEL_TIMES_UNMODIFIED",
-    "apk": "artifacts/HomeBoard-Next-0.1.24-armv7.apk",
-    "sha256": "d3bd7308c63818fca6a584382850fc8d44224cc2d25093c860ea93ea8d454b4e",
+    "apk": "artifacts/HomeBoard-Next-0.1.25-armv7.apk",
+    "sha256": "3be10cbab8a42eeabe7becf2a4ab1b80a1663c8742962e991f6a3936c1f7f77b",
     "updatePolicy": "4 tests passed, including actual Java BackupPolicy path/duplicate/extra-file guards"
   },
   "weekMockups": {
@@ -468,5 +469,40 @@
     "cleanup": "QA_PACKAGE_FOLDER_REMOVED_ORIGINAL_ROTATION_RESTORED_PRODUCTION_HOME",
     "releasePublished": false,
     "publicStable": "0.1.15"
+  },
+  "navigation025": {
+    "status": "IMPLEMENTED_HOST_VERIFIED_NATIVE_PARTIAL_USER_REQUESTED_SHUTDOWN",
+    "spec": "docs/NAVIGATION_0.1.25.md",
+    "dock": [
+      "Home",
+      "Calendar",
+      "Planner",
+      "Tasks",
+      "Board",
+      "Photos",
+      "Media",
+      "Settings",
+      "Edit"
+    ],
+    "photoWallRetained": true,
+    "aiSetup": "Settings > Handwriting AI",
+    "weatherRemovedFromDock": true,
+    "calendarPlannerChoice": "USER_CONFIRMED_MONTH_CALENDAR_WEEK_PLANNER",
+    "media": "FIXED_FIREFOX_ONLY_YOUTUBE_YOUTUBE_TV_IDS",
+    "nativeVerified": [
+      "landscape month",
+      "dock cleanup",
+      "secure AI settings opens",
+      "YouTube Firefox intent/tab"
+    ],
+    "nativePending": [
+      "YouTube TV launch",
+      "portrait month/Planner captures",
+      "fresh Planner native capture; prior attempt captured Home"
+    ],
+    "modelCalls": 0,
+    "shutdown": "ADB_REBOOT_P_RETURNED_DONE",
+    "lastDevice": "192.168.4.83:5555",
+    "releasePublished": false
   }
 }

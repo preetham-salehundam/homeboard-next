@@ -1,3 +1,7 @@
+# Current0.1.25 navigation and media
+
+The dock now has Home, Calendar, Planner, Tasks, Board, Photos, Media, Settings and Edit; Photo Wall remains. AI is under Settings > Handwriting AI, and Weather is removed from navigation. Calendar shows the month with a complete selected-day agenda; Planner keeps the complete weekly view. Both use existing local appointments. Media opens YouTube or YouTube TV in installed Firefox, matching the original app; no WebView or native YouTube TV fallback. Sign-in/playback stay in Firefox. No data/layout/key reset. See docs/NAVIGATION_0.1.25.md for actual build/device evidence and limits.
+
 # Current0.1.24 QA fixes
 
 Dashboard layouts now retain typed immutable placements through saving, reopening and backup restore. Edit handles use a dedicated strip above content. A fixed seven-day date/count navigator remains visible while full week agendas scroll; selecting a day opens its complete focus agenda. Existing saved orientation layouts stay unchanged. Settings offers an explicit content-focused preset.

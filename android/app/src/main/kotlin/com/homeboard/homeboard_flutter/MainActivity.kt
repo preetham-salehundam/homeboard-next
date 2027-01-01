@@ -1,6 +1,7 @@
 package com.homeboard.homeboard_flutter
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.os.Bundle
@@ -110,6 +111,20 @@ class MainActivity: FlutterActivity() {
                     if(photoResult!=null){result.error("busy","Photo picker already open",null)}else{
                         photoResult=result
                         try {startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply{type="image/*";addCategory(Intent.CATEGORY_OPENABLE);putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true)},41)}catch(_:Exception){photoResult=null;result.error("unavailable","No photo picker is available on this device.",null)}
+                    }
+                }
+                "openMedia" -> {
+                    try {
+                        startActivity(MediaShortcuts.intent(call.argument<String>("service") ?: ""))
+                        result.success(null)
+                    } catch (_: IllegalArgumentException) {
+                        result.error("media_invalid", "Choose YouTube or YouTube TV.", null)
+                    } catch (_: ActivityNotFoundException) {
+                        result.error("media_unavailable", "Firefox is not installed or enabled. Install or enable Firefox, then try again.", null)
+                    } catch (_: SecurityException) {
+                        result.error("media_unavailable", "Android blocked Firefox. Check device restrictions.", null)
+                    } catch (_: Exception) {
+                        result.error("media_unavailable", "Firefox could not open this shortcut. Your board is unchanged.", null)
                     }
                 }
                 "settings" -> {try{startActivity(Intent(when(call.argument<String>("page")){"home"->Settings.ACTION_HOME_SETTINGS;"developer"->Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS;else->Settings.ACTION_SETTINGS}));result.success(null)}catch(_:Exception){result.error("unavailable","This settings screen is unavailable on this firmware.",null)}}

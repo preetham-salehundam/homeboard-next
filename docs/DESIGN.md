@@ -39,3 +39,7 @@ User authorized write-all then explicit review, based on paired batch-write/batc
 ## 0.1.24 QA refinements
 
 Retain Nightboard base#10242E/surface#1D3540/raised#2B4651, ink#F2F0E8 and accent#8AD5BF with bundled Inter and existing Material vectors. The week is the visual anchor: fixed date/count navigation above the complete scrolling cards, left-aligned focus agenda alongside it. Keep current geometry/settings by default; an opt-in content-focused preset devotes more height to the week and less to sparse focus/notes. Edit mode uses an opaque full-width56dp control strip and a separate clipped live preview below it, with48dp controls and no change to placement/collision rules. No blur, new palette, animation or density adjustment. Photo Fit shows all edges; explicit Fill previews cropping immediately and persists through shared settings.
+
+## 0.1.25 menu simplification and month calendar
+
+User removed AI and Weather from navigation. Keep nine remaining labels in relative order, same72dp items and48dp minimum hit targets, centered bottom dock / top-left portrait rail, plus Photo Wall. Settings has Handwriting AI. Month Calendar uses the same Nightboard/Inter/theme roles, true circular selected/today dates, seven columns and date/count summaries with a complete selected-day agenda alongside in landscape and below in portrait. Planner retains the seven-day navigator and complete event cards. Media chooser uses large80dp labeled buttons; external browser pages are not app-rendered UI. No saved layout or theme migration.
