@@ -108,7 +108,9 @@ class AppUpdates(private val context: Context) {
             val version = UpdatePolicy.version(json.getString("tag_name"))
             if (!UpdatePolicy.newer(version, installed().versionName ?: "0.0.0")) {
                 forgetDownload()
-                commit(prefs.edit().remove("candidate").putLong("lastSuccess", now).putString("message", "You are up to date. Latest stable release: $version."))
+                val ahead = UpdatePolicy.newer(installed().versionName ?: "0.0.0", version)
+                val message = if (ahead) "Installed build is newer than the latest published release ($version)." else "You are up to date. Latest stable release: $version."
+                commit(prefs.edit().remove("candidate").putLong("lastSuccess", now).putString("message", message))
                 return status()
             }
             val assets = json.getJSONArray("assets")

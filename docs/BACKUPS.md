@@ -1,3 +1,11 @@
+# 0.1.24 verification
+
+Photo Fit/Fill is an optional validated snapshot field, default Fit for old records. Native backup creation accepts it. Nonempty portrait/landscape layout backup→default-layout change→explicit restore passed on isolated ARM32 hardware after the typed placement fix. No photo payloads in that restore fixture, no archive copied off display, no household restore. See QA_FIXES_0.1.24.md for scoped evidence and remaining USB/photo/corrupt-store gates.
+
+# Current verification addendum — 2026-12-31
+
+A separate HomeBoard QA package completed native local-folder first/manual backup, synthetic task deletion and explicit restore with pre-restore backup. Task and two strokes restored; no archive bytes copied off the display. Production backup page also shows an existing configured local folder and previous verified archive, superseding the old awaiting-folder state below. This does not verify household restore, photo/custom-layout restore, USB interruption or unreadable-primary-store recovery. See [QA report](QA_2026-12-31.md).
+
 # Display/USB backups — 0.1.16
 
 SYS-06 / SYS-04 / MEDIA-01 / UI-02. User selected DISPLAY/USB FOLDER ONLY, no Mac copies. Settings > Backups chooses a local folder through Android SAF, writes/verifies the first archive, provides Back up now, automatic daily snapshots while running, and explicit restore with a current-board backup first. API keys excluded. Never upload actual archives, records or screenshots to the public repository.

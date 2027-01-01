@@ -1,16 +1,16 @@
+# Current0.1.24 safeguards
+
+Explicit Save all/selected remains mandatory. Before a partial save, an inline warning explains that shared image-source batches cannot be re-read; no extra confirmation is added and duplicate guards remain intact. Padded ink bounds over3072logicalpx on either edge are rejected before draft creation, image rendering or cloud extraction so strokes are not silently downscaled below half size. Select a smaller section; the full pad and original strokes remain. This conservative readability bound is locally tested, not a new model-accuracy claim. No model/prompt/reasoning/retry changes or new calls. See QA_FIXES_0.1.24.md.
+
 # Current0.1.23 correction: explicit Save all, never auto-save
 
 User clarified that0.1.22 automatic saving was an assistant misunderstanding. Read handwriting and Organize with Kimi ONLY prepare/preselect persistent drafts. Complete valid proposals enable Save all/selected without a separate review dialog. No records may be created until the user taps that explicit save button. Auto-save helper/call removed entirely; only Save selected/all invokes commitInkReview. Existing saved records, receipts and ink are not deleted or silently undone.
 
 Valid grocery arrays need no extra per-item review modal on explicit Save all; empty/invalid arrays, missing required fields and changed source ink still block save. User selections preserved; duplicate guards, original ink,60minute/next-occurrence defaults and scrolling unchanged. No AI call or actual record save/delete by agent for this correction. Prior direct-save documentation below is historical and superseded.
 
-# Current0.1.22: user-authorized direct save after Kimi
+# Rejected0.1.22 automatic-save experiment
 
-AI-01/INK-03/UI-02/SYS-04. User explicitly removed mandatory action review. On an explicit Read handwriting or Organize with Kimi request, structurally valid complete newly returned proposals save directly through existing atomic BoardService operations. No background recognition on writing/opening and no auto replay of existing drafts on upgrade. Original strokes and added-source receipts remain; repeat/partial added-source re-extraction stays blocked. Incomplete/unknown rows stay pending for manual details. Obvious recurrence/reminder/destructive wording is conservatively withheld from direct creation; this is a heuristic, not full semantic verification. Model JSON/date/time validation remains unchanged and model times are never repaired.
-
-Validated nonempty grocery arrays no longer require the separate item-review step on this user-authorized path. Domain commit has an opt-in acceptValidatedGroceries flag; legacy manual callers remain strict. Invalid/empty grocery arrays and incomplete appointments still reject; disk failure produces no partial records/receipts. Only IDs from the current model response are eligible, not unrelated old pending rows. Cancel/revision checks run before direct saving; the UI locks during atomic persistence. No destructive model operations are introduced.
-
-Success returns to writing when no pending rows remain, reports saved count and shows a save Undo action. Undo is tied to saved snapshot revision and unavailable after another mutation, avoiding rollback of newer edits. It restores proposals as drafts, never re-saves them automatically. Original pen Undo is separate. AI-off MLKit/manual path stays manual. This supersedes earlier explicit Save all/unchecked requirements for the Kimi complete-result path; manual controls remain for pending/undone items. Native bridge/model/prompt/caps unchanged; no new API call needed for verification.
+The assistant misunderstood “save without reviewing” and incorrectly saved model output automatically. The user rejected this behavior. It was removed in0.1.23; none of its automatic-save requirements are current. Validated grocery arrays remain supported only on explicit Save all/selected. The canonical requirement is the explicit-save contract above.
 
 # Current0.1.21: scheduling defaults, bulk review and scrollable ink
 

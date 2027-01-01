@@ -197,7 +197,9 @@ class _PhotoWallState extends State<PhotoWall> {
                 Image.file(
                   key: ValueKey('photo-$index'),
                   File(photos[index % photos.length]),
-                  fit: BoxFit.contain,
+                  fit: widget.service.data.photoFit == 'fill'
+                      ? BoxFit.cover
+                      : BoxFit.contain,
                   cacheWidth: 1920,
 
                   errorBuilder: (_, _, _) => const Center(
@@ -301,6 +303,75 @@ class _PhotoWallState extends State<PhotoWall> {
                           onPressed: () => performControl(advance),
                           child: const Text('Next photo'),
                         ),
+                      PopupMenuButton<String>(
+                        tooltip: 'Photo fitting',
+                        enabled: controls && !importing && !widget.service.busy,
+                        onOpened: () {
+                          holdingControls = true;
+                          idle?.cancel();
+                          reveal();
+                        },
+                        onCanceled: () {
+                          holdingControls = false;
+                          reveal();
+                        },
+                        onSelected: (value) async {
+                          try {
+                            await widget.service.settings(photoFit: value);
+                            if (mounted) setState(() => error = null);
+                          } catch (_) {
+                            if (mounted) {
+                              setState(
+                                () => error = 'Could not save photo fitting.',
+                              );
+                            }
+                          } finally {
+                            holdingControls = false;
+                            reveal();
+                          }
+                        },
+                        itemBuilder: (_) => [
+                          for (final option in const [
+                            ('fit', 'Fit · show entire photo'),
+                            ('fill', 'Fill · crop edges'),
+                          ])
+                            CheckedPopupMenuItem<String>(
+                              value: option.$1,
+                              checked:
+                                  widget.service.data.photoFit == option.$1,
+                              child: Text(option.$2),
+                            ),
+                        ],
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 50),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF10242E),
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(
+                                Icons.fit_screen_outlined,
+                                color: Color(0xFFF2F0E8),
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                widget.service.data.photoFit == 'fill'
+                                    ? 'Fill screen'
+                                    : 'Fit photo',
+                                style: const TextStyle(
+                                  color: Color(0xFFF2F0E8),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                       PopupMenuButton<int>(
                         tooltip: 'Auto-rotate photos',
                         enabled: controls && !importing && !widget.service.busy,

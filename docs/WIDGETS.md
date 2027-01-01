@@ -16,3 +16,5 @@ Six-panel landscape defaults on unchanged12×12 grid: Today(0,0,4,6), Notes(0,6,
 0.1.5 changes the expanded Scribble editor only; dashboard panel placement/dock/layout geometry unchanged. Full canvas while writing; responsive bottom review with internal lazy scrolling and48dp actions. Original vector painter moved into ink_painter.dart without replacing it with a raster asset.
 
 0.1.6 makes only the expanded review tray content-sized (bounded half-viewport with internal scrolling); no panel coordinates/dock/layout preset changes.
+
+0.1.24 HOME-01/02/03,CAL-11,UI-02: retain default and saved widget bounds. Fixed seven-day navigation with appointment counts supplements (never replaces) complete event cards and the selected-day agenda. Opt-in content-focused landscape: Today4x4, Notes4x3, Ink4x5 left; Week5x12 center; grocery/task3x6 right. Portrait: Today/Notes/grocery/task6x3 down left; Week6x8/Ink6x4 right. Existing layouts are never silently reset. Edit previews reserve a separate handle strip.

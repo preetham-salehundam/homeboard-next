@@ -1,17 +1,25 @@
+## Current0.1.24 QA fixes
+
+HOME-01/03/SYS-04 typed layout save/reload/restore fixed in code and host UI regressions; HOME-02/CAL-11 fixed seven-day navigator with complete scrolling agendas; UI-02 separate edit strip and explicit content-focused orientation preset; MEDIA-01/02 persistent/backed-up Photo Fit/Fill; CLK-01 clear Now/Agenda labels; SYS-05 accurate ahead-of-public-release wording; INK-01/03 pre-upload long-page guard and inline partial-batch warning. Historical QA findings below describe0.1.23; current hardware/build evidence is in QA_FIXES_0.1.24.md.
+
+## Current QA notice — 2026-12-31
+
+HOME-01/03/SYS-04: native drag/resize saving is **BROKEN** (QA-10), despite passing placement-engine tests; valid layouts throw a typed collection error before persistence. UI-02 edit strips also obscure headings (QA-09). SYS-06 synthetic native backup/delete/restore passed, excluding photos/custom layouts/USB failure. Current feature-by-feature evidence, gaps and prioritized improvements: [QA report](QA_2026-12-31.md). No new production APK or fixes in this audit.
+
 # Feature register
 
-- HOME-01/03: five panels, touch drag/drop with atomic collision-aware relocations, independent persisted orientation layouts; selected-only resizing. Panel deletion/widget gallery from the older app not ported.
+- HOME-01/03: six panels (legacy five-panel layouts remain valid), touch drag/drop with atomic collision-aware relocations, independent persisted orientation layouts; selected-only resizing. Panel deletion/widget gallery from the older app not ported.
 - HOME-02 / CAL-11: large focus-day agenda, seven compact day cards with every event and its time or All day, content-sized day cards and internal week scrolling. Tap another day to focus, Today resets, week arrows navigate. No shrinking or count-only truncation.
 - CAL-01: local appointment create/edit/delete, explicit start/end or all-day, detail/location, chronological lists. Recurrence/timezone conversion/account synchronization planned.
 - TASK-01/02/03: local task/grocery add/edit/check/delete and notes. Custom named lists, planned dates, inbox/overdue and recurrence not ported yet.
-- INK-01/02: persistent timestamped strokes, fitted aspect-ratio canvas, pen/stroke eraser, rectangular selection, session undo/clear. Native English ML Kit candidate recognition adapter and model download. Existing one-phrase target reading verified; broad batch accuracy/offline inference remain unverified.
+- INK-01/02: persistent timestamped strokes, expanded vertically scrollable original-coordinate canvas, pen/stroke eraser, rectangular selection, session undo/clear. Native English ML Kit candidate recognition adapter and model download. Existing one-phrase target reading verified; broad batch accuracy/offline inference remain unverified.
 - INK-03 (0.1.5): write-all/selection recognition into persistent review drafts, manual Split/Combine/type/field corrections, reviewed grocery boundaries and atomic Save selected. Optional OpenRouter type/field suggestions are editable, never automatic records; added sources tracked to prevent repeats. Original ink retained.
 - INK-04: opt-in auto text from original app not ported; explicit recognition only here.
 - MEDIA-01/02 / CLK-01: real local photo picker/import, configurable slideshow (default 30 seconds), clock/day/date, persistent photo privacy mode. No bundled fake photos. Missing/invalid photo states explicit. PIN and external albums planned.
 - UI-01/02/07: Nightboard palette approved; Modern light and Buckeye alternatives; bundled Inter; native vector icons; large editors; same eleven labeled actions. Device screenshots and interaction checks tracked separately from implementation.
 - SYS-01/02/04: Android HOME candidate, keep-awake when visible, local atomic snapshots/revision checks/session undo, Android/developer/Home settings via public intents. User chooses launcher; boot/reboot verification pending.
 - MOB-01/02: shared validated domain service/repository available to future adapters. Network listener disabled/not implemented; authenticated encrypted revocable pairing transport planned.
-- AI-01: optional text-only OpenRouter structured extraction and encrypted on-device personal-key setup implemented for ink review; live provider verification pending. Voice/generic command assistant remain unconnected.
+- AI-01: optional OpenRouter Kimi cropped-original-image/edited-text extraction and encrypted on-device personal-key setup. Strict local validation and explicit Save all/selected; one known synthetic native image success is recorded, broad handwriting accuracy remains PARTIAL. Voice/generic command assistant remain unconnected.
 - WTH-01/02, AI-02, SYNC-01/02, MEDIA-03, REM-01/02: not ported to this app. Original HomeBoard unchanged. No keys copied, fake sync or microphone diagnostics.
 
 Statuses and actual verification are in status.json and RELEASE.md.
@@ -76,6 +84,6 @@ SYS-06/SYS-04/MEDIA-01/UI-02 (0.1.16): local SAF-folder archives with board/orig
 
 0.1.21 AI-01/INK-01/03/UI-02/SYS-04: user-approved60min/next-occurrence defaults generated by Kimi with explicit local clock context; locally reject inconsistent defaults. Preselected review/Save all/subset, Select/Deselect all/direct row delete/Clear. Expanded original-coordinate pad scrolls with reserved-gutter draggable scrollbar, Move/Write and More space.66 host checks pass; current spec/evidence KIMI_IMAGE_REVIEW.md and RELEASE/status.
 
-0.1.22 AI-01/INK-03/UI-02/SYS-04: explicit Read/Organize automatically commits complete validated new Kimi proposals, with guarded Undo/receipts and original ink retention. Incomplete rows remain manual. Only this authorized path opts into validated grocery arrays; native/JSON validation unchanged. See current KIMI_IMAGE_REVIEW.md and RELEASE/status.
+0.1.22 historical regression — REJECTED assistant assumption, superseded by explicit-save0.1.23: automatic result creation was removed. No prior claimed authorization in this historical entry is valid.
 
 0.1.23 AI-01/INK-03/UI-02/SYS-04 correction: user requires explicit Save all/selected, not auto-save. Read/Organize prepares preselected drafts only. Valid items (including grocery arrays) need no extra review dialog. Existing saved records/ink/receipts unchanged. Current spec KIMI_IMAGE_REVIEW.md.

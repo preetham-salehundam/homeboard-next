@@ -1,3 +1,9 @@
+# Current0.1.24 QA fixes
+
+Dashboard layouts now retain typed immutable placements through saving, reopening and backup restore. Edit handles use a dedicated strip above content. A fixed seven-day date/count navigator remains visible while full week agendas scroll; selecting a day opens its complete focus agenda. Existing saved orientation layouts stay unchanged. Settings offers an explicit content-focused preset.
+
+Photo Wall adds persistent Fit/Fill (Fill crops edges), legacy Fit preserved. Browsed agendas distinguish current time from selected date. Partial handwriting batches explain their re-read restriction before saving; oversized pages ask for a smaller ink selection before upload. Save all is always explicit. Full changes/evidence: docs/QA_FIXES_0.1.24.md. No new dependencies, microphone work or model calls.
+
 # HomeBoard Next — Flutter
 
 Separate Android app for the JT320M-M01 eCalendar. Folder: `HomeBoardFlutter`. Package: `com.homeboard.homeboard_flutter`; label **HomeBoard Next**. The original HomeBoard and Fujia apps/data remain untouched. The user's request explicitly authorizes Flutter instead of the older Kotlin/Compose UI requirement.
@@ -92,6 +98,6 @@ With OpenRouter enabled, Review handwriting, Organize with Super VL and Extract 
 
 0.1.21: scroll the expanded pad using its right-hand scrollbar, or Move to drag; Write resumes pen. More space extends the page. Timed AI appointments default to60minutes and the next occurrence when the day is unwritten; model values are validated, not repaired. Review supports Select/Deselect all, individual delete and Clear.
 
-0.1.22: Read handwriting/Organize now saves complete valid Kimi results directly, as requested. Incomplete items stay as drafts. A snapshot-guarded save Undo is available; original ink/duplicate prevention remain. No automatic run on opening or upgrade.
+0.1.22 historical regression (rejected): the assistant incorrectly introduced automatic record saving. Removed in0.1.23; Read/Organize prepares drafts, and only explicit Save all/selected creates records. This is not an authorized default.
 
 0.1.23 corrects the mistaken automatic-save behavior: Read/Organize only prepares drafts; Save all/selected is always required to create records. Existing saved items are left untouched.

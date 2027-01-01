@@ -4,6 +4,17 @@ import 'dart:ui' as ui;
 import 'domain.dart';
 import 'ink_review.dart';
 
+/// Keep at least half-scale strokes in a single cloud image. Long pads remain
+/// editable; users can select smaller regions rather than silently losing detail.
+bool inkImageNeedsSelection(List<InkStroke> strokes) {
+  if (strokes.isEmpty || strokes.any((s) => s.points.isEmpty)) return false;
+  final box = strokes
+      .map(strokeBounds)
+      .reduce((a, b) => a.expandToInclude(b))
+      .inflate(20);
+  return math.max(box.width, box.height) > 3072;
+}
+
 /// Render only original strokes, never a screen capture or UI/private chrome.
 Future<Uint8List> renderInkImage(List<InkStroke> strokes) async {
   if (strokes.isEmpty ||
@@ -14,6 +25,11 @@ Future<Uint8List> renderInkImage(List<InkStroke> strokes) async {
             s.points.any((p) => !p.x.isFinite || !p.y.isFinite),
       )) {
     throw const FormatException('Select a smaller readable handwriting area.');
+  }
+  if (inkImageNeedsSelection(strokes)) {
+    throw const FormatException(
+      'This page is too long for one readable image. Use Select to read a smaller section. Your ink is kept.',
+    );
   }
   final box = strokes
       .map(strokeBounds)

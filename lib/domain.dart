@@ -150,6 +150,24 @@ List<Placement> defaultLayout(bool portrait) => portrait
         Placement('grocery', 9, 0, 3, 6),
         Placement('task', 9, 6, 3, 6),
       ];
+// Optional content-focused preset; only an explicit Settings action applies it.
+List<Placement> compactLayout(bool portrait) => portrait
+    ? const [
+        Placement('today', 0, 0, 6, 3),
+        Placement('notes', 0, 3, 6, 3),
+        Placement('grocery', 0, 6, 6, 3),
+        Placement('task', 0, 9, 6, 3),
+        Placement('week', 6, 0, 6, 8),
+        Placement('ink', 6, 8, 6, 4),
+      ]
+    : const [
+        Placement('today', 0, 0, 4, 4),
+        Placement('notes', 0, 4, 4, 3),
+        Placement('ink', 0, 7, 4, 5),
+        Placement('week', 4, 0, 5, 12),
+        Placement('grocery', 9, 0, 3, 6),
+        Placement('task', 9, 6, 3, 6),
+      ];
 // Both generations remain valid: saved custom layouts are never reset on upgrade.
 bool layoutValid(List<Placement> p) {
   final ids = p.map((e) => e.id).toSet();
@@ -341,6 +359,7 @@ class BoardData {
   final String palette;
   final bool photoWall;
   final int photoIntervalSeconds;
+  final String photoFit;
   final String listDensity;
   final Map<String, List<Placement>> layouts;
   BoardData({
@@ -353,6 +372,7 @@ class BoardData {
     this.palette = 'night',
     this.photoWall = false,
     this.photoIntervalSeconds = 30,
+    this.photoFit = 'fit',
     this.listDensity = 'compact',
     Map<String, List<Placement>> layouts = const {},
   }) : events = List.unmodifiable(events),
@@ -360,8 +380,8 @@ class BoardData {
        strokes = List.unmodifiable(strokes),
        inkReview = List.unmodifiable(inkReview),
        photos = List.unmodifiable(photos),
-       layouts = Map.unmodifiable(
-         layouts.map((k, v) => MapEntry(k, List.unmodifiable(v))),
+       layouts = Map<String, List<Placement>>.unmodifiable(
+         layouts.map((k, v) => MapEntry(k, List<Placement>.unmodifiable(v))),
        );
   BoardData copy({
     int? revision,
@@ -373,6 +393,7 @@ class BoardData {
     String? palette,
     bool? photoWall,
     int? photoIntervalSeconds,
+    String? photoFit,
     String? listDensity,
     Map<String, List<Placement>>? layouts,
   }) => BoardData(
@@ -385,6 +406,7 @@ class BoardData {
     palette: palette ?? this.palette,
     photoWall: photoWall ?? this.photoWall,
     photoIntervalSeconds: photoIntervalSeconds ?? this.photoIntervalSeconds,
+    photoFit: photoFit ?? this.photoFit,
     listDensity: listDensity ?? this.listDensity,
     layouts: layouts ?? this.layouts,
   );
@@ -399,6 +421,7 @@ class BoardData {
     'palette': palette,
     'photoWall': photoWall,
     'photoIntervalSeconds': photoIntervalSeconds,
+    'photoFit': photoFit,
     'listDensity': listDensity,
     'layouts': layouts.map(
       (k, v) => MapEntry(k, v.map((e) => e.toJson()).toList()),
@@ -425,6 +448,7 @@ class BoardData {
       palette: m['palette'],
       photoWall: m['photoWall'] ?? false,
       photoIntervalSeconds: m['photoIntervalSeconds'] ?? 30,
+      photoFit: m['photoFit'] ?? 'fit',
       listDensity: m['listDensity'] ?? 'compact',
       layouts: (m['layouts'] as Map).map(
         (k, v) => MapEntry(
@@ -743,11 +767,15 @@ class BoardService extends ChangeNotifier {
     bool? photoWall,
     List<String>? photos,
     int? photoIntervalSeconds,
+    String? photoFit,
     String? listDensity,
   }) => _commit((s) {
     if (photoIntervalSeconds != null &&
         ![0, 10, 30, 60, 300].contains(photoIntervalSeconds)) {
       throw ArgumentError('Choose a supported photo interval.');
+    }
+    if (photoFit != null && !['fit', 'fill'].contains(photoFit)) {
+      throw ArgumentError('Choose Fit or Fill.');
     }
     if (listDensity != null &&
         !['compact', 'comfortable', 'spacious'].contains(listDensity)) {
@@ -755,6 +783,7 @@ class BoardService extends ChangeNotifier {
     }
     return s.copy(
       palette: palette,
+      photoFit: photoFit,
       photoWall: photoWall,
       photos: photos,
       photoIntervalSeconds: photoIntervalSeconds,
@@ -977,6 +1006,7 @@ BoardData validateBackupData(String json) {
     'palette',
     'photoWall',
     'photoIntervalSeconds',
+    'photoFit',
     'listDensity',
     'layouts',
   };
@@ -987,6 +1017,7 @@ BoardData validateBackupData(String json) {
   bool id(String value) => value.isNotEmpty && value.length <= 128;
   if (board.revision < 0 ||
       !['night', 'light', 'buckeye'].contains(board.palette) ||
+      !['fit', 'fill'].contains(board.photoFit) ||
       !['compact', 'comfortable', 'spacious'].contains(board.listDensity) ||
       ![0, 10, 30, 60, 300].contains(board.photoIntervalSeconds) ||
       board.events.length + board.items.length > 20000 ||

@@ -1,6 +1,6 @@
 {
-  "version": "0.1.23",
-  "stage": "INSTALLED_EXPLICIT_SAVE_ONLY_CORRECTION",
+  "version": "0.1.24",
+  "stage": "INSTALLED_QA_FINDINGS_FIXED_NATIVE_VERIFIED",
   "features": {
     "HOME-01": "PARTIAL",
     "HOME-02": "IMPLEMENTED",
@@ -31,15 +31,15 @@
     "SYS-06": "PARTIAL"
   },
   "evidence": {
-    "flutter_tests": "69 passed; artifacts/flutter-test-0.1.23.txt",
-    "dart_analysis": "No issues found; artifacts/dart-analysis-0.1.23.txt",
-    "build": "standard offline debug/release40s/118tasks; artifacts/gradle-0.1.23.txt",
-    "device": "code27 checked same-identity upgrade; no real Kimi invocation/save/delete by agent",
+    "flutter_tests": "78 passed; artifacts/qa-fixes-tests-final.txt",
+    "dart_analysis": "No issues found; artifacts/qa-fixes-analysis.txt",
+    "build": "standard offline debug/release42s/118tasks; artifacts/qa-fixes-0.1.24/gradle.txt",
+    "device": "code28 checked same-identity upgrade over27; isolated native drag/resize both orientations, custom-layout restore, production Fit/Fill/restart and live GitHub check",
     "handwriting": "native ML Kit read existing Tennis6pm into one draft; broad mixed-layout/offline accuracy unverified",
     "secureStorage": "native round trip passed on0.1.5; hardware-backed=false; crypto unchanged in0.1.6; artifacts/keystore-check-0.1.5.txt",
     "provider": "KIMI_PRODUCTION_BRIDGE_HTTP200_ONE_KNOWN_SYNTHETIC_IMAGE;_NO_HOUSEHOLD_UPLOAD;_MODEL_TIMES_UNMODIFIED",
-    "apk": "artifacts/HomeBoard-Next-0.1.23-armv7.apk",
-    "sha256": "bdb342577b4db02ce5f5fb3de7e9b07dc6e1840feb104ec6bee7805a9100c0c3",
+    "apk": "artifacts/HomeBoard-Next-0.1.24-armv7.apk",
+    "sha256": "d3bd7308c63818fca6a584382850fc8d44224cc2d25093c860ea93ea8d454b4e",
     "updatePolicy": "4 tests passed, including actual Java BackupPolicy path/duplicate/extra-file guards"
   },
   "weekMockups": {
@@ -252,7 +252,7 @@
     "workflowCommit": "361acec9bc960d28a452dfa90d825da853608b75"
   },
   "backups": {
-    "status": "DESTINATION_FIRST_ARCHIVE_STILL_UNVERIFIED_CURRENT_SCREEN_SCRIBBLE",
+    "status": "QA_NATIVE_SYNTHETIC_BACKUP_DELETE_RESTORE_VERIFIED_PHOTOS_USB_RECOVERY_PENDING",
     "spec": "docs/BACKUPS.md",
     "destination": "LOCAL_DISPLAY_OR_USB_ONLY",
     "macCopy": false,
@@ -260,11 +260,14 @@
     "includesPhotos": true,
     "includesApiKey": false,
     "encryption": "PLAINTEXT_ZIP_USER_PRIVATE_FOLDER",
-    "nativeBackupCreated": false,
+    "nativeBackupCreated": true,
     "directUnreadableStoreRecovery": "PLANNED",
-    "nativeRestoreVerified": false,
+    "nativeRestoreVerified": true,
     "archiveCopiedToMac": false,
-    "releasePublished": false
+    "releasePublished": false,
+    "nativeRestoreScope": "ISOLATED_QA_CUSTOM_PORTRAIT_LANDSCAPE_LAYOUTS_AND_PHOTO_FIT_SETTING_NO_PHOTO_FILES",
+    "productionStateObserved": "EXISTING_LOCAL_FOLDER_AND_LAST_VERIFIED_ARCHIVE_METADATA_ONLY",
+    "qaReport": "docs/QA_FIXES_0.1.24.md"
   },
   "scribbleReviewClear": {
     "status": "VERIFIED_HOST_AND_DEVICE_UI",
@@ -424,5 +427,46 @@
     "validGroceriesSaveWithoutExtraReview": true,
     "alreadySavedRecordsChangedByCorrection": false,
     "newLiveApiCalls": 0
+  },
+  "qaReview20261231": {
+    "status": "COMPLETED_SCOPED_FEATURE_AUDIT_WITH_CONFIRMED_BUGS",
+    "report": "docs/QA_2026-12-31.md",
+    "baseline": "9f67912",
+    "existingFlutterPassed": 69,
+    "additionalUiJourneysPassed": 2,
+    "nativePolicyPassed": 4,
+    "newRegressionFailed": 1,
+    "blockingBug": "QA-10_VALID_LAYOUT_SAVE_TYPE_CAST_BLOCKS_DRAG_RESIZE",
+    "evidence": "artifacts/qa-2026-12-31/",
+    "device": "192.168.4.83:5555",
+    "destructiveTests": "ISOLATED_QA_PACKAGE_ONLY",
+    "modelCalls": 0,
+    "productionApkChanged": false,
+    "nativeGaps": "NEWER_OTA_INSTALL_LIVE_AI_MLKIT_PHOTO_IMPORT_USB_FAILURE_BOOT_SOAK",
+    "cleanup": "QA_PACKAGE_AND_SYNTHETIC_FOLDER_REMOVED_ROTATION_RESTORED_PRODUCTION_HOME_OPEN",
+    "liveGithubCheck": "SUCCESS_LATEST_STABLE_0_1_15_NO_NEWER_APK",
+    "newFunctionalBugs": [
+      "QA-10_LAYOUT_SAVE_TYPE_CAST",
+      "QA-09_EDIT_HEADING_OVERLAP"
+    ],
+    "resolvedBy": "0.1.24; docs/QA_FIXES_0.1.24.md"
+  },
+  "qaFixes0124": {
+    "status": "VERIFIED_HOST_AND_SCOPED_NATIVE",
+    "report": "docs/QA_FIXES_0.1.24.md",
+    "flutterTests": 78,
+    "nativePolicyTests": 4,
+    "modelCalls": 0,
+    "typedLayoutSaveRestore": "VERIFIED_SERIALIZED_HOST_AND_NATIVE_CUSTOM_LAYOUT_RESTORE",
+    "touchDragResize": "VERIFIED_BOTH_ORIENTATIONS_QA_PACKAGE",
+    "weekNavigator": "FIXED_ALL_SEVEN_VISIBLE_DEFAULT_WIDTH_COMPLETE_AGENDAS_RETAINED",
+    "editHeaderOverlap": "FIXED_SEPARATE_STRIP",
+    "compactPreset": "EXPLICIT_ONLY_CURRENT_ORIENTATION",
+    "photoFit": "VERIFIED_FIT_FILL_RESTART_FIT_RESTORED",
+    "partialBatch": "INLINE_WARNING_DUPLICATE_GUARDS_UNCHANGED",
+    "longImage": "REJECT_PADDED_EDGE_OVER_3072_BEFORE_UPLOAD_NO_ACCURACY_GUARANTEE",
+    "cleanup": "QA_PACKAGE_FOLDER_REMOVED_ORIGINAL_ROTATION_RESTORED_PRODUCTION_HOME",
+    "releasePublished": false,
+    "publicStable": "0.1.15"
   }
 }

@@ -518,7 +518,20 @@ class _BoardHomeState extends State<BoardHome> {
         for (final p in layout) {
           final layers = <Widget>[
             Positioned.fill(
-              child: IgnorePointer(ignoring: editing, child: panel(p.id)),
+              top: editing ? 58 : 0,
+              child: IgnorePointer(
+                ignoring: editing,
+                child: editing
+                    ? ClipRect(
+                        child: OverflowBox(
+                          alignment: Alignment.topCenter,
+                          minHeight: p.h * ch - 10,
+                          maxHeight: p.h * ch - 10,
+                          child: panel(p.id),
+                        ),
+                      )
+                    : panel(p.id),
+              ),
             ),
           ];
           if (editing) {
@@ -571,12 +584,14 @@ class _BoardHomeState extends State<BoardHome> {
                     alignment: Alignment.topLeft,
                     child: Container(
                       color: c.surface,
-                      padding: const EdgeInsets.all(8),
+                      key: ValueKey('edit-toolbar-${p.id}'),
+                      height: 56,
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
                       child: Row(
-                        mainAxisSize: MainAxisSize.min,
                         children: [
                           const Icon(Icons.drag_indicator),
-                          Text(p.id),
+                          const SizedBox(width: 6),
+                          const Expanded(child: Text('Move')),
                           IconButton(
                             tooltip: 'Resize ${p.id}',
                             onPressed: () => resize(p, layout, portrait),
@@ -598,6 +613,7 @@ class _BoardHomeState extends State<BoardHome> {
               height: p.h * ch,
               child: Padding(
                 padding: const EdgeInsets.all(5),
+                key: ValueKey('dashboard-${p.id}'),
                 child: Stack(children: layers),
               ),
             ),
@@ -639,6 +655,33 @@ class _BoardHomeState extends State<BoardHome> {
         return Stack(children: children);
       },
     );
+  }
+
+  Future<void> applyCompactLayout() async {
+    final portrait =
+        MediaQuery.sizeOf(context).height > MediaQuery.sizeOf(context).width;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Use the content-focused layout?'),
+        content: const Text(
+          'Gives the week more room and reduces empty panels. Replaces positions for this orientation only; records and the other orientation stay unchanged. You can undo this from Settings.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Apply layout'),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) {
+      await run(() => service.saveLayout(portrait, compactLayout(portrait)));
+    }
   }
 
   Future<void> resize(
@@ -784,7 +827,9 @@ class _BoardHomeState extends State<BoardHome> {
             ],
           ),
           Text(
-            clockLabel(now),
+            dayKey(focus) == dayKey(now)
+                ? clockLabel(now)
+                : 'Now ${clockLabel(now)}',
             style: TextStyle(
               fontSize: 22,
               height: 1.3,
@@ -793,7 +838,9 @@ class _BoardHomeState extends State<BoardHome> {
             ),
           ),
           Text(
-            dayLabel(focus),
+            dayKey(focus) == dayKey(now)
+                ? dayLabel(focus)
+                : 'Agenda · ${dayLabel(focus)}',
             style: TextStyle(fontSize: 16, height: 1.4, color: c.muted),
           ),
           const SizedBox(height: 6),
@@ -1006,6 +1053,84 @@ class _BoardHomeState extends State<BoardHome> {
                 ],
               ),
             ],
+          ),
+          const SizedBox(height: 8),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              Widget navigator() => Row(
+                children: [
+                  for (final day in days)
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 2),
+                        child: Semantics(
+                          button: true,
+                          selected: dayKey(day) == dayKey(focus),
+                          label:
+                              '${dayLabel(day)}, ${board.on(day).length} appointments',
+                          excludeSemantics: true,
+                          child: Tooltip(
+                            message:
+                                '${dayLabel(day)} · ${board.on(day).length} appointments',
+                            child: Material(
+                              key: ValueKey('week-day-nav-${dayKey(day)}'),
+                              color: dayKey(day) == dayKey(focus)
+                                  ? c.accent
+                                  : c.raised,
+                              borderRadius: BorderRadius.circular(12),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(12),
+                                onTap: () => setState(() => focus = day),
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    minHeight: 66,
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        '${weekdays[day.weekday - 1].substring(0, 2)} ${day.day}',
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: dayKey(day) == dayKey(focus)
+                                              ? c.background
+                                              : c.ink,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        '${board.on(day).length}',
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          color: dayKey(day) == dayKey(focus)
+                                              ? c.background
+                                              : c.muted,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              );
+              return constraints.maxWidth >= 364
+                  ? navigator()
+                  : SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: SizedBox(width: 364, child: navigator()),
+                    );
+            },
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Appointments · tap a day for its agenda',
+            style: TextStyle(fontSize: 14, color: c.muted),
           ),
           const SizedBox(height: 6),
           Expanded(
@@ -1836,7 +1961,7 @@ class _BoardHomeState extends State<BoardHome> {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'Version 0.1.23 · Flutter · separate from HomeBoard\nAppointments, lists, notes and ink are saved locally.',
+                    'Version 0.1.24 · Flutter · separate from HomeBoard\nAppointments, lists, notes and ink are saved locally.',
                   ),
                   const SizedBox(height: 20),
                   OutlinedButton.icon(
@@ -1956,6 +2081,12 @@ class _BoardHomeState extends State<BoardHome> {
                     ),
                   ),
                   const Divider(height: 32),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.view_compact_outlined),
+                    label: const Text('Use content-focused layout'),
+                    onPressed: service.preview ? null : applyCompactLayout,
+                  ),
+                  const SizedBox(height: 16),
                   const Text(
                     'Device',
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),

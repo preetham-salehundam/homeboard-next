@@ -35,3 +35,7 @@ User authorized write-all then explicit review, based on paired batch-write/batc
 0.1.6 review tray uses row count to bound its height instead of reserving half the screen for one row. Use OpenRouter remains a secondary outlined action, with explicit send/replace confirmation. Both native orientations inspected; dashboard geometry and saved layouts unchanged.
 
 0.1.14 review workflow only: existing native controls/theme/dock/dashboard geometry retained. Replace experimental test entrypoints with SuperVL text-send preview and readable internally scrolling passages; existing unchecked review rows and Save selected govern actions.
+
+## 0.1.24 QA refinements
+
+Retain Nightboard base#10242E/surface#1D3540/raised#2B4651, ink#F2F0E8 and accent#8AD5BF with bundled Inter and existing Material vectors. The week is the visual anchor: fixed date/count navigation above the complete scrolling cards, left-aligned focus agenda alongside it. Keep current geometry/settings by default; an opt-in content-focused preset devotes more height to the week and less to sparse focus/notes. Edit mode uses an opaque full-width56dp control strip and a separate clipped live preview below it, with48dp controls and no change to placement/collision rules. No blur, new palette, animation or density adjustment. Photo Fit shows all edges; explicit Fill previews cropping immediately and persists through shared settings.

@@ -1,11 +1,24 @@
+# 0.1.24 — Resolve QA layout and UI findings
+
+- HOME-01/03/SYS-04: fix nested placement-list type cast blocking valid layout saves, reloads and restores; add serialized persistence and actual touch-drag regressions. UI-02: separate edit controls from content.
+- HOME-02/CAL-11: fixed seven-day date/count navigation while complete agendas scroll; clearer Now/Agenda context. Optional current-orientation content-focused layout preserves saved layouts by default.
+- MEDIA-01/02/SYS-06: persistent Fit/Fill with explicit cropping, legacy Fit default and validated backup support. SYS-05: identify builds newer than public release.
+- INK-01/03: pre-upload long-page selection guard and inline partial-batch warning; no automatic save, retry, time conversion or model call. Correct rejected0.1.22 authorization claims in current docs.
+-78 Flutter +4 native-policy checks, clean analysis, standard ARM32 builds and real device checks pass. Installed code28 over27; evidence/limits in docs/QA_FIXES_0.1.24.md.
+
+# QA audit — 2026-12-31 (no version/APK change)
+
+- HOME-01/03/SYS-04: reproduced drag/resize save failure (typed layout collection) on hardware and in a new failing regression. UI-02: edit controls cover widget headings. No production fixes in this report-only pass.
+- Executed portrait/landscape journeys, real Photo Wall privacy/restart/rotation, isolated task/ink persistence and local backup/delete/restore.69 baseline +2 UI Flutter checks and4 native policy checks pass; new layout regression fails. Prioritized findings and explicit integration gaps in docs/QA_2026-12-31.md.
+
 # 0.1.23 — Correct unintended automatic saving
 
 - AI-01/INK-03/UI-02/SYS-04: user clarified Save all must be enabled, not automatic. Removed auto-save function/call; Kimi only prepares preselected drafts. Explicit Save all/selected is the sole creation trigger.
 - Valid grocery arrays enable Save all without an extra review dialog; invalid/incomplete items still block. Already-saved records are not deleted/undone. Regression tests verify no creation on reading/organizing and explicit button-only creation. Evidence in RELEASE/status.
 
-# 0.1.22 — Save complete Kimi actions without review
+# Historical0.1.22 — Rejected automatic-save regression
 
-- AI-01/INK-03/UI-02/SYS-04: explicit user authorization for direct save after Read/Organize, without mandatory review/Save all. Complete new items use atomic domain save; incomplete items stay as drafts, original ink/duplicate receipts preserved. Validated groceries supported; legacy manual validation unchanged.
+- AI-01/INK-03/UI-02/SYS-04: incorrect assistant assumption introduced automatic save after Read/Organize. The user rejected it;0.1.23 restored explicit Save all/selected. Historical implementation: Complete new items use atomic domain save; incomplete items stay as drafts, original ink/duplicate receipts preserved. Validated groceries supported; legacy manual validation unchanged.
 - Snapshot-guarded save Undo, no replay on opening/upgrade, no destructive model execution. Native/model/prompt/caps unchanged. Tests/build/device evidence in RELEASE/status.
 
 # 0.1.21 — Scrollable handwriting and simpler bulk review

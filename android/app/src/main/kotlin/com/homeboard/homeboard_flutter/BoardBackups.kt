@@ -75,7 +75,7 @@ class BoardBackups(private val context: Context) {
             val raw = snapshot ?: synchronized(BoardFileAccess.lock) { String(boardFile.readFully(), Charsets.UTF_8) }
             require(raw.toByteArray(Charsets.UTF_8).size <= 8000000) { "Board snapshot is too large." }
             val board = JSONObject(raw)
-            val allowed = setOf("schema","revision","events","items","strokes","inkReview","photos","palette","photoWall","photoIntervalSeconds","listDensity","layouts")
+            val allowed = setOf("schema","revision","events","items","strokes","inkReview","photos","palette","photoWall","photoIntervalSeconds","photoFit","listDensity","layouts")
             require(board.getInt("schema") == 1 && board.keys().asSequence().all { it in allowed }) { "Unsupported board snapshot." }
             val sources = board.getJSONArray("photos")
             require(sources.length() <= 1000) { "Too many photos for one backup." }

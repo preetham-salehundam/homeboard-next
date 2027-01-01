@@ -209,6 +209,13 @@ class _InkEditorState extends State<InkEditor> {
       );
       return;
     }
+    if (inkImageNeedsSelection(values)) {
+      setState(
+        () => message =
+            'This page is too long for one readable image. Use Select to read a smaller section. Your ink is kept.',
+      );
+      return;
+    }
     final ticket = ++request, at = revision;
     final oldIds = replacing.map((e) => e.id).toSet();
     setState(() {
@@ -1235,6 +1242,23 @@ class _InkEditorState extends State<InkEditor> {
                     ),
             ),
           ),
+          if (chosen.isNotEmpty &&
+              drafts.any(
+                (e) =>
+                    !e.added &&
+                    !e.archived &&
+                    !chosen.any((c) => c.id == e.id) &&
+                    e.strokeIds.any(
+                      (id) => chosen.any((c) => c.strokeIds.contains(id)),
+                    ),
+              ))
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                'Saving part of this handwriting batch prevents reading it again. Edit the remaining rows manually, or select all before saving.',
+                style: TextStyle(color: c.amber, fontSize: 14),
+              ),
+            ),
           const SizedBox(height: 8),
           Wrap(
             alignment: WrapAlignment.spaceBetween,
